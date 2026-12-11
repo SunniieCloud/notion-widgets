@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calm Accomplishment Calendar</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #191919;
+      --bg-surface: #202020;
+      --bg-elevated: #262626;
+      --bg-hover: #2c2c2c;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-main: #ebebeb;
+      --text-muted: #8e8e93;
+      --text-faint: #5c5c60;
+      --accent: #b4a7d6;
+      --accent-soft: rgba(180, 167, 214, 0.16);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --cell-pad: 7px;
+      --cell-border: 1px;
+      --grid-gap: 6px;
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    .widget-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(10px, 2.5vw, 20px);
+    }
+
+    /* Header */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-title {
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      min-width: 135px;
+    }
+
+    .icon-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .segmented button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--bg-elevated);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Customize Drawer */
+    .custom-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+      gap: 14px;
+      flex-direction: column;
+    }
+
+    .custom-panel.open {
+      display: flex;
+    }
+
+    .custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .swatch-list {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch.selected {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--bg-surface);
+    }
+
+    .backup-actions {
+      display: flex;
+      gap: 10px;
+      font-size: 0.72rem;
+    }
+
+    .text-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.72rem;
+    }
+
+    .text-link:hover {
+      color: var(--accent);
+    }
+
+    /* Weekday Labels */
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .weekday {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 0;
+    }
+
+    /* Calendar Grid Styles */
+    .cal-grid {
+      --cell-pad: 7px;
+      --cell-border: 1px;
+      --grid-gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--grid-gap);
+    }
+
+    .cal-grid.style-grid {
+      --grid-gap: 0px;
+      --cell-border: 0.5px;
+      border-top: 1px solid var(--border-subtle);
+      border-left: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .cal-grid.style-zen {
+      --grid-gap: 4px;
+      --cell-border: 1px;
+    }
+
+    .day-cell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      min-height: 92px;
+      min-width: 0;
+      padding: var(--cell-pad);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      position: relative;
+    }
+
+    .cal-grid.style-grid .day-cell {
+      border-radius: 0;
+      border: none;
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cal-grid.style-zen .day-cell {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .day-cell:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .day-cell.outside {
+      opacity: 0.35;
+    }
+
+    .day-cell.today {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-surface) 100%);
+    }
+
+    .day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .day-num {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .day-cell.today .day-num {
+      background: var(--accent);
+      color: #191919;
+      font-weight: 700;
+    }
+
+    .day-sticker {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .day-sticker svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Task Pills & Multi-Day Ribbons */
+    .pills-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .task-pill {
+      font-size: 0.7rem;
+      line-height: 1.25;
+      height: 20px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      position: relative;
+      z-index: 2;
+    }
+
+    .task-spacer {
+      height: 20px;
+      visibility: hidden;
+    }
+
+    /* Seamless ribbon overhang across cell gap */
+    .cal-grid:not(.is-mini) .task-pill.cont-left {
+      margin-left: calc(-1 * (var(--cell-pad) + var(--cell-border) + var(--grid-gap) / 2));
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      padding-left: 7px;
+    }
+
+    .cal-grid:not(.is-mini) .task-pill.cont-right {
+      margin-right: calc(-1 * (var(--cell-pad) + var(--cell-border) + var(--grid-gap) / 2));
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      padding-right: 4px;
+    }
+
+    /* Mini Calendar Mode */
+    .cal-grid.is-mini .day-cell {
+      min-height: 46px;
+      padding: 5px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cal-grid.is-mini .day-top {
+      width: 100%;
+      justify-content: center;
+      position: relative;
+    }
+
+    .cal-grid.is-mini .day-sticker {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 13px;
+      height: 13px;
+    }
+
+    .cal-grid.is-mini .day-sticker svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .cal-grid.is-mini .pills-wrap {
+      flex-direction: row;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .cal-grid.is-mini .task-spacer {
+      display: none;
+    }
+
+    .cal-grid.is-mini .task-pill {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border-radius: 50%;
+      text-indent: -9999px;
+    }
+
+    /* Modal / Day Editor */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 410px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-date {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .modal-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .add-form {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .task-input {
+      flex: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .task-input:focus {
+      border-color: var(--accent);
+    }
+
+    .add-btn {
+      background: var(--accent);
+      color: #191919;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      opacity: 0.9;
+    }
+
+    .task-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-color-picker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pill-dot {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.12s ease;
+    }
+
+    .pill-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .pill-dot.selected {
+      border-color: #ffffff;
+    }
+
+    .span-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .date-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      padding: 3px 6px;
+      outline: none;
+      color-scheme: dark;
+    }
+
+    .date-input:focus {
+      border-color: var(--accent);
+    }
+
+    .step-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .step-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .saved-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 500;
+      gap: 8px;
+    }
+
+    .saved-item-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .saved-item-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .span-badge {
+      font-size: 0.66rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .del-task {
+      background: none;
+      border: none;
+      color: inherit;
+      opacity: 0.65;
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding-left: 6px;
+      flex-shrink: 0;
+    }
+
+    .del-task:hover {
+      opacity: 1;
+    }
+
+    /* Sticker Picker */
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .sticker-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sticker-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .sticker-btn.selected {
+      background: var(--bg-hover);
+      border-color: currentColor;
+    }
+
+    .sticker-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .cal-grid {
+        --cell-pad: 4px;
+      }
+      .day-cell {
+        min-height: 66px;
+      }
+      .task-pill {
+        font-size: 0.64rem;
+        height: 18px;
+        padding: 2px 4px;
+      }
+      .task-spacer {
+        height: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-wrap">
+    <div class="cal-header">
+      <div class="month-nav">
+        <button class="icon-btn" id="prevMonth" title="Previous month">&#8249;</button>
+        <div class="month-title" id="monthTitle">December 2026</div>
+        <button class="icon-btn" id="nextMonth" title="Next month">&#8250;</button>
+        <button class="icon-btn" id="todayBtn">Today</button>
+      </div>
+
+      <div class="controls-group">
+        <div class="segmented" role="group" aria-label="Calendar view mode">
+          <button id="modeFull" class="active">Full</button>
+          <button id="modeMini">Mini</button>
+        </div>
+        <button class="icon-btn" id="toggleCustom" title="Customize look">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+          </svg>
+          <span>Style</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Customization Drawer -->
+    <div class="custom-panel" id="customPanel">
+      <div class="custom-row">
+        <span>Theme Accent</span>
+        <div class="swatch-list" id="accentSwatches"></div>
+      </div>
+
+      <div class="custom-row">
+        <span>Calendar Style</span>
+        <div class="segmented" id="gridStyleSeg">
+          <button data-style="cards" class="active">Soft Cards</button>
+          <button data-style="grid">Minimal Grid</button>
+          <button data-style="zen">Zen</button>
+        </div>
+      </div>
+
+      <div class="custom-row">
+        <span>Week Starts On</span>
+        <div class="segmented" id="weekStartSeg">
+          <button data-start="mon" class="active">Monday</button>
+          <button data-start="sun">Sunday</button>
+        </div>
+      </div>
+
+      <div class="custom-row">
+        <span>Data Backup</span>
+        <div class="backup-actions">
+          <button class="text-link" id="exportData">Export JSON</button>
+          <button class="text-link" id="importData">Import JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" />
+        </div>
+      </div>
+    </div>
+
+    <div class="weekdays" id="weekdaysRow"></div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+
+  <!-- Day Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <div class="modal-date" id="modalDateTitle">Friday, Dec 11</div>
+          <div class="modal-sub">Log accomplishments (1 day or multi-day) &amp; add a sticker</div>
+        </div>
+        <button class="icon-btn" id="closeModal">&#10005;</button>
+      </div>
+
+      <div>
+        <span class="section-label" style="margin-bottom:6px;">Accomplished</span>
+        <div class="add-form">
+          <div class="input-row">
+            <input type="text" class="task-input" id="taskInput" placeholder="e.g., Finished lecture notes..." maxlength="60" />
+            <button class="add-btn" id="addTaskBtn">Add</button>
+          </div>
+          <div class="task-meta-row">
+            <div class="pill-color-picker" id="pillColors" title="Label color"></div>
+            <div class="span-controls">
+              <span>Through:</span>
+              <input type="date" class="date-input" id="endDateInput" />
+              <button type="button" class="step-btn" id="addOneDayBtn" title="Extend by 1 day">+1d</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="saved-tasks" id="savedTasksList"></div>
+
+      <div>
+        <div class="section-header-row">
+          <span class="section-label">Day Sticker</span>
+          <div class="pill-color-picker" id="stickerColors" title="Sticker color"></div>
+        </div>
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_V2 = "notion_calm_tada_calendar_v2";
+    const STORAGE_KEY_V1 = "notion_calm_tada_calendar_v1";
+
+    const ACCENTS = [
+      { id: "lavender", name: "Muted Lavender", hex: "#b4a7d6", soft: "rgba(180, 167, 214, 0.16)" },
+      { id: "sage",     name: "Soft Sage",      hex: "#9cc3a6", soft: "rgba(156, 195, 166, 0.16)" },
+      { id: "rose",     name: "Dusty Rose",     hex: "#d8a2ad", soft: "rgba(216, 162, 173, 0.16)" },
+      { id: "oat",      name: "Warm Yellow",    hex: "#d6c29f", soft: "rgba(214, 194, 159, 0.16)" },
+      { id: "slate",    name: "Slate Blue",     hex: "#95b3d1", soft: "rgba(149, 179, 209, 0.16)" }
+    ];
+
+    const PILL_PALETTE = [
+      { id: "lavender", name: "Lavender",    bg: "rgba(180, 167, 214, 0.20)", fg: "#d3c9eb", dot: "#b4a7d6" },
+      { id: "sage",     name: "Sage",        bg: "rgba(156, 195, 166, 0.20)", fg: "#bce0c5", dot: "#9cc3a6" },
+      { id: "rose",     name: "Dusty Rose",  bg: "rgba(216, 162, 173, 0.20)", fg: "#ecc2cb", dot: "#d8a2ad" },
+      { id: "oat",      name: "Warm Yellow", bg: "rgba(214, 194, 159, 0.22)", fg: "#ebdcb9", dot: "#d6c29f" },
+      { id: "slate",    name: "Slate Blue",  bg: "rgba(149, 179, 209, 0.20)", fg: "#bcd4eb", dot: "#95b3d1" },
+      { id: "peach",    name: "Soft Peach",  bg: "rgba(217, 173, 150, 0.20)", fg: "#ecc9b7", dot: "#d9ad96" }
+    ];
+
+    const STICKERS = {
+      none: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>`,
+      sparkle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.4L19.2 10l-5.4 1.8L12 17.2l-1.8-5.4L4.8 10l5.4-1.6L12 3z"/><path d="M19 16l.7 2.1L21.8 19l-2.1.7L19 21.8l-.7-2.1L16.2 19l2.1-.9L19 16z"/></svg>`,
+      moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+      sprout: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>`,
+      mug: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
+      book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+      heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+      star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      cloud: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+      flower: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a3 3 0 0 1 3 3c0 1.6-1.3 3-3 3s-3-1.4-3-3a3 3 0 0 1 3-3z"/><path d="M12 16c1.7 0 3 1.4 3 3a3 3 0 0 1-6 0c0-1.6 1.3-3 3-3z"/><path d="M2 12a3 3 0 0 1 3-3c1.6 0 3 1.3 3 3s-1.4 3-3 3a3 3 0 0 1-3-3z"/><path d="M16 12c0-1.7 1.4-3 3-3a3 3 0 0 1 0 6c-1.6 0-3-1.3-3-3z"/></svg>`,
+      music: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`
+    };
+
+    let state = {
+      settings: {
+        accent: "lavender",
+        gridStyle: "cards",
+        weekStart: "mon",
+        miniMode: false
+      },
+      tasks: [],     // [{ id, text, color, start: "YYYY-MM-DD", end: "YYYY-MM-DD", created }]
+      stickers: {}   // { "YYYY-MM-DD": { icon: "sparkle", color: "oat" } }
+    };
+
+    let viewDate = new Date();
+    let selectedDateKey = null;
+    let selectedPillColor = "lavender";
+    let selectedStickerColor = "lavender";
+
+    function makeId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    function loadState() {
+      try {
+        const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2);
+          state = {
+            settings: { ...state.settings, ...(parsed.settings || {}) },
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+            stickers: parsed.stickers || {}
+          };
+          return;
+        }
+        // Migrate seamlessly from v1 if present
+        const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
+        if (rawV1) {
+          const old = JSON.parse(rawV1);
+          state.settings = { ...state.settings, ...(old.settings || {}) };
+          const oldDays = old.days || {};
+          let counter = 0;
+          Object.entries(oldDays).forEach(([dateKey, d]) => {
+            if (d.tasks && Array.isArray(d.tasks)) {
+              d.tasks.forEach(t => {
+                state.tasks.push({
+                  id: makeId() + (counter++),
+                  text: t.text,
+                  color: t.color || "lavender",
+                  start: dateKey,
+                  end: dateKey,
+                  created: counter
+                });
+              });
+            }
+            if (d.sticker && d.sticker !== "none") {
+              state.stickers[dateKey] = {
+                icon: d.sticker,
+                color: state.settings.accent || "lavender"
+              };
+            }
+          });
+          saveState();
+        }
+      } catch (e) {
+        console.warn("Storage unavailable, using session memory.");
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function formatKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseKey(key) {
+      const [y, m, d] = key.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDaysToKey(key, delta) {
+      const d = parseKey(key);
+      d.setDate(d.getDate() + delta);
+      return formatKey(d);
+    }
+
+    function formatShortDate(key) {
+      const d = parseKey(key);
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function applyTheme() {
+      const acc = ACCENTS.find(a => a.id === state.settings.accent) || ACCENTS[0];
+      document.documentElement.style.setProperty("--accent", acc.hex);
+      document.documentElement.style.setProperty("--accent-soft", acc.soft);
+
+      document.querySelectorAll("#accentSwatches .swatch").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === acc.id);
+      });
+
+      const grid = document.getElementById("calGrid");
+      grid.classList.remove("style-cards", "style-grid", "style-zen", "is-mini");
+      grid.classList.add(`style-${state.settings.gridStyle}`);
+      if (state.settings.miniMode) grid.classList.add("is-mini");
+
+      document.getElementById("modeFull").classList.toggle("active", !state.settings.miniMode);
+      document.getElementById("modeMini").classList.toggle("active", state.settings.miniMode);
+
+      document.querySelectorAll("#gridStyleSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.style === state.settings.gridStyle);
+      });
+
+      document.querySelectorAll("#weekStartSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.start === state.settings.weekStart);
+      });
+    }
+
+    // Assign non-colliding vertical lanes for a 7-day week row
+    function computeWeekLanes(weekDays) {
+      const weekStartKey = weekDays[0].key;
+      const weekEndKey = weekDays[6].key;
+
+      const overlapping = state.tasks
+        .filter(t => t.start <= weekEndKey && t.end >= weekStartKey)
+        .sort((a, b) => {
+          if (a.start !== b.start) return a.start.localeCompare(b.start);
+          if (a.end !== b.end) return b.end.localeCompare(a.end); // longer spans on top
+          return (a.created || 0) - (b.created || 0);
+        });
+
+      const laneEnds = []; // tracks the last occupied day index (0..6) per lane
+      const cellSlots = Array.from({ length: 7 }, () => []);
+
+      overlapping.forEach(task => {
+        const sIdx = Math.max(0, weekDays.findIndex(d => d.key >= task.start));
+        let eIdx = 6;
+        for (let i = 6; i >= 0; i--) {
+          if (weekDays[i].key <= task.end) {
+            eIdx = i;
+            break;
+          }
+        }
+
+        let lane = 0;
+        while (laneEnds[lane] !== undefined && laneEnds[lane] >= sIdx) {
+          lane++;
+        }
+        laneEnds[lane] = eIdx;
+
+        for (let dIdx = sIdx; dIdx <= eIdx; dIdx++) {
+          const dayKey = weekDays[dIdx].key;
+          cellSlots[dIdx][lane] = {
+            task,
+            contLeft: task.start < dayKey && dIdx > 0,
+            contRight: task.end > dayKey && dIdx < 6,
+            showLabel: task.start === dayKey || dIdx === 0
+          };
+        }
+      });
+
+      return cellSlots;
+    }
+
+    function renderCalendar() {
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      document.getElementById("monthTitle").textContent = `${monthNames[month]} ${year}`;
+
+      const weekdaysRow = document.getElementById("weekdaysRow");
+      const labels = state.settings.weekStart === "mon"
+        ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      weekdaysRow.innerHTML = labels.map(d => `<div class="weekday">${d}</div>`).join("");
+
+      const firstDay = new Date(year, month, 1);
+      let startOffset = firstDay.getDay();
+      if (state.settings.weekStart === "mon") {
+        startOffset = (startOffset + 6) % 7;
+      }
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+      const todayKey = formatKey(new Date());
+
+      const cells = [];
+      for (let i = 0; i < totalCells; i++) {
+        let cellDate;
+        let isOutside = false;
+
+        if (i < startOffset) {
+          cellDate = new Date(year, month - 1, prevMonthDays - startOffset + i + 1);
+          isOutside = true;
+        } else if (i >= startOffset + daysInMonth) {
+          cellDate = new Date(year, month + 1, i - (startOffset + daysInMonth) + 1);
+          isOutside = true;
+        } else {
+          cellDate = new Date(year, month, i - startOffset + 1);
+        }
+
+        cells.push({
+          date: cellDate,
+          key: formatKey(cellDate),
+          isOutside
+        });
+      }
+
+      const grid = document.getElementById("calGrid");
+      grid.innerHTML = "";
+
+      for (let w = 0; w < cells.length; w += 7) {
+        const weekDays = cells.slice(w, w + 7);
+        const weekSlots = computeWeekLanes(weekDays);
+
+        weekDays.forEach((dayObj, dIdx) => {
+          const { date: cellDate, key, isOutside } = dayObj;
+          const slots = weekSlots[dIdx];
+          const stickerEntry = state.stickers[key];
+
+          const cell = document.createElement("div");
+          cell.className = "day-cell";
+          if (isOutside) cell.classList.add("outside");
+          if (key === todayKey) cell.classList.add("today");
+
+          let stickerHtml = "";
+          if (stickerEntry && stickerEntry.icon && stickerEntry.icon !== "none" && STICKERS[stickerEntry.icon]) {
+            const sPal = PILL_PALETTE.find(p => p.id === stickerEntry.color);
+            const sColor = sPal ? sPal.dot : "var(--accent)";
+            stickerHtml = `<span class="day-sticker" style="color:${sColor};">${STICKERS[stickerEntry.icon]}</span>`;
+          }
+
+          let pillsHtml = "";
+          if (state.settings.miniMode) {
+            const activeTasks = slots.filter(Boolean);
+            pillsHtml = activeTasks.map(slot => {
+              const pal = PILL_PALETTE.find(p => p.id === slot.task.color) || PILL_PALETTE[0];
+              return `<div class="task-pill" style="background:${pal.dot};color:${pal.fg};" title="${escapeHtml(slot.task.text)}">${escapeHtml(slot.task.text)}</div>`;
+            }).join("");
+          } else {
+            for (let lane = 0; lane < slots.length; lane++) {
+              const slot = slots[lane];
+              if (!slot) {
+                pillsHtml += `<div class="task-spacer"></div>`;
+              } else {
+                const pal = PILL_PALETTE.find(p => p.id === slot.task.color) || PILL_PALETTE[0];
+                const cls = ["task-pill"];
+                if (slot.contLeft) cls.push("cont-left");
+                if (slot.contRight) cls.push("cont-right");
+                const labelText = slot.showLabel ? escapeHtml(slot.task.text) : "&nbsp;";
+                pillsHtml += `<div class="${cls.join(" ")}" style="background:${pal.bg};color:${pal.fg};" title="${escapeHtml(slot.task.text)}">${labelText}</div>`;
+              }
+            }
+          }
+
+          cell.innerHTML = `
+            <div class="day-top">
+              <span class="day-num">${cellDate.getDate()}</span>
+              ${stickerHtml}
+            </div>
+            <div class="pills-wrap">${pillsHtml}</div>
+          `;
+
+          cell.addEventListener("click", () => openDayModal(cellDate));
+          grid.appendChild(cell);
+        });
+      }
+    }
+
+    function openDayModal(dateObj) {
+      selectedDateKey = formatKey(dateObj);
+      const opts = { weekday: "long", month: "short", day: "numeric" };
+      document.getElementById("modalDateTitle").textContent = dateObj.toLocaleDateString("en-US", opts);
+      document.getElementById("taskInput").value = "";
+
+      const endInput = document.getElementById("endDateInput");
+      endInput.min = selectedDateKey;
+      endInput.value = selectedDateKey;
+
+      const existingSticker = state.stickers[selectedDateKey];
+      if (existingSticker && existingSticker.color) {
+        selectedStickerColor = existingSticker.color;
+      } else {
+        selectedStickerColor = selectedPillColor;
+      }
+
+      renderModalContent();
+      document.getElementById("modalBackdrop").classList.add("open");
+      setTimeout(() => document.getElementById("taskInput").focus(), 40);
+    }
+
+    function updateStickerSwatchUI() {
+      document.querySelectorAll("#stickerColors .pill-dot").forEach(dot => {
+        dot.classList.toggle("selected", dot.dataset.id === selectedStickerColor);
+      });
+      const pal = PILL_PALETTE.find(p => p.id === selectedStickerColor) || PILL_PALETTE[0];
+      document.querySelectorAll("#stickerGrid .sticker-btn").forEach(btn => {
+        if (btn.classList.contains("selected") && btn.dataset.sticker !== "none") {
+          btn.style.color = pal.dot;
+        } else {
+          btn.style.color = "";
+        }
+      });
+    }
+
+    function renderModalContent() {
+      const matchingTasks = state.tasks.filter(
+        t => t.start <= selectedDateKey && t.end >= selectedDateKey
+      );
+      const listEl = document.getElementById("savedTasksList");
+
+      if (matchingTasks.length === 0) {
+        listEl.innerHTML = `<div style="font-size:0.78rem;color:var(--text-faint);padding:4px 0;">No accomplishments logged on this day yet.</div>`;
+      } else {
+        listEl.innerHTML = matchingTasks.map(t => {
+          const pal = PILL_PALETTE.find(p => p.id === t.color) || PILL_PALETTE[0];
+          const isMulti = t.start !== t.end;
+          const spanTag = isMulti
+            ? `<span class="span-badge">${formatShortDate(t.start)} – ${formatShortDate(t.end)}</span>`
+            : "";
+          return `
+            <div class="saved-item" style="background:${pal.bg};color:${pal.fg};">
+              <div class="saved-item-main">
+                <span class="saved-item-text">${escapeHtml(t.text)}</span>
+                ${spanTag}
+              </div>
+              <button class="del-task" data-id="${t.id}" title="Remove">&#10005;</button>
+            </div>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll(".del-task").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            saveState();
+            renderModalContent();
+            renderCalendar();
+          });
+        });
+      }
+
+      const stickerEntry = state.stickers[selectedDateKey];
+      const activeIcon = (stickerEntry && stickerEntry.icon) ? stickerEntry.icon : "none";
+      document.querySelectorAll("#stickerGrid .sticker-btn").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.sticker === activeIcon);
+      });
+      updateStickerSwatchUI();
+    }
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const text = input.value.trim();
+      if (!text || !selectedDateKey) return;
+
+      const endInput = document.getElementById("endDateInput");
+      let endKey = endInput.value || selectedDateKey;
+      if (endKey < selectedDateKey) endKey = selectedDateKey;
+
+      state.tasks.push({
+        id: makeId(),
+        text,
+        color: selectedPillColor,
+        start: selectedDateKey,
+        end: endKey,
+        created: Date.now()
+      });
+
+      input.value = "";
+      endInput.value = selectedDateKey;
+      saveState();
+      renderModalContent();
+      renderCalendar();
+    }
+
+    function initControls() {
+      // Theme accent swatches
+      const swatchContainer = document.getElementById("accentSwatches");
+      swatchContainer.innerHTML = ACCENTS.map(a =>
+        `<div class="swatch" data-id="${a.id}" title="${a.name}" style="background:${a.hex};"></div>`
+      ).join("");
+      swatchContainer.querySelectorAll(".swatch").forEach(el => {
+        el.addEventListener("click", () => {
+          state.settings.accent = el.dataset.id;
+          saveState();
+          applyTheme();
+        });
+      });
+
+      // Pill color dots
+      const pillContainer = document.getElementById("pillColors");
+      pillContainer.innerHTML = PILL_PALETTE.map(p =>
+        `<div class="pill-dot ${p.id === selectedPillColor ? "selected" : ""}" data-id="${p.id}" title="${p.name}" style="background:${p.dot};"></div>`
+      ).join("");
+      pillContainer.querySelectorAll(".pill-dot").forEach(el => {
+        el.addEventListener("click", () => {
+          selectedPillColor = el.dataset.id;
+          pillContainer.querySelectorAll(".pill-dot").forEach(d => d.classList.remove("selected"));
+          el.classList.add("selected");
+
+          // Sync sticker color if no sticker is placed on this day yet
+          if (selectedDateKey && !state.stickers[selectedDateKey]) {
+            selectedStickerColor = selectedPillColor;
+            updateStickerSwatchUI();
+          }
+        });
+      });
+
+      // Sticker color dots
+      const stickerColorContainer = document.getElementById("stickerColors");
+      stickerColorContainer.innerHTML = PILL_PALETTE.map(p =>
+        `<div class="pill-dot ${p.id === selectedStickerColor ? "selected" : ""}" data-id="${p.id}" title="${p.name}" style="background:${p.dot};"></div>`
+      ).join("");
+      stickerColorContainer.querySelectorAll(".pill-dot").forEach(el => {
+        el.addEventListener("click", () => {
+          selectedStickerColor = el.dataset.id;
+          if (selectedDateKey && state.stickers[selectedDateKey]) {
+            state.stickers[selectedDateKey].color = selectedStickerColor;
+            saveState();
+            renderCalendar();
+          }
+          updateStickerSwatchUI();
+        });
+      });
+
+      // +1d quick extend button
+      document.getElementById("addOneDayBtn").addEventListener("click", () => {
+        const endInput = document.getElementById("endDateInput");
+        const base = endInput.value && endInput.value >= selectedDateKey ? endInput.value : selectedDateKey;
+        endInput.value = addDaysToKey(base, 1);
+      });
+
+      // Sticker grid
+      const stickerGrid = document.getElementById("stickerGrid");
+      stickerGrid.innerHTML = Object.entries(STICKERS).map(([key, svg]) =>
+        `<button class="sticker-btn" data-sticker="${key}" title="${key}">${svg}</button>`
+      ).join("");
+      stickerGrid.querySelectorAll(".sticker-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!selectedDateKey) return;
+          const icon = btn.dataset.sticker;
+          if (icon === "none") {
+            delete state.stickers[selectedDateKey];
+          } else {
+            state.stickers[selectedDateKey] = {
+              icon,
+              color: selectedStickerColor
+            };
+          }
+          saveState();
+          renderModalContent();
+          renderCalendar();
+        });
+      });
+
+      // Month navigation
+      document.getElementById("prevMonth").addEventListener("click", () => {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+        renderCalendar();
+      });
+      document.getElementById("nextMonth").addEventListener("click", () => {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+        renderCalendar();
+      });
+      document.getElementById("todayBtn").addEventListener("click", () => {
+        viewDate = new Date();
+        renderCalendar();
+      });
+
+      // Mode & Style toggles
+      document.getElementById("modeFull").addEventListener("click", () => {
+        state.settings.miniMode = false;
+        saveState();
+        applyTheme();
+        renderCalendar();
+      });
+      document.getElementById("modeMini").addEventListener("click", () => {
+        state.settings.miniMode = true;
+        saveState();
+        applyTheme();
+        renderCalendar();
+      });
+      document.getElementById("toggleCustom").addEventListener("click", () => {
+        document.getElementById("customPanel").classList.toggle("open");
+        document.getElementById("toggleCustom").classList.toggle("active");
+      });
+
+      document.querySelectorAll("#gridStyleSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.gridStyle = btn.dataset.style;
+          saveState();
+          applyTheme();
+        });
+      });
+
+      document.querySelectorAll("#weekStartSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.weekStart = btn.dataset.start;
+          saveState();
+          applyTheme();
+          renderCalendar();
+        });
+      });
+
+      // Modal events
+      document.getElementById("addTaskBtn").addEventListener("click", addTask);
+      document.getElementById("taskInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") addTask();
+      });
+      document.getElementById("closeModal").addEventListener("click", () => {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      });
+      document.getElementById("modalBackdrop").addEventListener("click", e => {
+        if (e.target.id === "modalBackdrop") {
+          document.getElementById("modalBackdrop").classList.remove("open");
+        }
+      });
+
+      // Backup Export / Import
+      document.getElementById("exportData").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "notion-calendar-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("importData").addEventListener("click", () => {
+        document.getElementById("importFile").click();
+      });
+      document.getElementById("importFile").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && (imported.tasks || imported.days)) {
+              if (imported.tasks) {
+                state = imported;
+              }
+              saveState();
+              applyTheme();
+              renderCalendar();
+            }
+          } catch (err) {}
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    loadState();
+    initControls();
+    applyTheme();
+    renderCalendar();
+  </script>
+</body>
+</html>
