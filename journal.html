@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calm Multi-Paper Digital Journal</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #191919;
+      --bg-surface: #202020;
+      --bg-elevated: #272727;
+      --bg-hover: #2e2e2e;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text-main: #ebebeb;
+      --text-muted: #939398;
+      --text-faint: #606065;
+      --accent: #b4a7d6;
+      --accent-soft: rgba(180, 167, 214, 0.16);
+      --paper-bg: #1f1f1f;
+      --line-color: rgba(255, 255, 255, 0.09);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --journal-font: var(--font-sans);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    .widget-wrap {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: clamp(10px, 2.5vw, 18px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Category Tabs Bar */
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cat-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      max-width: 180px;
+    }
+
+    .cat-tab:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .cat-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .cat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cat-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .icon-btn.round {
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 7px 10px;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .page-indicator {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding: 0 4px;
+      user-select: none;
+    }
+
+    /* Drawers (Paper Settings, Sticker Picker) */
+    .drawer {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer.open {
+      display: flex;
+    }
+
+    .drawer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      flex-wrap: wrap;
+    }
+
+    .segmented button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--bg-surface);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .swatch-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch.selected {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--bg-surface);
+    }
+
+    .sticker-palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+
+    .sticker-pick-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sticker-pick-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .sticker-pick-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .text-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.72rem;
+    }
+
+    .text-link:hover {
+      color: var(--accent);
+    }
+
+    /* ================= COVER VIEW ================= */
+    .cover-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0 6px;
+    }
+
+    .cover-stage.open {
+      display: flex;
+    }
+
+    .book-cover {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 3 / 4;
+      min-height: 390px;
+      border-radius: 6px 16px 16px 6px;
+      position: relative;
+      padding: 28px 28px 28px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        -6px 10px 28px rgba(0, 0, 0, 0.45),
+        inset 10px 0 18px rgba(0, 0, 0, 0.28);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 16px;
+      width: 2px;
+      background: rgba(0, 0, 0, 0.35);
+      box-shadow: 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .book-cover.bind-stitched::after {
+      content: "";
+      position: absolute;
+      inset: 12px 12px 12px 26px;
+      border: 1px dashed var(--cover-foil, #b4a7d6);
+      border-radius: 4px 10px 10px 4px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .cover-ribbon {
+      display: none;
+      position: absolute;
+      top: 0;
+      right: 26px;
+      width: 14px;
+      height: 54px;
+      background: var(--cover-foil, #b4a7d6);
+      opacity: 0.85;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+    }
+
+    .book-cover.bind-ribbon .cover-ribbon {
+      display: block;
+    }
+
+    .cover-top-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cover-foil, #b4a7d6);
+      opacity: 0.85;
+    }
+
+    .cover-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      z-index: 2;
+    }
+
+    .cover-emblem {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cover-foil, #b4a7d6);
+    }
+
+    .cover-emblem svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .cover-title-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid transparent;
+      color: #f2f2f2;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      text-align: center;
+      width: 100%;
+      outline: none;
+      padding: 2px 4px;
+    }
+
+    .cover-title-input:focus {
+      border-bottom-color: var(--cover-foil, #b4a7d6);
+    }
+
+    .cover-sub-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid transparent;
+      color: rgba(235, 235, 235, 0.68);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      text-align: center;
+      width: 100%;
+      outline: none;
+      padding: 2px 4px;
+    }
+
+    .cover-sub-input:focus {
+      border-bottom-color: var(--cover-foil, #b4a7d6);
+    }
+
+    .cover-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: rgba(235, 235, 235, 0.55);
+      z-index: 2;
+    }
+
+    .open-book-btn {
+      background: var(--cover-foil, #b4a7d6);
+      color: #191919;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .open-book-btn:hover {
+      opacity: 0.9;
+    }
+
+    .cover-customizer {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= PAPER WRITING VIEW ================= */
+    .paper-stage {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .paper-stage.hidden {
+      display: none;
+    }
+
+    .paper-sheet {
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(16px, 3vw, 26px);
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      transition: background-color 0.2s ease;
+    }
+
+    /* Paper Patterns */
+    .paper-sheet.pattern-solid {
+      background-image: none;
+    }
+
+    .paper-sheet.pattern-lined {
+      background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--line-color) calc(100% - 1px));
+      background-size: 100% 28px;
+      background-position: 0 18px;
+    }
+
+    .paper-sheet.pattern-grid {
+      background-image:
+        linear-gradient(to right, var(--line-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line-color) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 18px;
+    }
+
+    .paper-sheet.pattern-dotted {
+      background-image: radial-gradient(circle, var(--line-color) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      background-position: 12px 14px;
+    }
+
+    .entry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+      z-index: 2;
+    }
+
+    .entry-title-input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: var(--journal-font);
+      font-size: 1.05rem;
+      font-weight: 600;
+      outline: none;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .entry-title-input::placeholder {
+      color: var(--text-faint);
+    }
+
+    /* Editable Date Input */
+    .entry-date-input {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      padding: 3px 6px;
+      outline: none;
+      cursor: pointer;
+      color-scheme: dark;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .entry-date-input:hover,
+    .entry-date-input:focus {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .entry-body-area {
+      width: 100%;
+      min-height: 290px;
+      background: transparent;
+      border: none;
+      resize: none;
+      outline: none;
+      color: var(--text-main);
+      font-family: var(--journal-font);
+      font-size: 0.92rem;
+      line-height: 28px;
+      padding-top: 2px;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .entry-body-area::placeholder {
+      color: var(--text-faint);
+    }
+
+    /* Placed Draggable Stickers */
+    .placed-sticker {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      z-index: 5;
+      border-radius: 8px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .placed-sticker:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: scale(1.08);
+    }
+
+    .placed-sticker:active {
+      cursor: grabbing;
+      transform: scale(1.14);
+    }
+
+    .placed-sticker svg {
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+    }
+
+    .sticker-remove {
+      display: none;
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2b2b2b;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 10px;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .placed-sticker:hover .sticker-remove {
+      display: flex;
+    }
+
+    /* Modal for New Category */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 340px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .modal-input:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #191919;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-wrap">
+    <!-- Top Category Tabs -->
+    <div class="cat-bar">
+      <div class="cat-tabs" id="catTabs"></div>
+      <button class="icon-btn round" id="newCatBtn" title="Add journal category">+ Category</button>
+    </div>
+
+    <!-- Main Toolbar -->
+    <div class="toolbar">
+      <div class="tool-group">
+        <button class="icon-btn" id="toggleCoverBtn" title="View or customize notebook cover">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span id="coverBtnLabel">Cover</span>
+        </button>
+
+        <div class="tool-group" id="pageNavGroup">
+          <button class="icon-btn" id="prevEntryBtn" title="Older page">&#8249;</button>
+          <span class="page-indicator" id="pageIndicator">Page 1 of 1</span>
+          <button class="icon-btn" id="nextEntryBtn" title="Newer page">&#8250;</button>
+          <button class="icon-btn" id="newEntryBtn" title="Start a fresh page">+ Page</button>
+        </div>
+      </div>
+
+      <div class="tool-group" id="paperToolsGroup">
+        <button class="icon-btn" id="togglePaperDrawer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Paper</span>
+        </button>
+        <button class="icon-btn" id="toggleStickerDrawer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.4L19.2 10l-5.4 1.8L12 17.2l-1.8-5.4L4.8 10l5.4-1.6L12 3z"/></svg>
+          <span>Stickers</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Paper & Style Customization Drawer -->
+    <div class="drawer" id="paperDrawer">
+      <div class="drawer-row">
+        <span>Paper Style</span>
+        <div class="segmented" id="paperStyleSeg">
+          <button data-pattern="solid">Solid</button>
+          <button data-pattern="lined" class="active">Lined</button>
+          <button data-pattern="grid">Square Grid</button>
+          <button data-pattern="dotted">Dotted</button>
+        </div>
+      </div>
+
+      <div class="drawer-row">
+        <span>Paper Background</span>
+        <div class="swatch-list" id="paperBgSwatches"></div>
+      </div>
+
+      <div class="drawer-row">
+        <span>Line / Dot Color</span>
+        <div class="swatch-list" id="lineColorSwatches"></div>
+      </div>
+
+      <div class="drawer-row">
+        <span>Writing Font</span>
+        <div class="segmented" id="fontSeg">
+          <button data-font="sans" class="active">Clean Sans</button>
+          <button data-font="serif">Editorial Serif</button>
+          <button data-font="mono">Cozy Mono</button>
+        </div>
+      </div>
+
+      <div class="drawer-row">
+        <span>Notebook &amp; Backup</span>
+        <div class="tool-group">
+          <button class="text-link" id="deletePageBtn">Delete Page</button>
+          <span style="color:var(--text-faint)">·</span>
+          <button class="text-link" id="deleteCatBtn">Delete Category</button>
+          <span style="color:var(--text-faint)">·</span>
+          <button class="text-link" id="exportBtn">Export JSON</button>
+          <button class="text-link" id="importBtn">Import JSON</button>
+          <input type="file" id="importInput" accept=".json" style="display:none" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticker Drawer -->
+    <div class="drawer" id="stickerDrawer">
+      <div class="drawer-row">
+        <span>Sticker Color (click a sticker below to place, then drag on page)</span>
+        <div class="swatch-list" id="stickerColorSwatches"></div>
+      </div>
+      <div class="sticker-palette" id="stickerPalette"></div>
+    </div>
+
+    <!-- Cover Stage (Closed Notebook + Cover Customizer) -->
+    <div class="cover-stage" id="coverStage">
+      <div class="book-cover" id="bookCover">
+        <div class="cover-ribbon"></div>
+        <div class="cover-top-tag" id="coverCategoryTag">JOURNAL</div>
+
+        <div class="cover-center">
+          <div class="cover-emblem" id="coverEmblem"></div>
+          <input type="text" class="cover-title-input" id="coverTitleInput" maxlength="32" placeholder="Notebook Title" />
+          <input type="text" class="cover-sub-input" id="coverSubInput" maxlength="48" placeholder="Add a quiet subtitle..." />
+        </div>
+
+        <div class="cover-footer">
+          <span id="coverPageCount">1 page</span>
+          <button class="open-book-btn" id="openBookBtn">Open Pages &#8594;</button>
+        </div>
+      </div>
+
+      <div class="cover-customizer">
+        <div class="drawer-row">
+          <span>Cover Color</span>
+          <div class="swatch-list" id="coverBgSwatches"></div>
+        </div>
+        <div class="drawer-row">
+          <span>Foil &amp; Emblem Color</span>
+          <div class="swatch-list" id="coverFoilSwatches"></div>
+        </div>
+        <div class="drawer-row">
+          <span>Binding Style</span>
+          <div class="segmented" id="bindingSeg">
+            <button data-bind="minimal" class="active">Minimal</button>
+            <button data-bind="stitched">Stitched</button>
+            <button data-bind="ribbon">Ribbon</button>
+          </div>
+        </div>
+        <div class="drawer-row">
+          <span>Cover Emblem</span>
+          <div class="sticker-palette" id="coverEmblemPicker"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paper Writing Stage -->
+    <div class="paper-stage" id="paperStage">
+      <div class="paper-sheet pattern-lined" id="paperSheet">
+        <div class="entry-header">
+          <input type="text" class="entry-title-input" id="entryTitleInput" placeholder="Entry title or topic..." maxlength="64" />
+          <input type="date" class="entry-date-input" id="entryDateInput" title="Change entry date" />
+        </div>
+        <textarea class="entry-body-area" id="entryBodyArea" placeholder="Write freely..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Category Modal -->
+  <div class="modal-backdrop" id="catModalBackdrop">
+    <div class="modal-card">
+      <div style="font-size:0.92rem;font-weight:600;">New Journal Category</div>
+      <input type="text" class="modal-input" id="newCatNameInput" placeholder="e.g., Reading Notes, Gratitude..." maxlength="26" />
+      <div class="modal-actions">
+        <button class="icon-btn" id="cancelCatModal">Cancel</button>
+        <button class="primary-btn" id="confirmCatModal">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "notion_calm_digital_journal_v1";
+
+    const PAPER_BACKGROUNDS = [
+      { id: "notion",   name: "Notion Dark",    hex: "#1f1f1f" },
+      { id: "charcoal", name: "Deep Charcoal",  hex: "#191919" },
+      { id: "espresso", name: "Warm Espresso",  hex: "#231f1d" },
+      { id: "slate",    name: "Midnight Slate", hex: "#1b2028" },
+      { id: "moss",     name: "Moss Dusk",      hex: "#1b221e" },
+      { id: "plum",     name: "Plum Shadow",    hex: "#221c24" }
+    ];
+
+    const LINE_COLORS = [
+      { id: "frost",    name: "Subtle Frost",   css: "rgba(255, 255, 255, 0.09)", dot: "#7c7c82" },
+      { id: "lavender", name: "Muted Lavender", css: "rgba(180, 167, 214, 0.24)", dot: "#b4a7d6" },
+      { id: "sage",     name: "Soft Sage",      css: "rgba(156, 195, 166, 0.24)", dot: "#9cc3a6" },
+      { id: "oat",      name: "Warm Yellow",    css: "rgba(214, 194, 159, 0.24)", dot: "#d6c29f" },
+      { id: "rose",     name: "Dusty Rose",     css: "rgba(216, 162, 173, 0.24)", dot: "#d8a2ad" },
+      { id: "slate",    name: "Slate Blue",     css: "rgba(149, 179, 209, 0.24)", dot: "#95b3d1" }
+    ];
+
+    const PALETTE = [
+      { id: "lavender", name: "Lavender",    hex: "#b4a7d6", soft: "rgba(180, 167, 214, 0.16)" },
+      { id: "sage",     name: "Sage",        hex: "#9cc3a6", soft: "rgba(156, 195, 166, 0.16)" },
+      { id: "rose",     name: "Dusty Rose",  hex: "#d8a2ad", soft: "rgba(216, 162, 173, 0.16)" },
+      { id: "oat",      name: "Warm Yellow", hex: "#d6c29f", soft: "rgba(214, 194, 159, 0.16)" },
+      { id: "slate",    name: "Slate Blue",  hex: "#95b3d1", soft: "rgba(149, 179, 209, 0.16)" },
+      { id: "peach",    name: "Soft Peach",  hex: "#d9ad96", soft: "rgba(217, 173, 150, 0.16)" }
+    ];
+
+    const COVER_COLORS = [
+      { id: "obsidian", name: "Charcoal Linen", hex: "#232326" },
+      { id: "espresso", name: "Espresso",       hex: "#2c2420" },
+      { id: "sage",     name: "Deep Sage",      hex: "#212b25" },
+      { id: "indigo",   name: "Night Indigo",   hex: "#202531" },
+      { id: "plum",     name: "Muted Plum",     hex: "#2b222d" },
+      { id: "clay",     name: "Warm Clay",      hex: "#2e2422" }
+    ];
+
+    const STICKERS = {
+      sparkle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.4L19.2 10l-5.4 1.8L12 17.2l-1.8-5.4L4.8 10l5.4-1.6L12 3z"/><path d="M19 16l.7 2.1L21.8 19l-2.1.7L19 21.8l-.7-2.1L16.2 19l2.1-.9L19 16z"/></svg>`,
+      moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+      sprout: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>`,
+      book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+      mug: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
+      arch: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V11c0-4.5 7-8 7-8s7 3.5 7 8v10H5z"/><path d="M9 21v-8c0-2.5 3-4.5 3-4.5s3 2 3 4.5v8"/><circle cx="12" cy="6.5" r="1"/></svg>`,
+      heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+      star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      cloud: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+      flower: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a3 3 0 0 1 3 3c0 1.6-1.3 3-3 3s-3-1.4-3-3a3 3 0 0 1 3-3z"/><path d="M12 16c1.7 0 3 1.4 3 3a3 3 0 0 1-6 0c0-1.6 1.3-3 3-3z"/><path d="M2 12a3 3 0 0 1 3-3c1.6 0 3 1.3 3 3s-1.4 3-3 3a3 3 0 0 1-3-3z"/><path d="M16 12c0-1.7 1.4-3 3-3a3 3 0 0 1 0 6c-1.6 0-3-1.3-3-3z"/></svg>`,
+      feather: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>`,
+      music: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`
+    };
+
+    function todayIso() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function ensureEntryIso(entry) {
+      if (entry.isoDate && /^\d{4}-\d{2}-\d{2}$/.test(entry.isoDate)) {
+        return entry.isoDate;
+      }
+      if (entry.date) {
+        const parsed = new Date(entry.date);
+        if (!isNaN(parsed.getTime())) {
+          const y = parsed.getFullYear();
+          const m = String(parsed.getMonth() + 1).padStart(2, "0");
+          const day = String(parsed.getDate()).padStart(2, "0");
+          entry.isoDate = `${y}-${m}-${day}`;
+          return entry.isoDate;
+        }
+      }
+      entry.isoDate = todayIso();
+      return entry.isoDate;
+    }
+
+    function makeId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    let state = {
+      activeCatId: "cat-daily",
+      coverOpen: false,
+      selectedStickerColor: "lavender",
+      categories: [
+        {
+          id: "cat-daily",
+          name: "Daily Reflections",
+          cover: {
+            title: "Daily Reflections",
+            subtitle: "Quiet thoughts & small wins",
+            bg: "obsidian",
+            foil: "lavender",
+            binding: "ribbon",
+            emblem: "moon"
+          },
+          paper: {
+            pattern: "lined",
+            bg: "notion",
+            line: "frost",
+            font: "sans"
+          },
+          activeEntryIdx: 0,
+          entries: [
+            {
+              id: "e1",
+              title: "Today's Mindful Check-In",
+              isoDate: todayIso(),
+              body: "A calm space to unload thoughts, jot down study notes, or reflect without pressure.\n\nClick the date in the top-right corner anytime to backdate an entry from a previous day, or use Paper and Cover above to customize this notebook.",
+              stickers: [
+                { id: "s1", icon: "sparkle", color: "lavender", x: 86, y: 74 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "cat-uni",
+          name: "Uni & Study",
+          cover: {
+            title: "Uni & Study Notes",
+            subtitle: "Lecture takeaways & concepts",
+            bg: "sage",
+            foil: "sage",
+            binding: "stitched",
+            emblem: "book"
+          },
+          paper: {
+            pattern: "grid",
+            bg: "moss",
+            line: "sage",
+            font: "sans"
+          },
+          activeEntryIdx: 0,
+          entries: [
+            {
+              id: "e2",
+              title: "Lecture Summary",
+              isoDate: todayIso(),
+              body: "",
+              stickers: []
+            }
+          ]
+        },
+        {
+          id: "cat-dump",
+          name: "Brain Dump",
+          cover: {
+            title: "Brain Dump",
+            subtitle: "Clear the mental desk",
+            bg: "espresso",
+            foil: "oat",
+            binding: "minimal",
+            emblem: "mug"
+          },
+          paper: {
+            pattern: "dotted",
+            bg: "espresso",
+            line: "oat",
+            font: "mono"
+          },
+          activeEntryIdx: 0,
+          entries: [
+            {
+              id: "e3",
+              title: "Loose Thoughts",
+              isoDate: todayIso(),
+              body: "",
+              stickers: []
+            }
+          ]
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+            state = parsed;
+            state.categories.forEach(cat => {
+              (cat.entries || []).forEach(ensureEntryIso);
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getActiveCategory() {
+      return state.categories.find(c => c.id === state.activeCatId) || state.categories[0];
+    }
+
+    function getActiveEntry(cat) {
+      if (!cat.entries || cat.entries.length === 0) {
+        cat.entries = [{ id: makeId(), title: "", isoDate: todayIso(), body: "", stickers: [] }];
+        cat.activeEntryIdx = 0;
+      }
+      if (cat.activeEntryIdx < 0 || cat.activeEntryIdx >= cat.entries.length) {
+        cat.activeEntryIdx = 0;
+      }
+      const entry = cat.entries[cat.activeEntryIdx];
+      ensureEntryIso(entry);
+      return entry;
+    }
+
+    function autoGrowTextarea(el) {
+      el.style.height = "auto";
+      el.style.height = Math.max(290, el.scrollHeight) + "px";
+    }
+
+    function applyVisualTheme() {
+      const cat = getActiveCategory();
+      const foilObj = PALETTE.find(p => p.id === cat.cover.foil) || PALETTE[0];
+      document.documentElement.style.setProperty("--accent", foilObj.hex);
+      document.documentElement.style.setProperty("--accent-soft", foilObj.soft);
+
+      const paperBgObj = PAPER_BACKGROUNDS.find(b => b.id === cat.paper.bg) || PAPER_BACKGROUNDS[0];
+      const lineObj = LINE_COLORS.find(l => l.id === cat.paper.line) || LINE_COLORS[0];
+      document.documentElement.style.setProperty("--paper-bg", paperBgObj.hex);
+      document.documentElement.style.setProperty("--line-color", lineObj.css);
+
+      const fontMap = {
+        sans: "var(--font-sans)",
+        serif: "var(--font-serif)",
+        mono: "var(--font-mono)"
+      };
+      document.documentElement.style.setProperty("--journal-font", fontMap[cat.paper.font] || fontMap.sans);
+
+      const sheet = document.getElementById("paperSheet");
+      sheet.classList.remove("pattern-solid", "pattern-lined", "pattern-grid", "pattern-dotted");
+      sheet.classList.add(`pattern-${cat.paper.pattern}`);
+
+      document.querySelectorAll("#paperStyleSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pattern === cat.paper.pattern);
+      });
+      document.querySelectorAll("#fontSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.font === cat.paper.font);
+      });
+      document.querySelectorAll("#paperBgSwatches .swatch").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === cat.paper.bg);
+      });
+      document.querySelectorAll("#lineColorSwatches .swatch").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === cat.paper.line);
+      });
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("catTabs");
+      container.innerHTML = "";
+      state.categories.forEach(cat => {
+        const foil = PALETTE.find(p => p.id === cat.cover.foil) || PALETTE[0];
+        const btn = document.createElement("button");
+        btn.className = "cat-tab" + (cat.id === state.activeCatId ? " active" : "");
+        btn.innerHTML = `<span class="cat-dot" style="background:${foil.hex};"></span><span class="cat-name">${escapeHtml(cat.name)}</span>`;
+        btn.addEventListener("click", () => {
+          state.activeCatId = cat.id;
+          saveState();
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCoverView() {
+      const cat = getActiveCategory();
+      const coverEl = document.getElementById("bookCover");
+      const bgObj = COVER_COLORS.find(c => c.id === cat.cover.bg) || COVER_COLORS[0];
+      const foilObj = PALETTE.find(p => p.id === cat.cover.foil) || PALETTE[0];
+
+      coverEl.style.backgroundColor = bgObj.hex;
+      coverEl.style.setProperty("--cover-foil", foilObj.hex);
+      coverEl.classList.remove("bind-minimal", "bind-stitched", "bind-ribbon");
+      coverEl.classList.add(`bind-${cat.cover.binding || "minimal"}`);
+
+      document.getElementById("coverCategoryTag").textContent = cat.name.toUpperCase();
+      document.getElementById("coverEmblem").innerHTML = STICKERS[cat.cover.emblem] || STICKERS.moon;
+      document.getElementById("coverTitleInput").value = cat.cover.title;
+      document.getElementById("coverSubInput").value = cat.cover.subtitle || "";
+      const count = cat.entries.length;
+      document.getElementById("coverPageCount").textContent = `${count} ${count === 1 ? "page" : "pages"}`;
+
+      document.querySelectorAll("#coverBgSwatches .swatch").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === cat.cover.bg);
+      });
+      document.querySelectorAll("#coverFoilSwatches .swatch").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === cat.cover.foil);
+      });
+      document.querySelectorAll("#bindingSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.bind === cat.cover.binding);
+      });
+    }
+
+    function renderEntryView() {
+      const cat = getActiveCategory();
+      const entry = getActiveEntry(cat);
+
+      document.getElementById("pageIndicator").textContent = `Page ${cat.activeEntryIdx + 1} of ${cat.entries.length}`;
+      document.getElementById("entryTitleInput").value = entry.title || "";
+      document.getElementById("entryDateInput").value = ensureEntryIso(entry);
+
+      const bodyEl = document.getElementById("entryBodyArea");
+      bodyEl.value = entry.body || "";
+      autoGrowTextarea(bodyEl);
+
+      renderPlacedStickers(entry);
+    }
+
+    function renderPlacedStickers(entry) {
+      const sheet = document.getElementById("paperSheet");
+      sheet.querySelectorAll(".placed-sticker").forEach(el => el.remove());
+
+      (entry.stickers || []).forEach(st => {
+        const pal = PALETTE.find(p => p.id === st.color) || PALETTE[0];
+        const el = document.createElement("div");
+        el.className = "placed-sticker";
+        el.style.left = `${st.x}%`;
+        el.style.top = `${st.y}%`;
+        el.style.color = pal.hex;
+        el.innerHTML = `${STICKERS[st.icon] || STICKERS.sparkle}<button class="sticker-remove" title="Remove sticker">&#10005;</button>`;
+
+        el.querySelector(".sticker-remove").addEventListener("click", e => {
+          e.stopPropagation();
+          entry.stickers = entry.stickers.filter(item => item.id !== st.id);
+          saveState();
+          renderPlacedStickers(entry);
+        });
+
+        el.addEventListener("pointerdown", e => {
+          if (e.target.classList.contains("sticker-remove")) return;
+          e.preventDefault();
+          el.setPointerCapture(e.pointerId);
+          const sheetRect = sheet.getBoundingClientRect();
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const origLeftPct = st.x;
+          const origTopPct = st.y;
+
+          function onMove(ev) {
+            const dxPct = ((ev.clientX - startX) / sheetRect.width) * 100;
+            const dyPct = ((ev.clientY - startY) / sheetRect.height) * 100;
+            st.x = Math.max(2, Math.min(92, origLeftPct + dxPct));
+            st.y = Math.max(4, Math.min(90, origTopPct + dyPct));
+            el.style.left = `${st.x}%`;
+            el.style.top = `${st.y}%`;
+          }
+
+          function onUp(ev) {
+            el.releasePointerCapture(ev.pointerId);
+            el.removeEventListener("pointermove", onMove);
+            el.removeEventListener("pointerup", onUp);
+            saveState();
+          }
+
+          el.addEventListener("pointermove", onMove);
+          el.addEventListener("pointerup", onUp);
+        });
+
+        sheet.appendChild(el);
+      });
+    }
+
+    function updateViewModeUI() {
+      const coverStage = document.getElementById("coverStage");
+      const paperStage = document.getElementById("paperStage");
+      const toggleBtn = document.getElementById("toggleCoverBtn");
+      const label = document.getElementById("coverBtnLabel");
+      const paperTools = document.getElementById("paperToolsGroup");
+      const pageNav = document.getElementById("pageNavGroup");
+
+      if (state.coverOpen) {
+        coverStage.classList.add("open");
+        paperStage.classList.add("hidden");
+        toggleBtn.classList.add("active");
+        label.textContent = "Inside Pages";
+        paperTools.style.display = "none";
+        pageNav.style.display = "none";
+        document.getElementById("paperDrawer").classList.remove("open");
+        document.getElementById("stickerDrawer").classList.remove("open");
+      } else {
+        coverStage.classList.remove("open");
+        paperStage.classList.remove("hidden");
+        toggleBtn.classList.remove("active");
+        label.textContent = "Cover";
+        paperTools.style.display = "flex";
+        pageNav.style.display = "flex";
+      }
+    }
+
+    function renderAll() {
+      applyVisualTheme();
+      renderCategoryTabs();
+      renderCoverView();
+      renderEntryView();
+      updateViewModeUI();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function initControls() {
+      // Paper background swatches
+      const pBgWrap = document.getElementById("paperBgSwatches");
+      pBgWrap.innerHTML = PAPER_BACKGROUNDS.map(b =>
+        `<div class="swatch" data-id="${b.id}" title="${b.name}" style="background:${b.hex};"></div>`
+      ).join("");
+      pBgWrap.querySelectorAll(".swatch").forEach(el => {
+        el.addEventListener("click", () => {
+          getActiveCategory().paper.bg = el.dataset.id;
+          saveState();
+          applyVisualTheme();
+        });
+      });
+
+      // Line color swatches
+      const lColWrap = document.getElementById("lineColorSwatches");
+      lColWrap.innerHTML = LINE_COLORS.map(l =>
+        `<div class="swatch" data-id="${l.id}" title="${l.name}" style="background:${l.dot};"></div>`
+      ).join("");
+      lColWrap.querySelectorAll(".swatch").forEach(el => {
+        el.addEventListener("click", () => {
+          getActiveCategory().paper.line = el.dataset.id;
+          saveState();
+          applyVisualTheme();
+        });
+      });
+
+      // Paper pattern segmented buttons
+      document.querySelectorAll("#paperStyleSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          getActiveCategory().paper.pattern = btn.dataset.pattern;
+          saveState();
+          applyVisualTheme();
+        });
+      });
+
+      // Font segmented buttons
+      document.querySelectorAll("#fontSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          getActiveCategory().paper.font = btn.dataset.font;
+          saveState();
+          applyVisualTheme();
+          autoGrowTextarea(document.getElementById("entryBodyArea"));
+        });
+      });
+
+      // Sticker color swatches + palette
+      const sColWrap = document.getElementById("stickerColorSwatches");
+      sColWrap.innerHTML = PALETTE.map(p =>
+        `<div class="swatch ${p.id === state.selectedStickerColor ? "selected" : ""}" data-id="${p.id}" title="${p.name}" style="background:${p.hex};"></div>`
+      ).join("");
+
+      function refreshStickerPaletteColors() {
+        const pal = PALETTE.find(p => p.id === state.selectedStickerColor) || PALETTE[0];
+        document.querySelectorAll("#stickerPalette .sticker-pick-btn").forEach(b => {
+          b.style.color = pal.hex;
+        });
+      }
+
+      sColWrap.querySelectorAll(".swatch").forEach(el => {
+        el.addEventListener("click", () => {
+          state.selectedStickerColor = el.dataset.id;
+          sColWrap.querySelectorAll(".swatch").forEach(s => s.classList.remove("selected"));
+          el.classList.add("selected");
+          refreshStickerPaletteColors();
+          saveState();
+        });
+      });
+
+      const sPalWrap = document.getElementById("stickerPalette");
+      sPalWrap.innerHTML = Object.entries(STICKERS).map(([key, svg]) =>
+        `<button class="sticker-pick-btn" data-icon="${key}" title="Add ${key} sticker">${svg}</button>`
+      ).join("");
+      refreshStickerPaletteColors();
+
+      sPalWrap.querySelectorAll(".sticker-pick-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cat = getActiveCategory();
+          const entry = getActiveEntry(cat);
+          const offset = (entry.stickers.length * 6) % 36;
+          entry.stickers.push({
+            id: makeId(),
+            icon: btn.dataset.icon,
+            color: state.selectedStickerColor,
+            x: 42 + offset,
+            y: 35 + offset
+          });
+          saveState();
+          renderPlacedStickers(entry);
+        });
+      });
+
+      // Cover Customizer controls
+      const cBgWrap = document.getElementById("coverBgSwatches");
+      cBgWrap.innerHTML = COVER_COLORS.map(c =>
+        `<div class="swatch" data-id="${c.id}" title="${c.name}" style="background:${c.hex};"></div>`
+      ).join("");
+      cBgWrap.querySelectorAll(".swatch").forEach(el => {
+        el.addEventListener("click", () => {
+          getActiveCategory().cover.bg = el.dataset.id;
+          saveState();
+          renderCoverView();
+        });
+      });
+
+      const cFoilWrap = document.getElementById("coverFoilSwatches");
+      cFoilWrap.innerHTML = PALETTE.map(p =>
+        `<div class="swatch" data-id="${p.id}" title="${p.name}" style="background:${p.hex};"></div>`
+      ).join("");
+      cFoilWrap.querySelectorAll(".swatch").forEach(el => {
+        el.addEventListener("click", () => {
+          getActiveCategory().cover.foil = el.dataset.id;
+          saveState();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("#bindingSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          getActiveCategory().cover.binding = btn.dataset.bind;
+          saveState();
+          renderCoverView();
+        });
+      });
+
+      const cEmbWrap = document.getElementById("coverEmblemPicker");
+      cEmbWrap.innerHTML = Object.entries(STICKERS).map(([key, svg]) =>
+        `<button class="sticker-pick-btn" data-icon="${key}" title="${key}">${svg}</button>`
+      ).join("");
+      cEmbWrap.querySelectorAll(".sticker-pick-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          getActiveCategory().cover.emblem = btn.dataset.icon;
+          saveState();
+          renderCoverView();
+        });
+      });
+
+      document.getElementById("coverTitleInput").addEventListener("input", e => {
+        const cat = getActiveCategory();
+        cat.cover.title = e.target.value;
+        if (e.target.value.trim()) {
+          cat.name = e.target.value.trim();
+          document.getElementById("coverCategoryTag").textContent = cat.name.toUpperCase();
+          renderCategoryTabs();
+        }
+        saveState();
+      });
+
+      document.getElementById("coverSubInput").addEventListener("input", e => {
+        getActiveCategory().cover.subtitle = e.target.value;
+        saveState();
+      });
+
+      // Cover toggle & Open button
+      document.getElementById("toggleCoverBtn").addEventListener("click", () => {
+        state.coverOpen = !state.coverOpen;
+        saveState();
+        updateViewModeUI();
+      });
+      document.getElementById("openBookBtn").addEventListener("click", () => {
+        state.coverOpen = false;
+        saveState();
+        updateViewModeUI();
+      });
+
+      // Drawers toggle
+      document.getElementById("togglePaperDrawer").addEventListener("click", () => {
+        const pd = document.getElementById("paperDrawer");
+        const sd = document.getElementById("stickerDrawer");
+        sd.classList.remove("open");
+        document.getElementById("toggleStickerDrawer").classList.remove("active");
+        pd.classList.toggle("open");
+        document.getElementById("togglePaperDrawer").classList.toggle("active");
+      });
+
+      document.getElementById("toggleStickerDrawer").addEventListener("click", () => {
+        const pd = document.getElementById("paperDrawer");
+        const sd = document.getElementById("stickerDrawer");
+        pd.classList.remove("open");
+        document.getElementById("togglePaperDrawer").classList.remove("active");
+        sd.classList.toggle("open");
+        document.getElementById("toggleStickerDrawer").classList.toggle("active");
+      });
+
+      // Page navigation & creation
+      document.getElementById("prevEntryBtn").addEventListener("click", () => {
+        const cat = getActiveCategory();
+        if (cat.activeEntryIdx < cat.entries.length - 1) {
+          cat.activeEntryIdx++;
+          saveState();
+          renderEntryView();
+        }
+      });
+
+      document.getElementById("nextEntryBtn").addEventListener("click", () => {
+        const cat = getActiveCategory();
+        if (cat.activeEntryIdx > 0) {
+          cat.activeEntryIdx--;
+          saveState();
+          renderEntryView();
+        }
+      });
+
+      document.getElementById("newEntryBtn").addEventListener("click", () => {
+        const cat = getActiveCategory();
+        cat.entries.unshift({
+          id: makeId(),
+          title: "",
+          isoDate: todayIso(),
+          body: "",
+          stickers: []
+        });
+        cat.activeEntryIdx = 0;
+        saveState();
+        renderEntryView();
+        renderCoverView();
+        document.getElementById("entryTitleInput").focus();
+      });
+
+      document.getElementById("deletePageBtn").addEventListener("click", () => {
+        const cat = getActiveCategory();
+        if (cat.entries.length <= 1) {
+          cat.entries[0] = { id: makeId(), title: "", isoDate: todayIso(), body: "", stickers: [] };
+        } else {
+          cat.entries.splice(cat.activeEntryIdx, 1);
+          cat.activeEntryIdx = Math.min(cat.activeEntryIdx, cat.entries.length - 1);
+        }
+        saveState();
+        renderEntryView();
+        renderCoverView();
+      });
+
+      // Entry live auto-save (title, date, body)
+      document.getElementById("entryTitleInput").addEventListener("input", e => {
+        const entry = getActiveEntry(getActiveCategory());
+        entry.title = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("entryDateInput").addEventListener("change", e => {
+        const val = e.target.value;
+        if (!val) return;
+        const cat = getActiveCategory();
+        const entry = getActiveEntry(cat);
+        const currentId = entry.id;
+        entry.isoDate = val;
+
+        // Sort entries newest-first while keeping the edited entry open
+        cat.entries.sort((a, b) => ensureEntryIso(b).localeCompare(ensureEntryIso(a)));
+        const newIdx = cat.entries.findIndex(item => item.id === currentId);
+        if (newIdx !== -1) cat.activeEntryIdx = newIdx;
+
+        saveState();
+        renderEntryView();
+      });
+
+      const bodyEl = document.getElementById("entryBodyArea");
+      bodyEl.addEventListener("input", e => {
+        const entry = getActiveEntry(getActiveCategory());
+        entry.body = e.target.value;
+        autoGrowTextarea(bodyEl);
+        saveState();
+      });
+
+      // Category Add & Delete
+      document.getElementById("newCatBtn").addEventListener("click", () => {
+        document.getElementById("newCatNameInput").value = "";
+        document.getElementById("catModalBackdrop").classList.add("open");
+        setTimeout(() => document.getElementById("newCatNameInput").focus(), 40);
+      });
+
+      document.getElementById("cancelCatModal").addEventListener("click", () => {
+        document.getElementById("catModalBackdrop").classList.remove("open");
+      });
+
+      function createNewCategory() {
+        const name = document.getElementById("newCatNameInput").value.trim();
+        if (!name) return;
+        const newId = "cat-" + makeId();
+        const randomFoil = PALETTE[state.categories.length % PALETTE.length].id;
+        state.categories.push({
+          id: newId,
+          name,
+          cover: {
+            title: name,
+            subtitle: "Personal notes",
+            bg: "obsidian",
+            foil: randomFoil,
+            binding: "minimal",
+            emblem: "sparkle"
+          },
+          paper: {
+            pattern: "lined",
+            bg: "notion",
+            line: "frost",
+            font: "sans"
+          },
+          activeEntryIdx: 0,
+          entries: [
+            { id: makeId(), title: "", isoDate: todayIso(), body: "", stickers: [] }
+          ]
+        });
+        state.activeCatId = newId;
+        state.coverOpen = true;
+        document.getElementById("catModalBackdrop").classList.remove("open");
+        saveState();
+        renderAll();
+      }
+
+      document.getElementById("confirmCatModal").addEventListener("click", createNewCategory);
+      document.getElementById("newCatNameInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") createNewCategory();
+      });
+
+      document.getElementById("deleteCatBtn").addEventListener("click", () => {
+        if (state.categories.length <= 1) return;
+        state.categories = state.categories.filter(c => c.id !== state.activeCatId);
+        state.activeCatId = state.categories[0].id;
+        saveState();
+        renderAll();
+      });
+
+      // Backup Export / Import
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "notion-journal-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("importBtn").addEventListener("click", () => {
+        document.getElementById("importInput").click();
+      });
+      document.getElementById("importInput").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && Array.isArray(imported.categories) && imported.categories.length > 0) {
+              state = imported;
+              state.categories.forEach(cat => (cat.entries || []).forEach(ensureEntryIso));
+              saveState();
+              renderAll();
+            }
+          } catch (err) {}
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    loadState();
+    initControls();
+    renderAll();
+  </script>
+</body>
+</html>
