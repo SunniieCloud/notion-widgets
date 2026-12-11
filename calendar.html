@@ -11,6 +11,8 @@
       --bg-surface: #202020;
       --bg-elevated: #262626;
       --bg-hover: #2c2c2c;
+      --day-bg: #212123;
+      --day-off-bg: #1b1c1f;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.14);
       --text-main: #ebebeb;
@@ -25,9 +27,13 @@
       --cell-border: 1px;
       --grid-gap: 6px;
       --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-round: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", Quicksand, system-ui, sans-serif;
+      --cal-font: var(--font-sans);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -36,7 +42,7 @@
     html, body {
       background-color: var(--bg-canvas);
       color: var(--text-main);
-      font-family: var(--font-sans);
+      font-family: var(--cal-font);
       -webkit-font-smoothing: antialiased;
       width: 100%;
       min-height: 100%;
@@ -47,7 +53,7 @@
       width: 100%;
       max-width: 960px;
       margin: 0 auto;
-      padding: clamp(10px, 2.5vw, 20px);
+      padding: clamp(8px, 2.2vw, 20px);
     }
 
     /* Header */
@@ -56,22 +62,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
     .month-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .month-title {
-      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      font-size: clamp(0.95rem, 2.4vw, 1.25rem);
       font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--text-main);
-      min-width: 135px;
+      min-width: 128px;
     }
 
     .icon-btn {
@@ -80,7 +86,8 @@
       color: var(--text-muted);
       border-radius: var(--radius-sm);
       padding: 5px 8px;
-      font-size: 0.8rem;
+      font-family: var(--cal-font);
+      font-size: 0.78rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -113,14 +120,16 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 2px;
+      flex-wrap: wrap;
     }
 
     .segmented button {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 0.75rem;
-      padding: 4px 9px;
+      font-family: var(--cal-font);
+      font-size: 0.74rem;
+      padding: 4px 8px;
       border-radius: 4px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -140,7 +149,7 @@
       border-radius: var(--radius-md);
       padding: 14px;
       margin-bottom: 14px;
-      gap: 14px;
+      gap: 13px;
       flex-direction: column;
     }
 
@@ -154,21 +163,22 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
     .swatch-list {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .swatch {
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      border: 2px solid transparent;
+      border: 2px solid rgba(255, 255, 255, 0.14);
       cursor: pointer;
       transition: transform 0.15s ease;
     }
@@ -194,6 +204,7 @@
       color: var(--text-muted);
       text-decoration: underline;
       cursor: pointer;
+      font-family: var(--cal-font);
       font-size: 0.72rem;
     }
 
@@ -205,18 +216,23 @@
     .weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: 4px;
+      margin-bottom: 5px;
       text-align: center;
     }
 
     .weekday {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 0;
+      letter-spacing: 0.04em;
+      padding: 3px 0;
+    }
+
+    .weekday.is-weekend-col {
+      color: var(--accent);
+      opacity: 0.8;
     }
 
     /* Calendar Grid Styles */
@@ -227,6 +243,10 @@
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: var(--grid-gap);
+    }
+
+    .cal-grid.is-mini {
+      --grid-gap: 4px;
     }
 
     .cal-grid.style-grid {
@@ -244,7 +264,7 @@
     }
 
     .day-cell {
-      background: var(--bg-surface);
+      background: var(--day-bg);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       min-height: 92px;
@@ -258,6 +278,13 @@
       position: relative;
     }
 
+    /* Weekend & Manual Day Off Styling */
+    .day-cell.day-off {
+      background: var(--day-off-bg);
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
     .cal-grid.style-grid .day-cell {
       border-radius: 0;
       border: none;
@@ -268,6 +295,12 @@
     .cal-grid.style-zen .day-cell {
       background: transparent;
       border-color: transparent;
+      border-style: solid;
+    }
+
+    .cal-grid.style-zen .day-cell.day-off {
+      background: var(--day-off-bg);
+      border-color: rgba(255, 255, 255, 0.05);
     }
 
     .day-cell:hover {
@@ -280,8 +313,9 @@
     }
 
     .day-cell.today {
+      border-style: solid;
       border-color: var(--accent);
-      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-surface) 100%);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--day-bg) 100%);
     }
 
     .day-top {
@@ -289,6 +323,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
+    }
+
+    .day-num-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
     }
 
     .day-num {
@@ -301,12 +342,31 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .day-cell.day-off:not(.today) .day-num {
+      color: var(--accent);
+      opacity: 0.9;
     }
 
     .day-cell.today .day-num {
       background: var(--accent);
       color: #191919;
       font-weight: 700;
+      opacity: 1;
+    }
+
+    .holiday-tag {
+      font-size: 0.62rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 68px;
     }
 
     .day-sticker {
@@ -351,7 +411,6 @@
       visibility: hidden;
     }
 
-    /* Seamless ribbon overhang across cell gap */
     .cal-grid:not(.is-mini) .task-pill.cont-left {
       margin-left: calc(-1 * (var(--cell-pad) + var(--cell-border) + var(--grid-gap) / 2));
       border-top-left-radius: 0;
@@ -366,38 +425,45 @@
       padding-right: 4px;
     }
 
-    /* Mini Calendar Mode */
+    /* Mini Calendar Mode (Slim-Column Friendly) */
     .cal-grid.is-mini .day-cell {
       min-height: 46px;
-      padding: 5px;
+      padding: 5px 2px;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 3px;
     }
 
     .cal-grid.is-mini .day-top {
       width: 100%;
       justify-content: center;
-      position: relative;
     }
 
-    .cal-grid.is-mini .day-sticker {
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 13px;
-      height: 13px;
-    }
-
-    .cal-grid.is-mini .day-sticker svg {
-      width: 12px;
-      height: 12px;
+    .cal-grid.is-mini .day-num {
+      width: 20px;
+      height: 20px;
+      font-size: 0.74rem;
     }
 
     .cal-grid.is-mini .pills-wrap {
       flex-direction: row;
+      align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 3px;
+      flex-wrap: nowrap;
+      gap: 2.5px;
+      min-height: 12px;
+    }
+
+    .cal-grid.is-mini .day-sticker {
+      position: static;
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    .cal-grid.is-mini .day-sticker svg {
+      width: 11px;
+      height: 11px;
     }
 
     .cal-grid.is-mini .task-spacer {
@@ -405,10 +471,11 @@
     }
 
     .cal-grid.is-mini .task-pill {
-      width: 6px;
-      height: 6px;
+      width: 4.5px;
+      height: 4.5px;
       padding: 0;
       border-radius: 50%;
+      flex-shrink: 0;
       text-indent: -9999px;
     }
 
@@ -434,12 +501,14 @@
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 410px;
+      max-width: 420px;
       padding: 18px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .modal-head {
@@ -455,20 +524,74 @@
     }
 
     .modal-sub {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       margin-top: 2px;
+    }
+
+    /* Holiday / Day Off Toggle Bar */
+    .holiday-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      flex-wrap: wrap;
+    }
+
+    .holiday-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--cal-font);
+      font-size: 0.74rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .holiday-toggle-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .holiday-label-input {
+      flex: 1;
+      min-width: 130px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 4px 8px;
+      color: var(--text-main);
+      font-family: var(--cal-font);
+      font-size: 0.74rem;
+      outline: none;
+    }
+
+    .holiday-label-input:focus {
+      border-color: var(--accent);
     }
 
     .section-header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 6px;
     }
 
     .section-label {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
@@ -493,6 +616,7 @@
       border-radius: var(--radius-sm);
       padding: 8px 10px;
       color: var(--text-main);
+      font-family: var(--cal-font);
       font-size: 0.82rem;
       outline: none;
     }
@@ -507,6 +631,7 @@
       border: none;
       border-radius: var(--radius-sm);
       padding: 0 12px;
+      font-family: var(--cal-font);
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
@@ -527,12 +652,13 @@
     .pill-color-picker {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .pill-dot {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       cursor: pointer;
       border: 2px solid transparent;
@@ -540,7 +666,7 @@
     }
 
     .pill-dot:hover {
-      transform: scale(1.12);
+      transform: scale(1.14);
     }
 
     .pill-dot.selected {
@@ -560,7 +686,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       color: var(--text-main);
-      font-family: var(--font-sans);
+      font-family: var(--cal-font);
       font-size: 0.74rem;
       padding: 3px 6px;
       outline: none;
@@ -577,6 +703,7 @@
       color: var(--text-muted);
       border-radius: 4px;
       padding: 2px 6px;
+      font-family: var(--cal-font);
       font-size: 0.72rem;
       cursor: pointer;
     }
@@ -590,7 +717,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 150px;
+      max-height: 135px;
       overflow-y: auto;
     }
 
@@ -679,18 +806,18 @@
     }
 
     @media (max-width: 520px) {
-      .cal-grid {
+      .cal-grid:not(.is-mini) {
         --cell-pad: 4px;
       }
-      .day-cell {
+      .cal-grid:not(.is-mini) .day-cell {
         min-height: 66px;
       }
-      .task-pill {
+      .cal-grid:not(.is-mini) .task-pill {
         font-size: 0.64rem;
         height: 18px;
         padding: 2px 4px;
       }
-      .task-spacer {
+      .cal-grid:not(.is-mini) .task-spacer {
         height: 18px;
       }
     }
@@ -732,6 +859,21 @@
       </div>
 
       <div class="custom-row">
+        <span>Day Background</span>
+        <div class="swatch-list" id="dayBgSwatches"></div>
+      </div>
+
+      <div class="custom-row">
+        <span>Font Style</span>
+        <div class="segmented" id="fontSeg">
+          <button data-font="sans" class="active">Sans</button>
+          <button data-font="serif">Serif</button>
+          <button data-font="mono">Mono</button>
+          <button data-font="round">Rounded</button>
+        </div>
+      </div>
+
+      <div class="custom-row">
         <span>Calendar Style</span>
         <div class="segmented" id="gridStyleSeg">
           <button data-style="cards" class="active">Soft Cards</button>
@@ -741,10 +883,16 @@
       </div>
 
       <div class="custom-row">
-        <span>Week Starts On</span>
-        <div class="segmented" id="weekStartSeg">
-          <button data-start="mon" class="active">Monday</button>
-          <button data-start="sun">Sunday</button>
+        <span>Weekends &amp; Start</span>
+        <div class="controls-group" style="flex-wrap:wrap;">
+          <div class="segmented" id="weekendSeg">
+            <button data-wknd="on" class="active">Tint Weekends</button>
+            <button data-wknd="off">Uniform</button>
+          </div>
+          <div class="segmented" id="weekStartSeg">
+            <button data-start="mon" class="active">Mon</button>
+            <button data-start="sun">Sun</button>
+          </div>
         </div>
       </div>
 
@@ -768,9 +916,18 @@
       <div class="modal-head">
         <div>
           <div class="modal-date" id="modalDateTitle">Friday, Dec 11</div>
-          <div class="modal-sub">Log accomplishments (1 day or multi-day) &amp; add a sticker</div>
+          <div class="modal-sub">Log accomplishments, stickers, or mark a day off</div>
         </div>
         <button class="icon-btn" id="closeModal">&#10005;</button>
+      </div>
+
+      <!-- Manual Holiday / Day Off Toggle -->
+      <div class="holiday-bar">
+        <button type="button" class="holiday-toggle-btn" id="holidayToggleBtn">
+          <span>&#9788;</span>
+          <span id="holidayToggleText">Mark as Holiday / Day Off</span>
+        </button>
+        <input type="text" class="holiday-label-input" id="holidayLabelInput" placeholder="Optional label (e.g., Holiday)" maxlength="24" style="display:none;" />
       </div>
 
       <div>
@@ -807,21 +964,25 @@
     const STORAGE_KEY_V2 = "notion_calm_tada_calendar_v2";
     const STORAGE_KEY_V1 = "notion_calm_tada_calendar_v1";
 
-    const ACCENTS = [
-      { id: "lavender", name: "Muted Lavender", hex: "#b4a7d6", soft: "rgba(180, 167, 214, 0.16)" },
-      { id: "sage",     name: "Soft Sage",      hex: "#9cc3a6", soft: "rgba(156, 195, 166, 0.16)" },
-      { id: "rose",     name: "Dusty Rose",     hex: "#d8a2ad", soft: "rgba(216, 162, 173, 0.16)" },
-      { id: "oat",      name: "Warm Yellow",    hex: "#d6c29f", soft: "rgba(214, 194, 159, 0.16)" },
-      { id: "slate",    name: "Slate Blue",     hex: "#95b3d1", soft: "rgba(149, 179, 209, 0.16)" }
+    const PALETTE = [
+      { id: "lavender",  name: "Muted Lavender", hex: "#b4a7d6", soft: "rgba(180, 167, 214, 0.16)", bg: "rgba(180, 167, 214, 0.20)", fg: "#d6cdf0" },
+      { id: "mint",      name: "Pastel Mint",    hex: "#98d6c2", soft: "rgba(152, 214, 194, 0.16)", bg: "rgba(152, 214, 194, 0.20)", fg: "#bce8da" },
+      { id: "turquoise", name: "Soft Turquoise", hex: "#88ced6", soft: "rgba(136, 206, 214, 0.16)", bg: "rgba(136, 206, 214, 0.20)", fg: "#b5e3e8" },
+      { id: "sage",      name: "Soft Sage",      hex: "#9cc3a6", soft: "rgba(156, 195, 166, 0.16)", bg: "rgba(156, 195, 166, 0.20)", fg: "#bce0c5" },
+      { id: "rose",      name: "Dusty Rose",     hex: "#d8a2ad", soft: "rgba(216, 162, 173, 0.16)", bg: "rgba(216, 162, 173, 0.20)", fg: "#ecc2cb" },
+      { id: "oat",       name: "Warm Yellow",    hex: "#d6c29f", soft: "rgba(214, 194, 159, 0.16)", bg: "rgba(214, 194, 159, 0.22)", fg: "#ebdcb9" },
+      { id: "peach",     name: "Soft Peach",     hex: "#d9ad96", soft: "rgba(217, 173, 150, 0.16)", bg: "rgba(217, 173, 150, 0.20)", fg: "#ecc9b7" },
+      { id: "slate",     name: "Periwinkle",     hex: "#95b3d1", soft: "rgba(149, 179, 209, 0.16)", bg: "rgba(149, 179, 209, 0.20)", fg: "#bcd4eb" },
+      { id: "gray",      name: "Cloud Gray",     hex: "#b8bcc2", soft: "rgba(184, 188, 194, 0.16)", bg: "rgba(184, 188, 194, 0.20)", fg: "#d8dce0" }
     ];
 
-    const PILL_PALETTE = [
-      { id: "lavender", name: "Lavender",    bg: "rgba(180, 167, 214, 0.20)", fg: "#d3c9eb", dot: "#b4a7d6" },
-      { id: "sage",     name: "Sage",        bg: "rgba(156, 195, 166, 0.20)", fg: "#bce0c5", dot: "#9cc3a6" },
-      { id: "rose",     name: "Dusty Rose",  bg: "rgba(216, 162, 173, 0.20)", fg: "#ecc2cb", dot: "#d8a2ad" },
-      { id: "oat",      name: "Warm Yellow", bg: "rgba(214, 194, 159, 0.22)", fg: "#ebdcb9", dot: "#d6c29f" },
-      { id: "slate",    name: "Slate Blue",  bg: "rgba(149, 179, 209, 0.20)", fg: "#bcd4eb", dot: "#95b3d1" },
-      { id: "peach",    name: "Soft Peach",  bg: "rgba(217, 173, 150, 0.20)", fg: "#ecc9b7", dot: "#d9ad96" }
+    const DAY_BACKGROUNDS = [
+      { id: "classic",  name: "Notion Slate",  bg: "#212123", offBg: "#1b1c1f", swatch: "#262629" },
+      { id: "obsidian", name: "Deep Obsidian", bg: "#1c1c1e", offBg: "#242229", swatch: "#19191b" },
+      { id: "espresso", name: "Warm Espresso", bg: "#24201e", offBg: "#1d1918", swatch: "#302926" },
+      { id: "midnight", name: "Midnight Blue", bg: "#1d222b", offBg: "#181c24", swatch: "#232b38" },
+      { id: "moss",     name: "Forest Moss",   bg: "#1d2420", offBg: "#181e1b", swatch: "#232e28" },
+      { id: "plum",     name: "Dusk Plum",     bg: "#241e26", offBg: "#1d181f", swatch: "#2f2533" }
     ];
 
     const STICKERS = {
@@ -841,12 +1002,16 @@
     let state = {
       settings: {
         accent: "lavender",
+        dayBg: "classic",
+        font: "sans",
         gridStyle: "cards",
         weekStart: "mon",
+        highlightWeekends: true,
         miniMode: false
       },
-      tasks: [],     // [{ id, text, color, start: "YYYY-MM-DD", end: "YYYY-MM-DD", created }]
-      stickers: {}   // { "YYYY-MM-DD": { icon: "sparkle", color: "oat" } }
+      tasks: [],
+      stickers: {},
+      holidays: {} // { "YYYY-MM-DD": { label: "Optional text" } }
     };
 
     let viewDate = new Date();
@@ -866,11 +1031,11 @@
           state = {
             settings: { ...state.settings, ...(parsed.settings || {}) },
             tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
-            stickers: parsed.stickers || {}
+            stickers: parsed.stickers || {},
+            holidays: parsed.holidays || {}
           };
           return;
         }
-        // Migrate seamlessly from v1 if present
         const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
         if (rawV1) {
           const old = JSON.parse(rawV1);
@@ -940,12 +1105,28 @@
     }
 
     function applyTheme() {
-      const acc = ACCENTS.find(a => a.id === state.settings.accent) || ACCENTS[0];
+      const acc = PALETTE.find(a => a.id === state.settings.accent) || PALETTE[0];
       document.documentElement.style.setProperty("--accent", acc.hex);
       document.documentElement.style.setProperty("--accent-soft", acc.soft);
 
+      const bgObj = DAY_BACKGROUNDS.find(b => b.id === state.settings.dayBg) || DAY_BACKGROUNDS[0];
+      document.documentElement.style.setProperty("--day-bg", bgObj.bg);
+      document.documentElement.style.setProperty("--day-off-bg", bgObj.offBg);
+
+      const fontMap = {
+        sans: "var(--font-sans)",
+        serif: "var(--font-serif)",
+        mono: "var(--font-mono)",
+        round: "var(--font-round)"
+      };
+      document.documentElement.style.setProperty("--cal-font", fontMap[state.settings.font] || fontMap.sans);
+
       document.querySelectorAll("#accentSwatches .swatch").forEach(el => {
         el.classList.toggle("selected", el.dataset.id === acc.id);
+      });
+
+      document.querySelectorAll("#dayBgSwatches .swatch").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === bgObj.id);
       });
 
       const grid = document.getElementById("calGrid");
@@ -956,8 +1137,17 @@
       document.getElementById("modeFull").classList.toggle("active", !state.settings.miniMode);
       document.getElementById("modeMini").classList.toggle("active", state.settings.miniMode);
 
+      document.querySelectorAll("#fontSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.font === state.settings.font);
+      });
+
       document.querySelectorAll("#gridStyleSeg button").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.style === state.settings.gridStyle);
+      });
+
+      document.querySelectorAll("#weekendSeg button").forEach(btn => {
+        const isOn = btn.dataset.wknd === "on";
+        btn.classList.toggle("active", isOn === Boolean(state.settings.highlightWeekends));
       });
 
       document.querySelectorAll("#weekStartSeg button").forEach(btn => {
@@ -965,7 +1155,6 @@
       });
     }
 
-    // Assign non-colliding vertical lanes for a 7-day week row
     function computeWeekLanes(weekDays) {
       const weekStartKey = weekDays[0].key;
       const weekEndKey = weekDays[6].key;
@@ -974,11 +1163,11 @@
         .filter(t => t.start <= weekEndKey && t.end >= weekStartKey)
         .sort((a, b) => {
           if (a.start !== b.start) return a.start.localeCompare(b.start);
-          if (a.end !== b.end) return b.end.localeCompare(a.end); // longer spans on top
+          if (a.end !== b.end) return b.end.localeCompare(a.end);
           return (a.created || 0) - (b.created || 0);
         });
 
-      const laneEnds = []; // tracks the last occupied day index (0..6) per lane
+      const laneEnds = [];
       const cellSlots = Array.from({ length: 7 }, () => []);
 
       overlapping.forEach(task => {
@@ -1019,9 +1208,29 @@
 
       const weekdaysRow = document.getElementById("weekdaysRow");
       const labels = state.settings.weekStart === "mon"
-        ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-        : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      weekdaysRow.innerHTML = labels.map(d => `<div class="weekday">${d}</div>`).join("");
+        ? [
+            { text: "Mon", wknd: false },
+            { text: "Tue", wknd: false },
+            { text: "Wed", wknd: false },
+            { text: "Thu", wknd: false },
+            { text: "Fri", wknd: false },
+            { text: "Sat", wknd: true },
+            { text: "Sun", wknd: true }
+          ]
+        : [
+            { text: "Sun", wknd: true },
+            { text: "Mon", wknd: false },
+            { text: "Tue", wknd: false },
+            { text: "Wed", wknd: false },
+            { text: "Thu", wknd: false },
+            { text: "Fri", wknd: false },
+            { text: "Sat", wknd: true }
+          ];
+
+      weekdaysRow.innerHTML = labels.map(d => {
+        const cls = (d.wknd && state.settings.highlightWeekends) ? "weekday is-weekend-col" : "weekday";
+        return `<div class="${cls}">${d.text}</div>`;
+      }).join("");
 
       const firstDay = new Date(year, month, 1);
       let startOffset = firstDay.getDay();
@@ -1067,33 +1276,52 @@
           const { date: cellDate, key, isOutside } = dayObj;
           const slots = weekSlots[dIdx];
           const stickerEntry = state.stickers[key];
+          const holidayEntry = state.holidays[key];
+          const dow = cellDate.getDay();
+          const isWeekend = dow === 0 || dow === 6;
+          const isDayOff = Boolean(holidayEntry) || (state.settings.highlightWeekends && isWeekend);
 
           const cell = document.createElement("div");
           cell.className = "day-cell";
           if (isOutside) cell.classList.add("outside");
+          if (isDayOff) cell.classList.add("day-off");
           if (key === todayKey) cell.classList.add("today");
 
           let stickerHtml = "";
           if (stickerEntry && stickerEntry.icon && stickerEntry.icon !== "none" && STICKERS[stickerEntry.icon]) {
-            const sPal = PILL_PALETTE.find(p => p.id === stickerEntry.color);
-            const sColor = sPal ? sPal.dot : "var(--accent)";
+            const sPal = PALETTE.find(p => p.id === stickerEntry.color);
+            const sColor = sPal ? sPal.hex : "var(--accent)";
             stickerHtml = `<span class="day-sticker" style="color:${sColor};">${STICKERS[stickerEntry.icon]}</span>`;
           }
 
+          let dayTopHtml = "";
           let pillsHtml = "";
+
           if (state.settings.miniMode) {
+            dayTopHtml = `<span class="day-num">${cellDate.getDate()}</span>`;
             const activeTasks = slots.filter(Boolean);
-            pillsHtml = activeTasks.map(slot => {
-              const pal = PILL_PALETTE.find(p => p.id === slot.task.color) || PILL_PALETTE[0];
-              return `<div class="task-pill" style="background:${pal.dot};color:${pal.fg};" title="${escapeHtml(slot.task.text)}">${escapeHtml(slot.task.text)}</div>`;
+            const dotsHtml = activeTasks.slice(0, 3).map(slot => {
+              const pal = PALETTE.find(p => p.id === slot.task.color) || PALETTE[0];
+              return `<div class="task-pill" style="background:${pal.hex};color:${pal.fg};" title="${escapeHtml(slot.task.text)}">${escapeHtml(slot.task.text)}</div>`;
             }).join("");
+            pillsHtml = `${stickerHtml}${dotsHtml}`;
           } else {
+            const holTag = holidayEntry
+              ? `<span class="holiday-tag" title="${escapeHtml(holidayEntry.label || "Day Off")}">${escapeHtml(holidayEntry.label || "Off")}</span>`
+              : "";
+            dayTopHtml = `
+              <div class="day-num-group">
+                <span class="day-num">${cellDate.getDate()}</span>
+                ${holTag}
+              </div>
+              ${stickerHtml}
+            `;
             for (let lane = 0; lane < slots.length; lane++) {
               const slot = slots[lane];
               if (!slot) {
                 pillsHtml += `<div class="task-spacer"></div>`;
               } else {
-                const pal = PILL_PALETTE.find(p => p.id === slot.task.color) || PILL_PALETTE[0];
+                const pal = PALETTE.find(p => p.id === slot.task.color) || PALETTE[0];
                 const cls = ["task-pill"];
                 if (slot.contLeft) cls.push("cont-left");
                 if (slot.contRight) cls.push("cont-right");
@@ -1104,10 +1332,7 @@
           }
 
           cell.innerHTML = `
-            <div class="day-top">
-              <span class="day-num">${cellDate.getDate()}</span>
-              ${stickerHtml}
-            </div>
+            <div class="day-top">${dayTopHtml}</div>
             <div class="pills-wrap">${pillsHtml}</div>
           `;
 
@@ -1143,17 +1368,38 @@
       document.querySelectorAll("#stickerColors .pill-dot").forEach(dot => {
         dot.classList.toggle("selected", dot.dataset.id === selectedStickerColor);
       });
-      const pal = PILL_PALETTE.find(p => p.id === selectedStickerColor) || PILL_PALETTE[0];
+      const pal = PALETTE.find(p => p.id === selectedStickerColor) || PALETTE[0];
       document.querySelectorAll("#stickerGrid .sticker-btn").forEach(btn => {
         if (btn.classList.contains("selected") && btn.dataset.sticker !== "none") {
-          btn.style.color = pal.dot;
+          btn.style.color = pal.hex;
         } else {
           btn.style.color = "";
         }
       });
     }
 
+    function renderHolidayBar() {
+      const hol = state.holidays[selectedDateKey];
+      const toggleBtn = document.getElementById("holidayToggleBtn");
+      const toggleText = document.getElementById("holidayToggleText");
+      const labelInput = document.getElementById("holidayLabelInput");
+
+      if (hol) {
+        toggleBtn.classList.add("active");
+        toggleText.textContent = "Holiday / Day Off";
+        labelInput.style.display = "block";
+        labelInput.value = hol.label || "";
+      } else {
+        toggleBtn.classList.remove("active");
+        toggleText.textContent = "Mark as Holiday / Day Off";
+        labelInput.style.display = "none";
+        labelInput.value = "";
+      }
+    }
+
     function renderModalContent() {
+      renderHolidayBar();
+
       const matchingTasks = state.tasks.filter(
         t => t.start <= selectedDateKey && t.end >= selectedDateKey
       );
@@ -1163,7 +1409,7 @@
         listEl.innerHTML = `<div style="font-size:0.78rem;color:var(--text-faint);padding:4px 0;">No accomplishments logged on this day yet.</div>`;
       } else {
         listEl.innerHTML = matchingTasks.map(t => {
-          const pal = PILL_PALETTE.find(p => p.id === t.color) || PILL_PALETTE[0];
+          const pal = PALETTE.find(p => p.id === t.color) || PALETTE[0];
           const isMulti = t.start !== t.end;
           const spanTag = isMulti
             ? `<span class="span-badge">${formatShortDate(t.start)} – ${formatShortDate(t.end)}</span>`
@@ -1226,7 +1472,7 @@
     function initControls() {
       // Theme accent swatches
       const swatchContainer = document.getElementById("accentSwatches");
-      swatchContainer.innerHTML = ACCENTS.map(a =>
+      swatchContainer.innerHTML = PALETTE.map(a =>
         `<div class="swatch" data-id="${a.id}" title="${a.name}" style="background:${a.hex};"></div>`
       ).join("");
       swatchContainer.querySelectorAll(".swatch").forEach(el => {
@@ -1234,13 +1480,27 @@
           state.settings.accent = el.dataset.id;
           saveState();
           applyTheme();
+          renderCalendar();
+        });
+      });
+
+      // Day background swatches
+      const dayBgContainer = document.getElementById("dayBgSwatches");
+      dayBgContainer.innerHTML = DAY_BACKGROUNDS.map(b =>
+        `<div class="swatch" data-id="${b.id}" title="${b.name}" style="background:${b.swatch};"></div>`
+      ).join("");
+      dayBgContainer.querySelectorAll(".swatch").forEach(el => {
+        el.addEventListener("click", () => {
+          state.settings.dayBg = el.dataset.id;
+          saveState();
+          applyTheme();
         });
       });
 
       // Pill color dots
       const pillContainer = document.getElementById("pillColors");
-      pillContainer.innerHTML = PILL_PALETTE.map(p =>
-        `<div class="pill-dot ${p.id === selectedPillColor ? "selected" : ""}" data-id="${p.id}" title="${p.name}" style="background:${p.dot};"></div>`
+      pillContainer.innerHTML = PALETTE.map(p =>
+        `<div class="pill-dot ${p.id === selectedPillColor ? "selected" : ""}" data-id="${p.id}" title="${p.name}" style="background:${p.hex};"></div>`
       ).join("");
       pillContainer.querySelectorAll(".pill-dot").forEach(el => {
         el.addEventListener("click", () => {
@@ -1248,7 +1508,6 @@
           pillContainer.querySelectorAll(".pill-dot").forEach(d => d.classList.remove("selected"));
           el.classList.add("selected");
 
-          // Sync sticker color if no sticker is placed on this day yet
           if (selectedDateKey && !state.stickers[selectedDateKey]) {
             selectedStickerColor = selectedPillColor;
             updateStickerSwatchUI();
@@ -1258,8 +1517,8 @@
 
       // Sticker color dots
       const stickerColorContainer = document.getElementById("stickerColors");
-      stickerColorContainer.innerHTML = PILL_PALETTE.map(p =>
-        `<div class="pill-dot ${p.id === selectedStickerColor ? "selected" : ""}" data-id="${p.id}" title="${p.name}" style="background:${p.dot};"></div>`
+      stickerColorContainer.innerHTML = PALETTE.map(p =>
+        `<div class="pill-dot ${p.id === selectedStickerColor ? "selected" : ""}" data-id="${p.id}" title="${p.name}" style="background:${p.hex};"></div>`
       ).join("");
       stickerColorContainer.querySelectorAll(".pill-dot").forEach(el => {
         el.addEventListener("click", () => {
@@ -1271,6 +1530,26 @@
           }
           updateStickerSwatchUI();
         });
+      });
+
+      // Manual Holiday / Day Off controls
+      document.getElementById("holidayToggleBtn").addEventListener("click", () => {
+        if (!selectedDateKey) return;
+        if (state.holidays[selectedDateKey]) {
+          delete state.holidays[selectedDateKey];
+        } else {
+          state.holidays[selectedDateKey] = { label: "" };
+        }
+        saveState();
+        renderHolidayBar();
+        renderCalendar();
+      });
+
+      document.getElementById("holidayLabelInput").addEventListener("input", e => {
+        if (!selectedDateKey || !state.holidays[selectedDateKey]) return;
+        state.holidays[selectedDateKey].label = e.target.value;
+        saveState();
+        renderCalendar();
       });
 
       // +1d quick extend button
@@ -1335,11 +1614,28 @@
         document.getElementById("toggleCustom").classList.toggle("active");
       });
 
+      document.querySelectorAll("#fontSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.font = btn.dataset.font;
+          saveState();
+          applyTheme();
+        });
+      });
+
       document.querySelectorAll("#gridStyleSeg button").forEach(btn => {
         btn.addEventListener("click", () => {
           state.settings.gridStyle = btn.dataset.style;
           saveState();
           applyTheme();
+        });
+      });
+
+      document.querySelectorAll("#weekendSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.highlightWeekends = btn.dataset.wknd === "on";
+          saveState();
+          applyTheme();
+          renderCalendar();
         });
       });
 
@@ -1390,6 +1686,7 @@
             if (imported && (imported.tasks || imported.days)) {
               if (imported.tasks) {
                 state = imported;
+                state.holidays = imported.holidays || {};
               }
               saveState();
               applyTheme();
