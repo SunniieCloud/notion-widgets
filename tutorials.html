@@ -34,6 +34,29 @@
       padding: 0;
     }
 
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) #191919;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #191919;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
     html, body {
       background-color: var(--bg-canvas);
       color: var(--text-main);
@@ -48,7 +71,20 @@
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: clamp(10px, 2.2vw, 20px);
+      padding: 0 clamp(10px, 2.2vw, 20px) 18px;
+    }
+
+    /* Sticky Top Controls */
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(25, 25, 25, 0.94);
+      backdrop-filter: blur(8px);
+      padding-top: clamp(10px, 2vw, 16px);
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     }
 
     /* Header */
@@ -57,7 +93,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
@@ -103,10 +139,15 @@
       transition: all 0.15s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       background: var(--bg-hover);
       color: var(--text-main);
       border-color: var(--border-strong);
+    }
+
+    .btn:disabled {
+      opacity: 0.38;
+      cursor: default;
     }
 
     .btn.active {
@@ -122,7 +163,7 @@
       font-weight: 600;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--accent);
       color: #191919;
       opacity: 0.9;
@@ -134,9 +175,9 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 14px;
-      gap: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+      gap: 11px;
       flex-direction: column;
     }
 
@@ -185,6 +226,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 2px;
+      flex-wrap: wrap;
     }
 
     .segmented button {
@@ -225,7 +267,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
@@ -283,7 +324,7 @@
     }
 
     .search-input {
-      width: 175px;
+      width: 170px;
     }
 
     /* Gallery Grid */
@@ -291,11 +332,17 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 14px;
+      padding-top: 6px;
     }
 
     .cards-grid.is-compact {
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 10px;
+    }
+
+    .cards-grid.is-list {
+      grid-template-columns: 1fr;
+      gap: 9px;
     }
 
     .tut-card {
@@ -320,6 +367,45 @@
 
     .tut-card.is-watched:hover {
       opacity: 1;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    /* Horizontal Sleek List Layout */
+    .cards-grid.is-list .tut-card {
+      flex-direction: row;
+      align-items: stretch;
+      border-radius: var(--radius-md);
+    }
+
+    .cards-grid.is-list .thumb-wrap {
+      width: 178px;
+      flex-shrink: 0;
+    }
+
+    .cards-grid.is-list .thumb-box {
+      height: 100%;
+      min-height: 100px;
+    }
+
+    .cards-grid.is-list .card-body {
+      padding: 9px 12px;
+      gap: 5px;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .cards-grid.is-list .card-title {
+      -webkit-line-clamp: 1;
+      font-size: 0.86rem;
+    }
+
+    .cards-grid.is-list .card-footer {
+      padding-top: 5px;
+      margin-top: 2px;
     }
 
     /* 16:9 Preview Thumbnail */
@@ -360,16 +446,16 @@
 
     .status-badge {
       position: absolute;
-      top: 8px;
-      left: 8px;
+      top: 7px;
+      left: 7px;
       background: rgba(20, 20, 22, 0.84);
       backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-main);
       font-family: var(--vault-font);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 500;
-      padding: 3px 8px;
+      padding: 2.5px 8px;
       border-radius: 999px;
       cursor: pointer;
       z-index: 3;
@@ -397,11 +483,11 @@
 
     .duration-badge {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
+      bottom: 7px;
+      right: 7px;
       background: rgba(15, 15, 17, 0.88);
       color: #f2f2f2;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 600;
       padding: 2px 6px;
       border-radius: 4px;
@@ -555,6 +641,26 @@
       background: var(--bg-elevated);
       color: var(--text-main);
       border-color: var(--border-subtle);
+    }
+
+    /* Pagination Bar */
+    .pager-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .pager-bar.visible {
+      display: flex;
+    }
+
+    .pager-info {
+      font-size: 0.76rem;
+      color: var(--text-muted);
     }
 
     .empty-state {
@@ -742,11 +848,17 @@
       flex-wrap: wrap;
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: 520px) {
       .field-row {
         grid-template-columns: 1fr;
       }
       .search-input {
+        width: 100%;
+      }
+      .cards-grid.is-list .tut-card {
+        flex-direction: column;
+      }
+      .cards-grid.is-list .thumb-wrap {
         width: 100%;
       }
     }
@@ -754,85 +866,104 @@
 </head>
 <body>
   <div class="vault-wrap">
-    <!-- Top Header -->
-    <div class="vault-header">
-      <div class="title-group">
-        <div class="vault-title">Tutorial Vault</div>
-        <div class="vault-stats" id="vaultStats">0 videos</div>
-      </div>
+    <div class="sticky-top">
+      <!-- Top Header -->
+      <div class="vault-header">
+        <div class="title-group">
+          <div class="vault-title">Tutorial Vault</div>
+          <div class="vault-stats" id="vaultStats">0 videos</div>
+        </div>
 
-      <div class="header-actions">
-        <button class="btn btn-primary" id="openAddBtn">+ Add Tutorial</button>
-        <button class="btn" id="toggleStyleBtn" title="Customize look">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
-            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
-            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
-            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
-          </svg>
-          <span>Style</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Style Drawer -->
-    <div class="custom-panel" id="stylePanel">
-      <div class="custom-row">
-        <span>Theme Accent</span>
-        <div class="swatch-list" id="accentSwatches"></div>
-      </div>
-
-      <div class="custom-row">
-        <span>Font Style</span>
-        <div class="segmented" id="fontSeg">
-          <button data-font="sans" class="active">Sans</button>
-          <button data-font="serif">Serif</button>
-          <button data-font="mono">Mono</button>
-          <button data-font="round">Rounded</button>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="openAddBtn">+ Add Tutorial</button>
+          <button class="btn" id="toggleStyleBtn" title="Customize look">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+            </svg>
+            <span>Style</span>
+          </button>
         </div>
       </div>
 
-      <div class="custom-row">
-        <span>Card Size</span>
-        <div class="segmented" id="densitySeg">
-          <button data-density="comfortable" class="active">Standard Gallery</button>
-          <button data-density="compact">Compact Grid</button>
+      <!-- Style Drawer -->
+      <div class="custom-panel" id="stylePanel">
+        <div class="custom-row">
+          <span>Theme Accent</span>
+          <div class="swatch-list" id="accentSwatches"></div>
+        </div>
+
+        <div class="custom-row">
+          <span>Font Style</span>
+          <div class="segmented" id="fontSeg">
+            <button data-font="sans" class="active">Sans</button>
+            <button data-font="serif">Serif</button>
+            <button data-font="mono">Mono</button>
+            <button data-font="round">Rounded</button>
+          </div>
+        </div>
+
+        <div class="custom-row">
+          <span>Layout View</span>
+          <div class="segmented" id="densitySeg">
+            <button data-density="comfortable" class="active">Standard Gallery</button>
+            <button data-density="compact">Compact Grid</button>
+            <button data-density="list">Sleek List</button>
+          </div>
+        </div>
+
+        <div class="custom-row">
+          <span>Cards Per Page</span>
+          <div class="segmented" id="pageSizeSeg">
+            <button data-pagesize="0" class="active">All (Scroll)</button>
+            <button data-pagesize="3">3 / page</button>
+            <button data-pagesize="6">6 / page</button>
+          </div>
+        </div>
+
+        <div class="custom-row">
+          <span>Data Backup</span>
+          <div style="display:flex;gap:12px;">
+            <button class="text-link" id="exportBtn">Export JSON</button>
+            <button class="text-link" id="importBtn">Import JSON</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" />
+          </div>
         </div>
       </div>
 
-      <div class="custom-row">
-        <span>Data Backup</span>
-        <div style="display:flex;gap:12px;">
-          <button class="text-link" id="exportBtn">Export JSON</button>
-          <button class="text-link" id="importBtn">Import JSON</button>
-          <input type="file" id="importFile" accept=".json" style="display:none" />
+      <!-- Filter & Search Bar -->
+      <div class="filter-bar">
+        <div class="filter-pills" id="statusFilters">
+          <button class="filter-chip active" data-status="all">All</button>
+          <button class="filter-chip" data-status="todo">To Watch</button>
+          <button class="filter-chip" data-status="progress">In Progress</button>
+          <button class="filter-chip" data-status="watched">Watched</button>
         </div>
-      </div>
-    </div>
 
-    <!-- Filter & Search Bar -->
-    <div class="filter-bar">
-      <div class="filter-pills" id="statusFilters">
-        <button class="filter-chip active" data-status="all">All</button>
-        <button class="filter-chip" data-status="todo">To Watch</button>
-        <button class="filter-chip" data-status="progress">In Progress</button>
-        <button class="filter-chip" data-status="watched">Watched</button>
-      </div>
-
-      <div class="filter-inputs">
-        <select class="filter-select" id="catFilter" aria-label="Filter by category">
-          <option value="all">All Categories</option>
-        </select>
-        <select class="filter-select" id="progFilter" aria-label="Filter by program">
-          <option value="all">All Programs</option>
-        </select>
-        <input type="text" class="search-input" id="searchInput" placeholder="Search title, creator, series..." />
+        <div class="filter-inputs">
+          <select class="filter-select" id="catFilter" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+          </select>
+          <select class="filter-select" id="progFilter" aria-label="Filter by program">
+            <option value="all">All Programs</option>
+          </select>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search title, creator, series..." />
+        </div>
       </div>
     </div>
 
     <!-- Cards Gallery -->
     <div class="cards-grid" id="cardsGrid"></div>
+
+    <!-- Pagination Bar -->
+    <div class="pager-bar" id="pagerBar">
+      <button type="button" class="btn" id="prevPageBtn">&#8249; Prev</button>
+      <span class="pager-info" id="pagerInfo">Page 1 of 1</span>
+      <button type="button" class="btn" id="nextPageBtn">Next &#8250;</button>
+    </div>
   </div>
 
   <!-- Add / Edit Tutorial Modal -->
@@ -971,7 +1102,8 @@
       settings: {
         accent: "lavender",
         font: "sans",
-        density: "comfortable"
+        density: "comfortable",
+        pageSize: 0
       },
       categories: [...DEFAULT_CATEGORIES],
       programs: [...DEFAULT_PROGRAMS],
@@ -1017,6 +1149,7 @@
     let activeCatFilter = "all";
     let activeProgFilter = "all";
     let searchQuery = "";
+    let currentPage = 1;
 
     let editingId = null;
     let modalCategory = "3D Modeling";
@@ -1129,8 +1262,14 @@
         btn.classList.toggle("active", btn.dataset.density === state.settings.density);
       });
 
+      document.querySelectorAll("#pageSizeSeg button").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.pagesize) === Number(state.settings.pageSize || 0));
+      });
+
       const grid = document.getElementById("cardsGrid");
-      grid.classList.toggle("is-compact", state.settings.density === "compact");
+      grid.classList.remove("is-compact", "is-list");
+      if (state.settings.density === "compact") grid.classList.add("is-compact");
+      if (state.settings.density === "list") grid.classList.add("is-list");
     }
 
     function populateFilterDropdowns() {
@@ -1187,7 +1326,10 @@
       });
 
       const grid = document.getElementById("cardsGrid");
+      const pagerBar = document.getElementById("pagerBar");
+
       if (filtered.length === 0) {
+        pagerBar.classList.remove("visible");
         grid.innerHTML = `
           <div class="empty-state">
             <div>No tutorials match this view yet.</div>
@@ -1198,7 +1340,29 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(tut => {
+      const pageSize = Number(state.settings.pageSize || 0);
+      let visibleItems = filtered;
+
+      if (pageSize > 0) {
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+        const startIdx = (currentPage - 1) * pageSize;
+        visibleItems = filtered.slice(startIdx, startIdx + pageSize);
+
+        if (filtered.length > pageSize) {
+          pagerBar.classList.add("visible");
+          document.getElementById("pagerInfo").textContent = `Page ${currentPage} of ${totalPages} (${filtered.length} videos)`;
+          document.getElementById("prevPageBtn").disabled = currentPage <= 1;
+          document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
+        } else {
+          pagerBar.classList.remove("visible");
+        }
+      } else {
+        pagerBar.classList.remove("visible");
+      }
+
+      grid.innerHTML = visibleItems.map(tut => {
         const thumbUrl = getThumbUrl(tut);
         const catStyle = getCategoryStyle(tut.category);
         const statusMap = {
@@ -1220,7 +1384,7 @@
 
         return `
           <article class="tut-card ${tut.status === "watched" ? "is-watched" : ""}" data-id="${tut.id}">
-            <div style="position:relative;">
+            <div class="thumb-wrap">
               <button type="button" class="status-badge ${st.cls}" data-action="cycle-status" data-id="${tut.id}" title="Click to change watch status">${st.label}</button>
               <a class="thumb-box" href="${videoHref}" target="_blank" rel="noopener noreferrer" title="Open video on YouTube">
                 ${thumbUrl
@@ -1443,6 +1607,7 @@
         if (idx !== -1) state.tutorials[idx] = item;
       } else {
         state.tutorials.unshift(item);
+        currentPage = 1;
       }
 
       saveState();
@@ -1463,7 +1628,6 @@
     }
 
     function init() {
-      // Accent swatches
       const swatchContainer = document.getElementById("accentSwatches");
       swatchContainer.innerHTML = PALETTE.map(p =>
         `<div class="swatch" data-id="${p.id}" title="${p.name}" style="background:${p.hex};"></div>`
@@ -1497,10 +1661,35 @@
         });
       });
 
+      document.querySelectorAll("#pageSizeSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.pageSize = Number(btn.dataset.pagesize);
+          currentPage = 1;
+          saveState();
+          applyTheme();
+          renderVault();
+        });
+      });
+
+      document.getElementById("prevPageBtn").addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderVault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("nextPageBtn").addEventListener("click", () => {
+        currentPage++;
+        renderVault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
       // Filters & Search
       document.querySelectorAll("#statusFilters .filter-chip").forEach(btn => {
         btn.addEventListener("click", () => {
           activeStatusFilter = btn.dataset.status;
+          currentPage = 1;
           document.querySelectorAll("#statusFilters .filter-chip").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           renderVault();
@@ -1509,16 +1698,19 @@
 
       document.getElementById("catFilter").addEventListener("change", e => {
         activeCatFilter = e.target.value;
+        currentPage = 1;
         renderVault();
       });
 
       document.getElementById("progFilter").addEventListener("change", e => {
         activeProgFilter = e.target.value;
+        currentPage = 1;
         renderVault();
       });
 
       document.getElementById("searchInput").addEventListener("input", e => {
         searchQuery = e.target.value.trim().toLowerCase();
+        currentPage = 1;
         renderVault();
       });
 
@@ -1602,6 +1794,7 @@
             const imported = JSON.parse(ev.target.result);
             if (imported && Array.isArray(imported.tutorials)) {
               state = imported;
+              currentPage = 1;
               saveState();
               applyTheme();
               renderVault();
