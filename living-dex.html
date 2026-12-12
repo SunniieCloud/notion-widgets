@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pokémon Living Dex Tracker</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=_CWds0l-hQ4PMflqu62sw5svECAoImiTg_0w8eUxcYZCE0fjPAFDUhGGRKeNrhyTMwnOtiAySk_PBqcfbXYX8S-rqkqDWi8LtAZ7svfat8xaKNBL57-zOc5DZNySeXRanqk7fde184x9REl5TvydUttcS-7ui4puQY3cifjjXeDy9EZJh3jozaT1eHQU3qylM5xBEAZ1cYJdPeUADDXmNhV1Z3nj3R6c6AtSRWQSaRtNZi-XE5rbNjzrwMrCIz7zOrB2SUh-lMG9-kGx3H-XCnX0hqwVedspkKk5or3bU2CGNEniKq0rVDKZJIDQ8mBn5cYd9wOOYcn6YtXdi0LoUQ" charset="UTF-8"></script><style>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Gi0DmrUAvHkrBc1k4XLMRnknMuDTFCgQVxdSmfwklaMmxaJHhTkQM_sqhFrcS7-BuLqyPs7h8bh-RD7fCdwgFm2Nc8NLn6x9jM4SFYSNOk4YMSsG2j_LNY3lk2ZsTKr0n4CPfrsMrJMLMxruaQw8oZiwNFEaXK--mrxXNutgzMByPsR3j4ZRro1jD-lnTHLZlNyNASlQsA52lvUWEk7FYcAwTq_F9HZsaolB7bu--xgHOfJRYAWkm40IDJMTOavfk8ptjS7a8q9tvez7gwD0KbWamyeR9oVjPIuhTF3tdTLkvHZHZp_mRnggxHMUu_KD" charset="UTF-8"></script><style>
     :root {
       color-scheme: dark;
       --bg-canvas: #191919;
@@ -24,6 +24,9 @@
       --caught-color: #bce8da;
       --caught-bg: rgba(152, 214, 194, 0.16);
       --caught-border: rgba(152, 214, 194, 0.36);
+      --home-color: #b5e3e8;
+      --home-bg: rgba(136, 206, 214, 0.18);
+      --home-border: rgba(136, 206, 214, 0.42);
       --radius-lg: 14px;
       --radius-md: 10px;
       --radius-sm: 6px;
@@ -179,10 +182,10 @@
       background: var(--accent);
     }
 
-    /* Progress Strip */
+    /* Progress Strip (Dual-Segment: Safe in HOME + Caught in Origin) */
     .progress-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 8px;
       margin-bottom: 10px;
     }
@@ -212,7 +215,7 @@
 
     .stat-num {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-main);
     }
 
@@ -222,12 +225,18 @@
       background: var(--bg-elevated);
       border-radius: 999px;
       overflow: hidden;
+      display: flex;
     }
 
-    .progress-fill {
+    .progress-fill-home {
       height: 100%;
       background: var(--accent);
-      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill-caught {
+      height: 100%;
+      background: rgba(255, 255, 255, 0.22);
       transition: width 0.25s ease;
     }
 
@@ -366,6 +375,12 @@
       font-weight: 500;
     }
 
+    .chip.home-chip.active {
+      background: var(--home-bg);
+      color: var(--home-color);
+      border-color: var(--home-border);
+    }
+
     .chip.evolve-chip.active {
       background: var(--evolve-bg);
       color: var(--evolve-color);
@@ -456,6 +471,11 @@
       gap: 8px;
     }
 
+    .poke-card.is-in-home {
+      border-color: rgba(136, 206, 214, 0.26);
+      background: linear-gradient(180deg, rgba(136, 206, 214, 0.055) 0%, rgba(32, 32, 34, 1) 100%);
+    }
+
     .poke-card.is-caught .sprite-img {
       filter: none;
       opacity: 1;
@@ -499,6 +519,16 @@
       border: 1px solid var(--border-subtle);
       padding: 1px 5px;
       border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .box-tag.in-home {
+      color: var(--home-color);
+      background: var(--home-bg);
+      border-color: var(--home-border);
+      font-weight: 600;
     }
 
     .variant-tag {
@@ -547,6 +577,10 @@
       min-height: 146px;
       padding: 8px 0 4px;
       background: radial-gradient(circle at center, rgba(255, 255, 255, 0.045) 0%, transparent 72%);
+    }
+
+    .poke-card.is-in-home .sprite-stage {
+      background: radial-gradient(circle at center, rgba(136, 206, 214, 0.075) 0%, transparent 72%);
     }
 
     .sprite-img {
@@ -772,7 +806,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       padding-top: 7px;
       border-top: 1px solid var(--border-subtle);
       margin-top: auto;
@@ -781,7 +815,7 @@
 
     .poke-card.is-caught .card-actions {
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       padding-top: 8px;
     }
@@ -791,14 +825,14 @@
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 4px 9px;
       font-family: var(--tracker-font);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: all 0.14s ease;
     }
 
@@ -815,6 +849,39 @@
     }
 
     .catch-btn.caught:hover {
+      opacity: 0.85;
+    }
+
+    /* Pokémon HOME Pill Button */
+    .home-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-family: var(--tracker-font);
+      font-size: 0.69rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+
+    .home-btn:hover {
+      border-color: var(--home-border);
+      color: var(--home-color);
+    }
+
+    .home-btn.in-home {
+      background: var(--home-bg);
+      border-color: var(--home-border);
+      color: var(--home-color);
+      font-weight: 600;
+    }
+
+    .home-btn.in-home:hover {
       opacity: 0.85;
     }
 
@@ -848,7 +915,7 @@
 
     .ot-badge {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-subtle);
@@ -1102,25 +1169,27 @@
         </div>
       </div>
 
-      <!-- Dual Progress Overview -->
+      <!-- Dual Progress Overview (Caught vs Safe in HOME) -->
       <div class="progress-strip">
         <div class="stat-card">
           <div class="stat-row">
-            <span class="stat-label" id="uiBankLabel">Bank-Priorität (Gen 1–7 Ursprung)</span>
-            <span class="stat-num" id="bankProgressText">0 / 807 (0%)</span>
+            <span class="stat-label" id="uiBankLabel">Bank-Priorität (Gen 1–7 → HOME)</span>
+            <span class="stat-num" id="bankProgressText">0 gefangen • 0 / 807 in HOME</span>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="bankProgressBar" style="width: 0%"></div>
+          <div class="progress-track" title="Farbig = In Pokémon HOME | Hellgrau = Gefangen (noch in Spiel/Bank)">
+            <div class="progress-fill-home" id="bankHomeBar" style="width: 0%"></div>
+            <div class="progress-fill-caught" id="bankCaughtBar" style="width: 0%"></div>
           </div>
         </div>
 
         <div class="stat-card">
           <div class="stat-row">
             <span class="stat-label" id="uiNatLabel">Gesamter Living Dex</span>
-            <span class="stat-num" id="natProgressText">0 / 1025 (0%)</span>
+            <span class="stat-num" id="natProgressText">0 gefangen • 0 / 1025 in HOME</span>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="natProgressBar" style="width: 0%"></div>
+          <div class="progress-track" title="Farbig = In Pokémon HOME | Hellgrau = Gefangen (noch in Spiel/Bank)">
+            <div class="progress-fill-home" id="natHomeBar" style="width: 0%"></div>
+            <div class="progress-fill-caught" id="natCaughtBar" style="width: 0%"></div>
           </div>
         </div>
       </div>
@@ -1177,6 +1246,8 @@
           <button type="button" class="chip active" data-filter="all" id="chipAll">Alle</button>
           <button type="button" class="chip" data-filter="uncaught" id="chipUncaught">Fehlt</button>
           <button type="button" class="chip" data-filter="caught" id="chipCaught">Gefangen</button>
+          <button type="button" class="chip home-chip" data-filter="inhome" id="chipInHome">In HOME</button>
+          <button type="button" class="chip home-chip" data-filter="nothome" id="chipNotHome">Noch nicht in HOME</button>
           <button type="button" class="chip evolve-chip" data-filter="evolve" id="chipEvolve">Needs to be evolved (0)</button>
           <button type="button" class="chip" data-filter="bank" id="chipBank">Bank-Frist (Gen 1–7)</button>
           <button type="button" class="chip" data-filter="crossgen" id="chipCrossGen">Cross-Gen Evos</button>
@@ -1221,10 +1292,17 @@
         <button type="button" class="btn" id="closeEditModal">&#10005;</button>
       </div>
 
-      <label class="toggle-row">
-        <span id="lblEditCaught">Gefangen (Caught)</span>
-        <input type="checkbox" id="editCaughtChk" />
-      </label>
+      <div class="field-grid-2">
+        <label class="toggle-row">
+          <span id="lblEditCaught">Gefangen (Caught)</span>
+          <input type="checkbox" id="editCaughtChk" />
+        </label>
+
+        <label class="toggle-row">
+          <span id="lblEditHome">In Pokémon HOME ✓</span>
+          <input type="checkbox" id="editHomeChk" />
+        </label>
+      </div>
 
       <label class="toggle-row">
         <span style="display:inline-flex;align-items:center;gap:6px;" id="lblEditEvolve">
@@ -1442,7 +1520,6 @@
       "metal-alloy":      { de: "Metall-Legierung",en: "Metal Alloy",     locDe: "Blaubeer-Akademie Shop (300 BP)",   locEn: "Blueberry Academy Store (300 BP)" }
     };
 
-    // Curated key German/English species metadata (starters, Gen 1-2 highlights, cross-gen lines, items)
     const CURATED_DEX = {
       1:   { de: "Bisasam",     en: "Bulbasaur",  types: ["grass","poison"], fundDe: "Alabastia (Starter)", fundEn: "Pallet Town (Starter)", evoDe: "Lv. 16 → Bisaknosp", evoEn: "Lv. 16 → Ivysaur" },
       2:   { de: "Bisaknosp",   en: "Ivysaur",    types: ["grass","poison"], fundDe: "Entwicklung aus Bisasam (Lv. 16)", fundEn: "Evolve Bulbasaur (Lv. 16)", evoDe: "Lv. 32 → Bisaflor", evoEn: "Lv. 32 → Venusaur" },
@@ -1479,7 +1556,6 @@
     };
 
     const BUILTIN_VARIANTS = [
-      // Gen 2 Icognito Alphabet (A-Z)
       ...Array.from({ length: 26 }, (_, idx) => {
         const letter = String.fromCharCode(65 + idx);
         const lower = letter.toLowerCase();
@@ -1505,7 +1581,6 @@
           evoEn: "Does not evolve"
         };
       }),
-      // Key Gender Differences
       { id: "var_3_f", dexId: 3, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Bisaflor ♀", nameEn: "Venusaur ♀", types: ["grass","poison"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/3.png", gameDe: "Rot / Blau / Gelb", gameEn: "Red / Blue / Yellow", fundDe: "Samen auf der Blüte • Entw. Bisaknosp Lv. 32", fundEn: "Seed on flower • Evolve Ivysaur Lv. 32", evoDe: "Endstufe", evoEn: "Final stage" },
       { id: "var_25_f", dexId: 25, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Pikachu ♀", nameEn: "Pikachu ♀", types: ["electric"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/25.png", gameDe: "Rot / Blau / Gelb", gameEn: "Red / Blue / Yellow", fundDe: "Herzförmige Schweifspitze • Vertania-Wald", fundEn: "Heart-shaped tail • Viridian Forest", evoDe: "Donnerstein → Raichu ♀", evoEn: "Thunder Stone → Raichu ♀", item: "thunder-stone" },
       { id: "var_202_f", dexId: 202, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Woingenau ♀", nameEn: "Wobbuffet ♀", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/202.png", gameDe: "Gold / Silber / Kristall", gameEn: "Gold / Silver / Crystal", fundDe: "Lippenstift-Markierung • Dunkelhöhle", fundEn: "Lipstick mark • Dark Cave", evoDe: "Endstufe", evoEn: "Final stage" },
@@ -1517,8 +1592,6 @@
       { id: "var_876_f", dexId: 876, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Servol ♀", nameEn: "Indeedee ♀", types: ["psychic","normal"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/876.png", gameDe: "Schwert / Schild", gameEn: "Sword / Shield", exclDe: "Nur Schild", exclEn: "Shield only", fundDe: "Wirrschein-Wald (Schild)", fundEn: "Glimwood Tangle (Shield)", evoDe: "Endstufe", evoEn: "Final stage" },
       { id: "var_902_f", dexId: 902, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Salmagnis ♀", nameEn: "Basculegion ♀", types: ["water","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/902.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "294 Rückstoßschaden (Weißliniges Barschuft ♀)", fundEn: "294 recoil damage (White-Striped Basculin ♀)", evoDe: "Endstufe", evoEn: "Final stage" },
       { id: "var_916_f", dexId: 916, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Fragrunz ♀", nameEn: "Oinkologne ♀", types: ["normal"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/916.png", gameDe: "Karmesin / Purpur", gameEn: "Scarlet / Violet", fundDe: "Cremefarbene Form • Entw. Ferkuli Lv. 18", fundEn: "Cream form • Evolve Lechonk Lv. 18", evoDe: "Endstufe", evoEn: "Final stage" },
-
-      // Notable Regional Variants
       { id: "var_26_alola", dexId: 26, isVariant: true, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Raichu", nameEn: "Alolan Raichu", types: ["electric","psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10100.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", fundDe: "Pikachu in Alola mit Donnerstein entwickeln", fundEn: "Evolve Pikachu in Alola with Thunder Stone", item: "thunder-stone" },
       { id: "var_37_alola", dexId: 37, isVariant: true, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Vulpix", nameEn: "Alolan Vulpix", types: ["ice"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10103.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", exclDe: "Nur Sonne / US", exclEn: "Sun / US only", fundDe: "Mount Lanakila", fundEn: "Mount Lanakila", evoDe: "Eisstein → Alola-Vulnona", evoEn: "Ice Stone → Alolan Ninetales", item: "ice-stone" },
       { id: "var_38_alola", dexId: 38, isVariant: true, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Vulnona", nameEn: "Alolan Ninetales", types: ["ice","fairy"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10104.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", fundDe: "Alola-Vulpix mit Eisstein entwickeln", fundEn: "Evolve Alolan Vulpix with Ice Stone", item: "ice-stone" },
@@ -1527,8 +1600,6 @@
       { id: "var_58_hisui", dexId: 58, isVariant: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Fukano", nameEn: "Hisuian Growlithe", types: ["fire","rock"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10229.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Kobalt-Küstenland (Windschneisen-Kap)", fundEn: "Cobalt Coastlands (Windbreak Stand)", evoDe: "Feuerstein → Hisui-Arkani", evoEn: "Fire Stone → Hisuian Arcanine", item: "fire-stone" },
       { id: "var_570_hisui", dexId: 570, isVariant: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Zorua", nameEn: "Hisuian Zorua", types: ["normal","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10238.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Weißes Frostland (Eishöhlen)", fundEn: "Alabaster Icelands (Ice caverns)", evoDe: "Lv. 30 → Hisui-Zoroark", evoEn: "Lv. 30 → Hisui-Zoroark" },
       { id: "var_194_paldea", dexId: 194, isVariant: true, tagDe: "Paldea-Form", tagEn: "Paldean Form", nameDe: "Paldea-Felino", nameEn: "Paldean Wooper", types: ["poison","ground"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10253.png", gameDe: "Karmesin / Purpur", gameEn: "Scarlet / Violet", fundDe: "Südliche Zone 1 / 4 / 5 (Sümpfe)", fundEn: "South Province Area 1 / 4 / 5", evoDe: "Lv. 20 → Suelord", evoEn: "Lv. 20 → Clodsire" },
-
-      // Notable Patterns & Forms
       { id: "var_386_atk", dexId: 386, isVariant: true, tagDe: "Angriffsform", tagEn: "Attack Forme", nameDe: "Deoxys (Angriff)", nameEn: "Deoxys (Attack)", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10001.png", gameDe: "Rubin / Saphir / Smaragd", gameEn: "Ruby / Sapphire / Emerald", fundDe: "Meteoriten-Wechsel (Laubwechselfeld / ORAS)", fundEn: "Meteorite change (Fallarbor Town / ORAS)" },
       { id: "var_386_def", dexId: 386, isVariant: true, tagDe: "Verteidigung", tagEn: "Defense Forme", nameDe: "Deoxys (Verteidigung)", nameEn: "Deoxys (Defense)", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10002.png", gameDe: "Rubin / Saphir / Smaragd", gameEn: "Ruby / Sapphire / Emerald", fundDe: "Meteoriten-Wechsel (Laubwechselfeld / ORAS)", fundEn: "Meteorite change (Fallarbor Town / ORAS)" },
       { id: "var_386_spd", dexId: 386, isVariant: true, tagDe: "Initiative", tagEn: "Speed Forme", nameDe: "Deoxys (Initiative)", nameEn: "Deoxys (Speed)", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10003.png", gameDe: "Rubin / Saphir / Smaragd", gameEn: "Ruby / Sapphire / Emerald", fundDe: "Meteoriten-Wechsel (Laubwechselfeld / ORAS)", fundEn: "Meteorite change (Fallarbor Town / ORAS)" },
@@ -1547,7 +1618,7 @@
       pageSize: 24,
       showForms: false,
       ots: { 1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: "" },
-      progress: {},       // key -> { caught, needsEvolve, ot, itemReady, custom }
+      progress: {},       // key -> { caught, inHome, needsEvolve, ot, itemReady, custom }
       customVariants: []  // user-added variants
     };
 
@@ -1624,7 +1695,16 @@
       `;
     }
 
-    // Fun & Fitting Evolution Sparkle + Up-Arrow SVG Icon
+    function homeHouseSvg() {
+      return `
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"/>
+          <path d="M5 9.5V20h14V9.5"/>
+          <path d="M9.5 20v-6h5v6"/>
+        </svg>
+      `;
+    }
+
     function evolveSparkleSvg() {
       return `
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -1670,6 +1750,8 @@
 
         const itemSlug = custom.item !== undefined ? custom.item : (curated.item || cached.item || "");
         const itemMeta = ITEM_CATALOG[itemSlug] || null;
+        const inHome = Boolean(prog.inHome);
+        const caught = Boolean(prog.caught || inHome);
 
         entries.push({
           key,
@@ -1697,7 +1779,8 @@
           itemNameEn: custom.itemName || (itemMeta ? itemMeta.en : itemSlug),
           itemLocDe: custom.itemLoc || (itemMeta ? itemMeta.locDe : ""),
           itemLocEn: custom.itemLoc || (itemMeta ? itemMeta.locEn : ""),
-          caught: Boolean(prog.caught),
+          caught,
+          inHome,
           needsEvolve: Boolean(prog.needsEvolve),
           itemReady: Boolean(prog.itemReady),
           ot: prog.ot || "",
@@ -1710,6 +1793,8 @@
             const vCustom = vProg.custom || {};
             const vItemSlug = vCustom.item !== undefined ? vCustom.item : (v.item || "");
             const vItemMeta = ITEM_CATALOG[vItemSlug] || null;
+            const vInHome = Boolean(vProg.inHome);
+            const vCaught = Boolean(vProg.caught || vInHome);
 
             entries.push({
               key: v.id,
@@ -1740,7 +1825,8 @@
               itemNameEn: vCustom.itemName || (vItemMeta ? vItemMeta.en : vItemSlug),
               itemLocDe: vCustom.itemLoc || (vItemMeta ? vItemMeta.locDe : ""),
               itemLocEn: vCustom.itemLoc || (vItemMeta ? vItemMeta.locEn : ""),
-              caught: Boolean(vProg.caught),
+              caught: vCaught,
+              inHome: vInHome,
               needsEvolve: Boolean(vProg.needsEvolve),
               itemReady: Boolean(vProg.itemReady),
               ot: vProg.ot || "",
@@ -1782,11 +1868,13 @@
       const isDe = state.lang === "de";
       document.getElementById("langBtn").textContent = isDe ? "DE • Deutsch" : "EN • English";
       document.getElementById("uiDeadline").textContent = isDe ? "Bank-Frist: 26. Feb. 2027" : "Bank Closure: Feb 26, 2027";
-      document.getElementById("uiBankLabel").textContent = isDe ? "Bank-Priorität (Gen 1–7 Ursprung)" : "Bank Priority (Gen 1–7 Origin)";
+      document.getElementById("uiBankLabel").textContent = isDe ? "Bank-Priorität (Gen 1–7 → HOME)" : "Bank Priority (Gen 1–7 → HOME)";
       document.getElementById("uiNatLabel").textContent = isDe ? "Gesamter Living Dex" : "Full National Living Dex";
       document.getElementById("chipAll").textContent = isDe ? "Alle" : "All";
       document.getElementById("chipUncaught").textContent = isDe ? "Fehlt" : "Uncaught";
       document.getElementById("chipCaught").textContent = isDe ? "Gefangen" : "Caught";
+      document.getElementById("chipInHome").textContent = isDe ? "In HOME" : "In HOME";
+      document.getElementById("chipNotHome").textContent = isDe ? "Noch nicht in HOME" : "Not in HOME";
       document.getElementById("chipBank").textContent = isDe ? "Bank-Frist (Gen 1–7)" : "Bank Priority (Gen 1–7)";
       document.getElementById("toggleFormsChip").textContent = isDe
         ? `Formen & ♀/♂: ${state.showForms ? "AN" : "AUS"}`
@@ -1802,17 +1890,31 @@
       const isDe = state.lang === "de";
       const allEntries = buildEntryList();
 
-      // Update summary stats
+      // Update dual-segment summary stats (In HOME + Caught in Origin)
       const bankEntries = allEntries.filter(e => !e.isVariant && e.requiresBank);
+      const bankTotal = bankEntries.length;
+      const bankHome = bankEntries.filter(e => e.inHome).length;
       const bankCaught = bankEntries.filter(e => e.caught).length;
-      const bankPct = bankEntries.length ? Math.round((bankCaught / bankEntries.length) * 100) : 0;
-      document.getElementById("bankProgressText").textContent = `${bankCaught} / ${bankEntries.length} (${bankPct}%)`;
-      document.getElementById("bankProgressBar").style.width = `${bankPct}%`;
+      const bankHomePct = bankTotal ? (bankHome / bankTotal) * 100 : 0;
+      const bankCaughtExtraPct = bankTotal ? (Math.max(0, bankCaught - bankHome) / bankTotal) * 100 : 0;
 
+      document.getElementById("bankProgressText").textContent = isDe
+        ? `${bankCaught} gefangen • ${bankHome} / ${bankTotal} in HOME`
+        : `${bankCaught} caught • ${bankHome} / ${bankTotal} in HOME`;
+      document.getElementById("bankHomeBar").style.width = `${bankHomePct}%`;
+      document.getElementById("bankCaughtBar").style.width = `${bankCaughtExtraPct}%`;
+
+      const natTotal = allEntries.length;
+      const natHome = allEntries.filter(e => e.inHome).length;
       const natCaught = allEntries.filter(e => e.caught).length;
-      const natPct = allEntries.length ? Math.round((natCaught / allEntries.length) * 100) : 0;
-      document.getElementById("natProgressText").textContent = `${natCaught} / ${allEntries.length} (${natPct}%)`;
-      document.getElementById("natProgressBar").style.width = `${natPct}%`;
+      const natHomePct = natTotal ? (natHome / natTotal) * 100 : 0;
+      const natCaughtExtraPct = natTotal ? (Math.max(0, natCaught - natHome) / natTotal) * 100 : 0;
+
+      document.getElementById("natProgressText").textContent = isDe
+        ? `${natCaught} gefangen • ${natHome} / ${natTotal} in HOME`
+        : `${natCaught} caught • ${natHome} / ${natTotal} in HOME`;
+      document.getElementById("natHomeBar").style.width = `${natHomePct}%`;
+      document.getElementById("natCaughtBar").style.width = `${natCaughtExtraPct}%`;
 
       const evolveCount = allEntries.filter(e => e.needsEvolve).length;
       document.getElementById("chipEvolve").innerHTML = `${evolveSparkleSvg()} <span>Needs to be evolved (${evolveCount})</span>`;
@@ -1822,6 +1924,8 @@
         if (selectedGen !== "all" && String(e.gen) !== selectedGen) return false;
         if (activeFilter === "uncaught" && e.caught) return false;
         if (activeFilter === "caught" && !e.caught) return false;
+        if (activeFilter === "inhome" && !e.inHome) return false;
+        if (activeFilter === "nothome" && e.inHome) return false;
         if (activeFilter === "evolve" && !e.needsEvolve) return false;
         if (activeFilter === "bank" && !e.requiresBank) return false;
         if (activeFilter === "crossgen" && !e.crossGen) return false;
@@ -1899,7 +2003,6 @@
         pagerBar.classList.remove("visible");
       }
 
-      // Hydrate visible base entries quietly if not yet cached
       hydrateBatch(visible.map(v => v.dexId));
 
       grid.innerHTML = visible.map(e => {
@@ -1923,7 +2026,6 @@
           ? `<img class="item-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${esc(e.itemSlug)}.png" alt="" onerror="this.style.display='none'" />`
           : "";
 
-        // Uncaught hunting block (hidden automatically when e.caught === true!)
         const huntingBlockHtml = !e.caught ? `
           <div class="hunting-details">
             <div class="fundort-box">
@@ -1963,9 +2065,23 @@
           </button>
         `;
 
+        const homeBtnHtml = `
+          <button type="button" class="home-btn ${e.inHome ? "in-home" : ""}" data-action="toggle-home" data-key="${e.key}" title="${isDe ? "In Pokémon HOME markieren" : "Mark as stored in Pokémon HOME"}">
+            ${homeHouseSvg()}
+            <span>${e.inHome ? "In HOME ✓" : "HOME"}</span>
+          </button>
+        `;
+
+        const cardClasses = [
+          "poke-card",
+          e.caught ? "is-caught" : "is-uncaught",
+          e.inHome ? "is-in-home" : "",
+          e.isVariant ? "is-variant" : ""
+        ].filter(Boolean).join(" ");
+
         if (state.layout === "rows") {
           return `
-            <article class="poke-card ${e.caught ? "is-caught" : "is-uncaught"} ${e.isVariant ? "is-variant" : ""}">
+            <article class="${cardClasses}">
               <div class="row-left">
                 <div class="sprite-stage">
                   <img class="sprite-img" src="${esc(e.sprite)}" alt="${esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(e.fallbackSprite)}';" />
@@ -1973,7 +2089,7 @@
                 <div class="name-block">
                   <div class="dex-meta">
                     <span class="dex-num">${dexFormatted}</span>
-                    <span class="box-tag">${boxSlot}</span>
+                    <span class="box-tag ${e.inHome ? "in-home" : ""}">${e.inHome ? "HOME • " : ""}${boxSlot}</span>
                     ${varTag ? `<span class="variant-tag">${esc(varTag)}</span>` : ""}
                   </div>
                   <div class="name-row">
@@ -1992,6 +2108,7 @@
                 <button type="button" class="catch-btn ${e.caught ? "caught" : ""}" data-action="toggle-catch" data-key="${e.key}">
                   ${e.caught ? (isDe ? "Gefangen ✓" : "Caught ✓") : (isDe ? "Gefangen" : "Catch")}
                 </button>
+                ${homeBtnHtml}
                 <button type="button" class="edit-icon-btn" data-action="edit" data-key="${e.key}" title="${isDe ? "Bearbeiten" : "Edit"}">
                   ${editPencilSvg()}
                 </button>
@@ -2001,11 +2118,11 @@
         }
 
         return `
-          <article class="poke-card ${e.caught ? "is-caught" : "is-uncaught"} ${e.isVariant ? "is-variant" : ""}">
+          <article class="${cardClasses}">
             <div class="card-head">
               <div class="dex-meta">
                 <span class="dex-num">${dexFormatted}</span>
-                <span class="box-tag">${boxSlot}</span>
+                <span class="box-tag ${e.inHome ? "in-home" : ""}">${e.inHome ? "HOME • " : ""}${boxSlot}</span>
                 ${varTag ? `<span class="variant-tag">${esc(varTag)}</span>` : ""}
               </div>
               <button type="button" class="edit-icon-btn" data-action="edit" data-key="${e.key}" title="${isDe ? "Bearbeiten" : "Edit"}">
@@ -2033,6 +2150,7 @@
               <button type="button" class="catch-btn ${e.caught ? "caught" : ""}" data-action="toggle-catch" data-key="${e.key}">
                 ${e.caught ? (isDe ? "Gefangen ✓" : "Caught ✓") : (isDe ? "Gefangen" : "Catch")}
               </button>
+              ${homeBtnHtml}
             </div>
           </article>
         `;
@@ -2054,7 +2172,28 @@
           state.progress[key] = {
             ...cur,
             caught: nextCaught,
+            inHome: nextCaught ? Boolean(cur.inHome) : false,
             ot: nextCaught ? (cur.ot || defaultOt) : cur.ot
+          };
+          saveStorage();
+          render();
+        });
+      });
+
+      root.querySelectorAll("[data-action='toggle-home']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.key;
+          const cur = state.progress[key] || {};
+          const nextInHome = !cur.inHome;
+          const dexId = parseInt(key.split("_")[1], 10) || 1;
+          const gen = getGenForDex(dexId);
+          const defaultOt = state.ots[gen] || "";
+
+          state.progress[key] = {
+            ...cur,
+            caught: nextInHome ? true : Boolean(cur.caught),
+            inHome: nextInHome,
+            ot: nextInHome ? (cur.ot || defaultOt) : cur.ot
           };
           saveStorage();
           render();
@@ -2103,6 +2242,7 @@
       const isDe = state.lang === "de";
       document.getElementById("editModalTitle").textContent = `#${String(entry.dexId).padStart(4, "0")} • ${isDe ? entry.nameDe : entry.nameEn}`;
       document.getElementById("editCaughtChk").checked = entry.caught;
+      document.getElementById("editHomeChk").checked = entry.inHome;
       document.getElementById("editEvolveChk").checked = entry.needsEvolve;
       document.getElementById("editNameInput").value = isDe ? entry.nameDe : entry.nameEn;
       document.getElementById("editOtInput").value = entry.ot || state.ots[entry.gen] || "";
@@ -2121,7 +2261,8 @@
     function saveEditModal() {
       if (!editingKey) return;
       const cur = state.progress[editingKey] || {};
-      const caught = document.getElementById("editCaughtChk").checked;
+      const inHome = document.getElementById("editHomeChk").checked;
+      const caught = inHome ? true : document.getElementById("editCaughtChk").checked;
       const needsEvolve = document.getElementById("editEvolveChk").checked;
       const itemReady = document.getElementById("editItemReadyChk").checked;
       const ot = document.getElementById("editOtInput").value.trim();
@@ -2141,6 +2282,7 @@
       state.progress[editingKey] = {
         ...cur,
         caught,
+        inHome,
         needsEvolve,
         itemReady,
         ot,
@@ -2183,7 +2325,6 @@
         const nameEnObj = (sData.names || []).find(n => n.language.name === "en");
         const types = (pData.types || []).sort((a, b) => a.slot - b.slot).map(t => t.type.name);
 
-        // Fetch encounters filtered ONLY to original debut game versions
         let fundDe = "";
         let fundEn = "";
         try {
@@ -2277,7 +2418,6 @@
     }
 
     function init() {
-      // Build accent swatches
       const swatchList = document.getElementById("swatchList");
       swatchList.innerHTML = PALETTE.map(p =>
         `<div class="swatch" data-id="${p.id}" style="background:${p.hex};"></div>`
@@ -2374,6 +2514,13 @@
       });
 
       // Edit Modal events
+      document.getElementById("editHomeChk").addEventListener("change", e => {
+        if (e.target.checked) document.getElementById("editCaughtChk").checked = true;
+      });
+      document.getElementById("editCaughtChk").addEventListener("change", e => {
+        if (!e.target.checked) document.getElementById("editHomeChk").checked = false;
+      });
+
       document.getElementById("closeEditModal").addEventListener("click", () => {
         document.getElementById("editModal").classList.remove("open");
       });
