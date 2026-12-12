@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Living Dex &amp; Bank Transfer Hub</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #191919;
+      --bg-surface: #202022;
+      --bg-elevated: #27272a;
+      --bg-hover: #2e2e32;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #ebebeb;
+      --text-muted: #929298;
+      --text-faint: #606066;
+      --accent: #b4a7d6;
+      --accent-soft: rgba(180, 167, 214, 0.16);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-round: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", Quicksand, system-ui, sans-serif;
+      --tracker-font: var(--font-sans);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) #191919;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #191919; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--tracker-font);
+      -webkit-font-smoothing: antialiased;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    .tracker-wrap {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(10px, 2vw, 18px) 20px;
+    }
+
+    /* Sticky Top */
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(25, 25, 25, 0.95);
+      backdrop-filter: blur(8px);
+      padding-top: clamp(10px, 1.8vw, 14px);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tracker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tracker-title {
+      font-size: clamp(0.98rem, 2.2vw, 1.2rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-pill {
+      font-size: 0.7rem;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .badge-deadline {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .badge-home {
+      color: #bce8da;
+      background: rgba(152, 214, 194, 0.16);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      font-family: var(--tracker-font);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn:disabled { opacity: 0.38; cursor: default; }
+
+    .btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #191919;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent);
+      color: #191919;
+      opacity: 0.9;
+    }
+
+    /* Progress Bars */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 7px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+    }
+
+    .summary-label { color: var(--text-muted); font-weight: 500; }
+    .summary-val { font-family: var(--font-mono); font-size: 0.71rem; color: var(--text-main); }
+
+    .summary-bar {
+      width: 100%;
+      height: 5px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-home { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+    .bar-caught { height: 100%; background: rgba(255, 255, 255, 0.25); transition: width 0.25s ease; }
+
+    /* Drawers */
+    .drawer-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 9px;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .drawer-panel.open { display: flex; }
+
+    .ot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 7px;
+    }
+
+    .ot-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ot-box-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ot-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      color: var(--text-main);
+      font-family: var(--tracker-font);
+      font-size: 0.75rem;
+      padding: 4px 7px;
+      outline: none;
+      width: 100%;
+    }
+
+    .ot-input:focus { border-color: var(--accent); }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      font-size: 0.73rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .check-item.checked { opacity: 0.58; text-decoration: line-through; color: var(--text-muted); }
+
+    .check-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 0.62rem;
+      color: #191919;
+    }
+
+    .check-item.checked .check-box { background: var(--accent); }
+
+    .custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .swatch-list { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+    }
+
+    .swatch.selected { border-color: #ffffff; box-shadow: 0 0 0 2px var(--bg-surface); }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      flex-wrap: wrap;
+    }
+
+    .segmented button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--tracker-font);
+      font-size: 0.72rem;
+      padding: 3.5px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--bg-surface);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .text-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: var(--tracker-font);
+      font-size: 0.73rem;
+    }
+
+    .text-link:hover { color: var(--accent); }
+
+    /* Generation Tabs */
+    .gen-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+    }
+
+    .gen-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      font-family: var(--tracker-font);
+      font-size: 0.73rem;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .gen-tab:hover { color: var(--text-main); border-color: var(--border-strong); }
+
+    .gen-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .gen-tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      opacity: 0.8;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3.5px 9px;
+      font-family: var(--tracker-font);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .filter-chip:hover { color: var(--text-main); border-color: var(--border-strong); }
+
+    .filter-chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .search-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--tracker-font);
+      font-size: 0.74rem;
+      padding: 5px 9px;
+      outline: none;
+      width: 215px;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Gen Context Banner */
+    .gen-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+    }
+
+    .gen-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+    }
+
+    /* Pokémon Grid */
+    .poke-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 11px;
+    }
+
+    .poke-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .poke-card:hover {
+      border-color: var(--border-strong);
+      background: #232326;
+      transform: translateY(-1px);
+    }
+
+    .poke-card.is-home { opacity: 0.78; }
+    .poke-card.is-home:hover { opacity: 1; }
+
+    .poke-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dex-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 1.5px 6px;
+      border-radius: 4px;
+    }
+
+    .status-pill {
+      font-family: var(--tracker-font);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .status-pill:hover { filter: brightness(1.1); }
+
+    .poke-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sprite-box {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .sprite-box img {
+      width: 54px;
+      height: 54px;
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+
+    .poke-names {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .poke-name-main {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .poke-name-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .type-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .type-badge {
+      font-size: 0.63rem;
+      font-weight: 600;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Origin & Exclusivity Strip */
+    .origin-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-size: 0.68rem;
+    }
+
+    .tag-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .tag-excl {
+      background: rgba(216, 162, 173, 0.16);
+      border-color: rgba(216, 162, 173, 0.32);
+      color: #ecc2cb;
+      font-weight: 500;
+    }
+
+    .tag-xgen {
+      background: rgba(214, 194, 159, 0.18);
+      border-color: rgba(214, 194, 159, 0.35);
+      color: #ebdcb9;
+      font-weight: 500;
+    }
+
+    /* Evolution & Item Bar */
+    .evo-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.7rem;
+    }
+
+    .evo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .evo-label { color: var(--text-main); font-weight: 500; }
+
+    .item-check-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-family: var(--tracker-font);
+      font-size: 0.67rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .item-check-btn.ready {
+      background: rgba(152, 214, 194, 0.18);
+      border-color: rgba(152, 214, 194, 0.4);
+      color: #bce8da;
+      font-weight: 600;
+    }
+
+    .xgen-note {
+      font-size: 0.67rem;
+      color: #ebdcb9;
+      line-height: 1.3;
+    }
+
+    /* Route / Location */
+    .route-box {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 2px solid var(--accent);
+      padding: 4px 7px;
+      border-radius: 0 4px 4px 0;
+      line-height: 1.35;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .route-fetch-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: var(--tracker-font);
+      font-size: 0.66rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Footer: OT + Dupes + Edit */
+    .poke-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: auto;
+      font-size: 0.68rem;
+    }
+
+    .ot-pill {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+
+    .ot-pill strong { color: var(--text-main); font-weight: 600; }
+
+    .footer-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dupe-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      cursor: pointer;
+    }
+
+    .dupe-btn.has-dupes {
+      background: rgba(180, 167, 214, 0.18);
+      border-color: rgba(180, 167, 214, 0.35);
+      color: #d6cdf0;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: var(--tracker-font);
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    /* Compact Rows View */
+    .poke-grid.is-rows {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .poke-grid.is-rows .poke-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 11px;
+      border-radius: var(--radius-md);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 210px;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .row-left img {
+      width: 34px;
+      height: 34px;
+      image-rendering: pixelated;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Pagination */
+    .pager-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .pager-info { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 490px;
+      padding: 16px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-head { display: flex; align-items: center; justify-content: space-between; }
+    .modal-title { font-size: 0.98rem; font-weight: 600; }
+
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    .field-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .text-input, .filter-select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      color: var(--text-main);
+      font-family: var(--tracker-font);
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .text-input:focus, .filter-select:focus { border-color: var(--accent); }
+
+    .chip-selector { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .select-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-family: var(--tracker-font);
+      font-size: 0.71rem;
+      cursor: pointer;
+    }
+
+    .select-chip.selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 520px) {
+      .field-row-2 { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tracker-wrap">
+    <div class="sticky-top">
+      <!-- Top Header -->
+      <div class="tracker-header">
+        <div class="title-group">
+          <div class="tracker-title" id="widgetTitle">Living Dex &amp; Bank Hub</div>
+          <span class="badge-pill badge-deadline" id="deadlineBadge">Bank Closure: 26. Feb 2027</span>
+          <span class="badge-pill badge-home" id="homePassBadge">HOME Premium ✓</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn" id="langToggleBtn" title="Sprache wechseln / Switch language">DE / EN</button>
+          <button class="btn" id="syncAllBtn" title="PokéAPI Daten (Namen, Typen, Entwicklungen) für aktive Gen laden">↻ Sync Gen</button>
+          <button class="btn" id="toggleOtBtn">Trainer OTs</button>
+          <button class="btn" id="toggleChecklistBtn">Bank Check</button>
+          <button class="btn" id="toggleStyleBtn">Style</button>
+        </div>
+      </div>
+
+      <!-- Dual Progress Summary -->
+      <div class="summary-strip">
+        <div class="summary-card">
+          <div class="summary-top">
+            <span class="summary-label" id="bankLabel">Bank-Priorität (Ursprung Gen 1–7 → HOME)</span>
+            <span class="summary-val" id="bankStats">0 gefangen • 0 / 807 in HOME</span>
+          </div>
+          <div class="summary-bar">
+            <div class="bar-home" id="bankHomeBar" style="width:0%"></div>
+            <div class="bar-caught" id="bankCaughtBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-top">
+            <span class="summary-label" id="natLabel">Gesamter National-Dex (Gen 1–9)</span>
+            <span class="summary-val" id="natStats">0 gefangen • 0 / 1025 in HOME</span>
+          </div>
+          <div class="summary-bar">
+            <div class="bar-home" id="natHomeBar" style="width:0%"></div>
+            <div class="bar-caught" id="natCaughtBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainer OT Drawer -->
+      <div class="drawer-panel" id="otPanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <span style="font-size:0.76rem;font-weight:600;" id="otDrawerTitle">Trainer OT Namen pro Generation (wird beim Fangen automatisch gesetzt)</span>
+          <button class="btn btn-primary" id="applyOtsBtn" style="padding:3.5px 9px;font-size:0.71rem;">Auf gefangene Pokémon anwenden</button>
+        </div>
+        <div class="ot-grid" id="otGrid"></div>
+      </div>
+
+      <!-- Bank Checklist Drawer -->
+      <div class="drawer-panel" id="checklistPanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <span style="font-size:0.76rem;font-weight:600;" id="chkDrawerTitle">Pre-Feb 2027 Bank &amp; PokéMover Checkliste</span>
+          <span style="font-size:0.7rem;color:var(--text-muted);" id="chkCount">0 / 5 bereit</span>
+        </div>
+        <div class="checklist-grid" id="checklistGrid"></div>
+      </div>
+
+      <!-- Style Drawer -->
+      <div class="drawer-panel" id="stylePanel">
+        <div class="custom-row">
+          <span>Theme Accent</span>
+          <div class="swatch-list" id="accentSwatches"></div>
+        </div>
+        <div class="custom-row">
+          <span>Font Style</span>
+          <div class="segmented" id="fontSeg">
+            <button data-font="sans" class="active">Sans</button>
+            <button data-font="serif">Serif</button>
+            <button data-font="mono">Mono</button>
+            <button data-font="round">Rounded</button>
+          </div>
+        </div>
+        <div class="custom-row">
+          <span>Layout View</span>
+          <div class="segmented" id="viewSeg">
+            <button data-view="cards" class="active">Pokédex Cards</button>
+            <button data-view="rows">Compact Rows</button>
+          </div>
+        </div>
+        <div class="custom-row">
+          <span>Cards Per Page</span>
+          <div class="segmented" id="pageSizeSeg">
+            <button data-pagesize="12" class="active">12 / page</button>
+            <button data-pagesize="24">24 / page</button>
+            <button data-pagesize="50">50 / page</button>
+          </div>
+        </div>
+        <div class="custom-row">
+          <span>Data &amp; Offline Sync</span>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="text-link" id="syncFullBtn">Alle 1025 Pokémon offline speichern</button>
+            <button class="text-link" id="exportBtn">Export JSON</button>
+            <button class="text-link" id="importBtn">Import JSON</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Generation Tabs -->
+      <div class="gen-tabs" id="genTabs"></div>
+
+      <!-- Filter & Search -->
+      <div class="filter-bar">
+        <div class="filter-pills" id="statusFilters">
+          <button class="filter-chip active" data-filter="all">Alle</button>
+          <button class="filter-chip" data-filter="needed">Fehlt</button>
+          <button class="filter-chip" data-filter="dupe">Dupe (Entwickeln)</button>
+          <button class="filter-chip" data-filter="item">Item nötig</button>
+          <button class="filter-chip" data-filter="xgen">⚡ Cross-Gen Evos</button>
+          <button class="filter-chip" data-filter="excl">Editions-Exklusiv</button>
+          <button class="filter-chip" data-filter="home">In HOME ✓</button>
+        </div>
+
+        <input type="text" class="search-input" id="searchInput" placeholder="Name, #Nr, Route, Item, OT..." />
+      </div>
+    </div>
+
+    <!-- Active Generation Info Banner -->
+    <div class="gen-banner" id="genBanner"></div>
+
+    <!-- Main Pokémon Grid -->
+    <div id="trackerContent"></div>
+
+    <!-- Pagination -->
+    <div class="pager-bar" id="pagerBar">
+      <button type="button" class="btn" id="prevPageBtn">&#8249; Prev</button>
+      <span class="pager-info" id="pagerInfo">Page 1</span>
+      <button type="button" class="btn" id="nextPageBtn">Next &#8250;</button>
+    </div>
+  </div>
+
+  <!-- Edit Pokémon Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Pokémon bearbeiten</div>
+        <button class="btn" id="closeModalBtn">&#10005;</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Status</label>
+        <div class="chip-selector" id="modalStatusChips"></div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="modalOtInput">Original Trainer (OT)</label>
+          <input type="text" class="text-input" id="modalOtInput" placeholder="z.B. Dein Gen-OT" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="modalDupesInput">Extra Dupes zum Entwickeln</label>
+          <input type="number" class="text-input" id="modalDupesInput" min="0" max="20" />
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="modalExclInput">Edition / Exklusivität</label>
+          <input type="text" class="text-input" id="modalExclInput" placeholder="z.B. Nur Rot, Nur Silber, Alle" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="modalOriginGenSelect">Ursprungs-Generation (Fang-Gen)</label>
+          <select class="filter-select" id="modalOriginGenSelect">
+            <option value="1">Gen 1 (Rot/Blau/Gelb)</option>
+            <option value="2">Gen 2 (Gold/Silber/Kristall)</option>
+            <option value="3">Gen 3 (Rubin/Saphir/Smaragd)</option>
+            <option value="4">Gen 4 (Diamant/Perl/Platin)</option>
+            <option value="5">Gen 5 (Schwarz/Weiß/S2/W2)</option>
+            <option value="6">Gen 6 (X/Y)</option>
+            <option value="7">Gen 7 (Sonne/Mond/US/UM)</option>
+            <option value="8">Gen 8 (Schwert/Schild/Arceus)</option>
+            <option value="9">Gen 9 (Karmesin/Purpur)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="modalEvoInput">Entwicklungs-Methode</label>
+          <input type="text" class="text-input" id="modalEvoInput" placeholder="z.B. Lv. 16, Tausch, Feuerstein" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="modalItemInput">Benötigtes Item (optional)</label>
+          <input type="text" class="text-input" id="modalItemInput" placeholder="z.B. Wasserstein, Metallmantel" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modalXgenInput">Cross-Gen Entwicklungs-Hinweis (optional)</label>
+        <input type="text" class="text-input" id="modalXgenInput" placeholder="z.B. Extra Dupe in Gen 1 fangen → Gen 2 entwickeln" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modalRouteInput">Fundort / Route &amp; Notizen</label>
+        <input type="text" class="text-input" id="modalRouteInput" placeholder="z.B. Route 2, Vertania-Wald (10%)" />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelModalBtn">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="savePokeBtn">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "notion_pokemon_living_dex_de_v2";
+    const CACHE_KEY = "notion_pokemon_pokeapi_cache_v2";
+
+    const PALETTE = [
+      { id: "lavender",  name: "Muted Lavender", hex: "#b4a7d6", soft: "rgba(180, 167, 214, 0.16)" },
+      { id: "mint",      name: "Pastel Mint",    hex: "#98d6c2", soft: "rgba(152, 214, 194, 0.16)" },
+      { id: "turquoise", name: "Soft Turquoise", hex: "#88ced6", soft: "rgba(136, 206, 214, 0.16)" },
+      { id: "sage",      name: "Soft Sage",      hex: "#9cc3a6", soft: "rgba(156, 195, 166, 0.16)" },
+      { id: "rose",      name: "Dusty Rose",     hex: "#d8a2ad", soft: "rgba(216, 162, 173, 0.16)" },
+      { id: "oat",       name: "Warm Yellow",    hex: "#d6c29f", soft: "rgba(214, 194, 159, 0.16)" },
+      { id: "peach",     name: "Soft Peach",     hex: "#d9ad96", soft: "rgba(217, 173, 150, 0.16)" },
+      { id: "slate",     name: "Periwinkle",     hex: "#95b3d1", soft: "rgba(149, 179, 209, 0.16)" },
+      { id: "gray",      name: "Cloud Gray",     hex: "#b8bcc2", soft: "rgba(184, 188, 194, 0.16)" }
+    ];
+
+    const GENERATIONS = [
+      { gen: 1, start: 1, end: 151,   de: "Gen 1 • Kanto",        en: "Gen 1 • Kanto",         gamesDe: "Rot / Blau / Gelb (3DS VC)",         gamesEn: "Red / Blue / Yellow (3DS VC)",        route: "Box 1 → PokéMover → Bank → HOME", bank: true },
+      { gen: 2, start: 152, end: 251, de: "Gen 2 • Johto",        en: "Gen 2 • Johto",         gamesDe: "Gold / Silber / Kristall (3DS VC)",   gamesEn: "Gold / Silver / Crystal (3DS VC)",    route: "Box 1 (ohne Items) → PokéMover → Bank → HOME", bank: true },
+      { gen: 3, start: 252, end: 386, de: "Gen 3 • Hoenn",        en: "Gen 3 • Hoenn",         gamesDe: "Rubin / Saphir / Smaragd (+FR/BG)",   gamesEn: "Ruby / Sapphire / Emerald (+FR/LG)",  route: "Gen 3 → Gen 4 → Gen 5 → PokéMover → Bank", bank: true },
+      { gen: 4, start: 387, end: 493, de: "Gen 4 • Sinnoh",       en: "Gen 4 • Sinnoh",        gamesDe: "Diamant / Perl / Platin (+HG/SS)",    gamesEn: "Diamond / Pearl / Platinum (+HG/SS)", route: "Gen 4 → Gen 5 Poképorter → PokéMover → Bank", bank: true },
+      { gen: 5, start: 494, end: 649, de: "Gen 5 • Einall",       en: "Gen 5 • Unova",         gamesDe: "Schwarz / Weiß / Schwarz 2 / Weiß 2", gamesEn: "Black / White / Black 2 / White 2",   route: "Box 1 → PokéMover → Bank → HOME", bank: true },
+      { gen: 6, start: 650, end: 721, de: "Gen 6 • Kalos",        en: "Gen 6 • Kalos",         gamesDe: "X / Y (+Omega Rubin / Alpha Saphir)", gamesEn: "X / Y (+Omega Ruby / Alpha Sapphire)",route: "Direkt in Pokémon Bank → HOME", bank: true },
+      { gen: 7, start: 722, end: 807, de: "Gen 7 • Alola",        en: "Gen 7 • Alola",         gamesDe: "Sonne / Mond / Ultrasonne / Ultramond",gamesEn: "Sun / Moon / Ultra Sun / Ultra Moon", route: "Direkt in Pokémon Bank → HOME", bank: true },
+      { gen: 8, start: 808, end: 905, de: "Gen 8 • Galar & Hisui",en: "Gen 8 • Galar & Hisui", gamesDe: "Schwert / Schild + Legenden: Arceus", gamesEn: "Sword / Shield + Legends: Arceus",    route: "Switch → HOME (Kein Bank-Limit)", bank: false },
+      { gen: 9, start: 906, end: 1025,de: "Gen 9 • Paldea",       en: "Gen 9 • Paldea",        gamesDe: "Karmesin / Purpur + DLC",             gamesEn: "Scarlet / Violet + DLC",              route: "Switch → HOME (Kein Bank-Limit)", bank: false }
+    ];
+
+    const STATUSES = [
+      { id: "needed", de: "Fehlt",            en: "Needed",          bg: "rgba(146, 146, 152, 0.16)", fg: "#b8bcc2" },
+      { id: "caught", de: "Gefangen (Origin)",en: "Caught (Origin)", bg: "rgba(149, 179, 209, 0.20)", fg: "#bcd4eb" },
+      { id: "dupe",   de: "Dupe (Entwickeln)",en: "Dupe (To Evolve)",bg: "rgba(214, 194, 159, 0.22)", fg: "#ebdcb9" },
+      { id: "bank",   de: "In Bank",          en: "In Bank",         bg: "rgba(136, 206, 214, 0.20)", fg: "#b5e3e8" },
+      { id: "home",   de: "In HOME ✓",        en: "Safe in HOME ✓",  bg: "rgba(152, 214, 194, 0.22)", fg: "#bce8da" }
+    ];
+
+    const TYPE_MAP = {
+      normal:   { de: "Normal",  en: "Normal",   bg: "rgba(184,188,194,0.18)", fg: "#d8dce0" },
+      fire:     { de: "Feuer",   en: "Fire",     bg: "rgba(217,173,150,0.22)", fg: "#ecc9b7" },
+      water:    { de: "Wasser",  en: "Water",    bg: "rgba(149,179,209,0.22)", fg: "#bcd4eb" },
+      electric: { de: "Elektro", en: "Electric", bg: "rgba(214,194,159,0.24)", fg: "#ebdcb9" },
+      grass:    { de: "Pflanze", en: "Grass",    bg: "rgba(156,195,166,0.22)", fg: "#bce0c5" },
+      ice:      { de: "Eis",     en: "Ice",      bg: "rgba(136,206,214,0.22)", fg: "#b5e3e8" },
+      fighting: { de: "Kampf",   en: "Fighting", bg: "rgba(216,162,173,0.22)", fg: "#ecc2cb" },
+      poison:   { de: "Gift",    en: "Poison",   bg: "rgba(180,167,214,0.22)", fg: "#d6cdf0" },
+      ground:   { de: "Boden",   en: "Ground",   bg: "rgba(214,194,159,0.20)", fg: "#e0cca6" },
+      flying:   { de: "Flug",    en: "Flying",   bg: "rgba(149,179,209,0.18)", fg: "#c7dcf0" },
+      psychic:  { de: "Psycho",  en: "Psychic",  bg: "rgba(216,162,173,0.20)", fg: "#f0c8d1" },
+      bug:      { de: "Käfer",   en: "Bug",      bg: "rgba(156,195,166,0.18)", fg: "#c5e3cc" },
+      rock:     { de: "Gestein", en: "Rock",     bg: "rgba(184,188,194,0.20)", fg: "#cfd3d8" },
+      ghost:    { de: "Geist",   en: "Ghost",    bg: "rgba(180,167,214,0.24)", fg: "#dfd6f5" },
+      dragon:   { de: "Drache",  en: "Dragon",   bg: "rgba(136,206,214,0.20)", fg: "#bfe7eb" },
+      dark:     { de: "Unlicht", en: "Dark",     bg: "rgba(146,146,152,0.22)", fg: "#c8c8ce" },
+      steel:    { de: "Stahl",   en: "Steel",    bg: "rgba(184,188,194,0.22)", fg: "#e1e4e8" },
+      fairy:    { de: "Fee",     en: "Fairy",    bg: "rgba(216,162,173,0.24)", fg: "#f5ced6" }
+    };
+
+    const ITEM_DE = {
+      "fire-stone": "Feuerstein", "water-stone": "Wasserstein", "thunder-stone": "Donnerstein",
+      "leaf-stone": "Blattstein", "moon-stone": "Mondstein", "sun-stone": "Sonnenstein",
+      "shiny-stone": "Leuchtstein", "dusk-stone": "Finsterstein", "dawn-stone": "Funkelstein",
+      "ice-stone": "Eisstein", "kings-rock": "King-Stein", "metal-coat": "Metallmantel",
+      "dragon-scale": "Drachenhaut", "up-grade": "Up-Grade", "dubious-disc": "Dubiosdisc",
+      "protector": "Schützer", "electirizer": "Stromisierer", "magmarizer": "Magmaisierer",
+      "razor-claw": "Scharfklaue", "razor-fang": "Scharfzahn", "reaper-cloth": "Düsterumhang",
+      "deep-sea-tooth": "Abysszahn", "deep-sea-scale": "Abyssplatte", "prism-scale": "Schönschuppe",
+      "sachet": "Duftbeutel", "whipped-dream": "Sahnehäubchen", "oval-stone": "Ovaler Stein",
+      "sweet-apple": "Süßer Apfel", "tart-apple": "Saurer Apfel", "syrupy-apple": "Sirupapfel",
+      "cracked-pot": "Rissige Kanne", "chipped-pot": "Löchrige Kanne", "galarica-cuff": "Galar-Reif",
+      "galarica-wreath": "Galar-Kranz", "black-augurite": "Schwarzaugit", "peat-block": "Torfblock",
+      "auspicious-armor": "Glorienrüstung", "malicious-armor": "Fluchrüstung", "metal-alloy": "Metalllegierung"
+    };
+
+    // Curated Cross-Gen Evolution Lines & Special Notes (Early-Gen Base -> Later-Gen Evo & Baby Links)
+    const CURATED_SPECIALS = {
+      1:   { de: "Bisasam", en: "Bulbasaur", t: ["grass","poison"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Bisaknosp", route: "Alabastia (Prof. Eich) / Azuria City (Gelb)" },
+      4:   { de: "Glumanda", en: "Charmander", t: ["fire"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Glutexo", route: "Alabastia (Prof. Eich) / Route 24 (Gelb)" },
+      7:   { de: "Schiggy", en: "Squirtle", t: ["water"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Schillok", route: "Alabastia (Prof. Eich) / Orania City (Gelb)" },
+      25:  { de: "Pikachu", en: "Pikachu", t: ["electric"], excl: "Alle Editionen", evo: "Donnerstein → Raichu", item: "Donnerstein", xgen: "In Gen 2 paaren für Pichu (#172)", route: "Vertania-Wald, Kraftwerk (Starter in Gelb)" },
+      37:  { de: "Vulpix", en: "Vulpix", t: ["fire"], excl: "Nur Blau (Gen 1)", evo: "Feuerstein → Vulnona", item: "Feuerstein", route: "Nur Blau: Route 7, 8, Pokémon-Haus" },
+      41:  { de: "Zubat", en: "Zubat", t: ["poison","flying"], excl: "Alle Editionen", evo: "Lv. 22 → Golbat", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 zu Iksbat (#169) entwickeln!", route: "Mondberg, Felstunnel, Seeschauminseln" },
+      42:  { de: "Golbat", en: "Golbat", t: ["poison","flying"], excl: "Alle Editionen", evo: "Freundschaft (ab Gen 2) → Iksbat", xgen: "⚡ Extra Dupe in Gen 1 fangen & in Gen 2 per Freundschaft entwickeln!", route: "Seeschauminseln, Azuria-Höhle, Siegesstraße" },
+      43:  { de: "Myrapla", en: "Oddish", t: ["grass","poison"], excl: "Nur Rot (Gen 1)", evo: "Lv. 21 → Duflor", xgen: "⚡ 2 extra Dupes in Rot fangen (für Giflor + Blubella in Gen 2!)", route: "Nur Rot: Route 5, 6, 7, 12, 13, 14, 15, 24, 25" },
+      44:  { de: "Duflor", en: "Gloom", t: ["grass","poison"], excl: "Nur Rot (Gen 1)", evo: "Blattstein → Giflor / Sonnenstein (Gen 2) → Blubella", item: "Blattstein / Sonnenstein", xgen: "⚡ Extra Dupe aus Rot in Gen 2 mit Sonnenstein zu Blubella (#182) entwickeln!", route: "Nur Rot: Route 12, 13, 14, 15" },
+      56:  { de: "Menki", en: "Mankey", t: ["fighting"], excl: "Nur Rot (Gen 1)", evo: "Lv. 28 → Rasaff", xgen: "⚡ Extra Dupe in Rot fangen → bis Gen 9 zu Epitaff (#979) entwickeln!", route: "Nur Rot: Route 5, 6, 7, 8 (Gelb: Route 3, 4, 22)" },
+      57:  { de: "Rasaff", en: "Primeape", t: ["fighting"], excl: "Nur Rot (Gen 1)", evo: "20x Zornesfaust (Gen 9) → Epitaff", xgen: "⚡ Extra Dupe aus Rot in Karmesin/Purpur zu Epitaff (#979) entwickeln!", route: "Nur Rot: Azuria-Höhle" },
+      58:  { de: "Fukano", en: "Growlithe", t: ["fire"], excl: "Nur Rot (Gen 1)", evo: "Feuerstein → Arkani", item: "Feuerstein", route: "Nur Rot: Route 7, 8, Pokémon-Haus" },
+      60:  { de: "Quapsel", en: "Poliwag", t: ["water"], excl: "Alle Editionen", evo: "Lv. 25 → Quaputzi", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit King-Stein zu Quaxo (#186)!", route: "Angeln (Superangel): Route 6, 10, 22, Azuria City" },
+      61:  { de: "Quaputzi", en: "Poliwhirl", t: ["water"], excl: "Alle Editionen", evo: "Wasserstein → Quappo / Tausch + King-Stein (Gen 2) → Quaxo", item: "Wasserstein / King-Stein", xgen: "⚡ Extra Dupe aus Gen 1 in Gen 2 per Tausch + King-Stein zu Quaxo (#186)!", route: "Route 10, Azuria-Höhle (Superangel)" },
+      79:  { de: "Flegmon", en: "Slowpoke", t: ["water","psychic"], excl: "Alle Editionen", evo: "Lv. 37 → Lahmus / Tausch + King-Stein (Gen 2) → Laschoking", item: "King-Stein (für Laschoking)", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit King-Stein zu Laschoking (#199)!", route: "Route 10, Seeschauminseln, Azuria-Höhle" },
+      82:  { de: "Magneton", en: "Magneton", t: ["electric","steel"], excl: "Alle Editionen", evo: "Donnerstein / Magnetfeld (ab Gen 4) → Magnezone", item: "Donnerstein (ab Gen 8)", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 (Kraterberg) zu Magnezone (#462)!", route: "Kraftwerk, Azuria-Höhle" },
+      95:  { de: "Onix", en: "Onix", t: ["rock","ground"], excl: "Alle Editionen", evo: "Tausch + Metallmantel (ab Gen 2) → Stahlos", item: "Metallmantel", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit Metallmantel zu Stahlos (#208)!", route: "Felstunnel, Siegesstraße" },
+      108: { de: "Schlurp", en: "Lickitung", t: ["normal"], excl: "Alle Editionen", evo: "Lv.-Up mit Walzer (ab Gen 4) → Schlurplek", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Walzer zu Schlurplek (#463)!", route: "Route 18 (Ingame-Tausch gegen Enton / Flegmon)" },
+      112: { de: "Rizeros", en: "Rhydon", t: ["ground","rock"], excl: "Alle Editionen", evo: "Tausch + Schützer (ab Gen 4) → Rihornior", item: "Schützer", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Schützer zu Rihornior (#464)!", route: "Azuria-Höhle" },
+      113: { de: "Chaneira", en: "Chansey", t: ["normal"], excl: "Alle Editionen", evo: "Freundschaft (ab Gen 2) → Heiteira", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 per Freundschaft zu Heiteira (#242)!", route: "Safari-Zone (Selten), Azuria-Höhle" },
+      114: { de: "Tangela", en: "Tangela", t: ["grass"], excl: "Alle Editionen", evo: "Lv.-Up mit Antik-Kraft (ab Gen 4) → Tangoloss", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Antik-Kraft zu Tangoloss (#465)!", route: "Route 21 (Gras südlich von Alabastia)" },
+      117: { de: "Seemon", en: "Seadra", t: ["water"], excl: "Alle Editionen", evo: "Tausch + Drachenhaut (ab Gen 2) → Seedraking", item: "Drachenhaut", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit Drachenhaut zu Seedraking (#230)!", route: "Route 20, Seeschauminseln (Superangel)" },
+      123: { de: "Sichlor", en: "Scyther", t: ["bug","flying"], excl: "Nur Rot (Gen 1)", evo: "Metallmantel → Scherox (Gen 2) / Schwarzaugit → Axantor (Gen 8)", item: "Metallmantel / Schwarzaugit", xgen: "⚡ 2 extra Dupes in Rot fangen → Scherox (#212, Gen 2) & Axantor (#900, PLA)!", route: "Nur Rot: Safari-Zone, Spielhalle Prismania City" },
+      125: { de: "Elektek", en: "Electabuzz", t: ["electric"], excl: "Nur Rot (Gen 1)", evo: "Tausch + Stromisierer (ab Gen 4) → Elevoltek", item: "Stromisierer", xgen: "⚡ Extra Dupe in Rot fangen → in Gen 4 mit Stromisierer zu Elevoltek (#466)!", route: "Nur Rot: Kraftwerk" },
+      126: { de: "Magmar", en: "Magmar", t: ["fire"], excl: "Nur Blau (Gen 1)", evo: "Tausch + Magmaisierer (ab Gen 4) → Magbrant", item: "Magmaisierer", xgen: "⚡ Extra Dupe in Blau fangen → in Gen 4 mit Magmaisierer zu Magbrant (#467)!", route: "Nur Blau: Pokémon-Haus (Zinnoberinsel)" },
+      133: { de: "Evoli", en: "Eevee", t: ["normal"], excl: "Geschenk (Prismania City)", evo: "Wasser-/Donner-/Feuerstein + 5 Cross-Gen Evos", item: "Evolutionssteine", xgen: "⚡ Für Psiana/Nachtara (Gen 2), Folipurba/Glaziola (Gen 4), Feelinara (Gen 6)!", route: "Prismania City (Dachgeschoss) — in Gen 2 nachzüchten" },
+      137: { de: "Porygon", en: "Porygon", t: ["normal"], excl: "Spielhalle Prismania", evo: "Tausch + Up-Grade (Gen 2) → Porygon2 → Dubiosdisc (Gen 4)", item: "Up-Grade + Dubiosdisc", xgen: "⚡ 2 extra Dupes in Gen 1 holen → Porygon2 (#233) & Porygon-Z (#474)!", route: "Spielhalle Prismania City (9.999 / 6.500 Münzen)" },
+      169: { de: "Iksbat", en: "Crobat", t: ["poison","flying"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Aus Gen 1 Golbat per Freundschaft in Gen 2", xgen: "⬆ Ursprung Gen 1 (Zubat) → in Gen 2 per Freundschaft entwickeln", route: "Gen 1 Zubat/Golbat übertragen & Freundschaft maximieren" },
+      182: { de: "Blubella", en: "Bellossom", t: ["grass"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1 Rot)", evo: "Aus Gen 1 Duflor mit Sonnenstein in Gen 2", item: "Sonnenstein", xgen: "⬆ Ursprung Gen 1 Rot (Myrapla/Duflor) → Sonnenstein in Gen 2", route: "Gen 1 Rot Duflor übertragen + Sonnenstein einsetzen" },
+      183: { de: "Marill", en: "Marill", t: ["water","fairy"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv. 18 → Azumarill", xgen: "⚡ In Gen 3 mit Seerauch paaren für Azurill (#298)!", route: "Kesselberg (Mt. Mortar) — 1% oder Schwarm-Anruf" },
+      184: { de: "Azumarill", en: "Azumarill", t: ["water","fairy"], eg: 2, excl: "Entwicklung (Gen 2)", evo: "Aus Gen 2 Marill (Lv. 18)", route: "Marill aus Kesselberg auf Lv. 18 trainieren" },
+      186: { de: "Quaxo", en: "Politoed", t: ["water"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + King-Stein (Gen 2)", item: "King-Stein", xgen: "⬆ Ursprung Gen 1 (Quapsel/Quaputzi) → Tausch + King-Stein in Gen 2", route: "Gen 1 Quaputzi mit King-Stein in Gen 2 tauschen" },
+      193: { de: "Yanma", en: "Yanma", t: ["bug","flying"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv.-Up mit Antik-Kraft (ab Gen 4) → Yanmega", xgen: "⚡ Extra Dupe in Gen 2 fangen → in Gen 4 zu Yanmega (#469) entwickeln!", route: "Route 35 (1% oder Schwarm)" },
+      196: { de: "Psiana", en: "Espeon", t: ["psychic"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft am Tag (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Evoli) → tagsüber in Gen 2 per Freundschaft entwickeln", route: "Gen 1 Evoli in Gen 2 am Tag auf Lv.-Up bringen" },
+      197: { de: "Nachtara", en: "Umbreon", t: ["dark"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft bei Nacht (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Evoli) → nachts in Gen 2 per Freundschaft entwickeln", route: "Gen 1 Evoli in Gen 2 bei Nacht auf Lv.-Up bringen" },
+      198: { de: "Kramurx", en: "Murkrow", t: ["dark","flying"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Finsterstein (ab Gen 4) → Kramshef", item: "Finsterstein", xgen: "⚡ Extra Dupe in Gen 2 fangen → in Gen 4 zu Kramshef (#430) entwickeln!", route: "Route 7, Route 16 (Nacht)" },
+      199: { de: "Laschoking", en: "Slowking", t: ["water","psychic"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + King-Stein (Gen 2)", item: "King-Stein", xgen: "⬆ Ursprung Gen 1 (Flegmon) → Tausch + King-Stein in Gen 2", route: "Gen 1 Flegmon mit King-Stein in Gen 2 tauschen" },
+      200: { de: "Traunfugil", en: "Misdreavus", t: ["ghost"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Finsterstein (ab Gen 4) → Traunmagil", item: "Finsterstein", xgen: "⚡ Extra Dupe in Gen 2 fangen → in Gen 4 zu Traunmagil (#429) entwickeln!", route: "Silberberg (Mt. Silver) — Nacht" },
+      203: { de: "Girafarig", en: "Girafarig", t: ["normal","psychic"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv.-Up mit Zwillingsstrahl (Gen 9) → Farigiraf", xgen: "⚡ Extra Dupe in Gen 2 fangen → bis Gen 9 zu Farigiraf (#981) entwickeln!", route: "Route 43" },
+      206: { de: "Dummisel", en: "Dunsparce", t: ["normal"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv.-Up mit Hyperbohrer (Gen 9) → Dummimisel", xgen: "⚡ Extra Dupe in Gen 2 fangen → bis Gen 9 zu Dummimisel (#982) entwickeln!", route: "Dunkelhöhlle (1% oder Schwarm)" },
+      207: { de: "Skorgla", en: "Gligar", t: ["ground","flying"], eg: 2, excl: "Nur Gold / Kristall", evo: "Lv.-Up Nacht + Scharfzahn (ab Gen 4) → Skorgro", item: "Scharfzahn", xgen: "⚡ Extra Dupe in Gold/Kristall fangen → in Gen 4 zu Skorgro (#472)!", route: "Nur Gold/Kristall: Route 45" },
+      208: { de: "Stahlos", en: "Steelix", t: ["steel","ground"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Metallmantel (Gen 2)", item: "Metallmantel", xgen: "⬆ Ursprung Gen 1 (Onix) → Tausch + Metallmantel in Gen 2", route: "Gen 1 Onix mit Metallmantel in Gen 2 tauschen" },
+      211: { de: "Baldorfish", en: "Qwilfish", t: ["water","poison"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "20x Stachelfinale Kraft-Stil (PLA) → Myriador", xgen: "⚡ Extra Dupe in Gen 2 fangen → in PLA zu Myriador (#904) entwickeln!", route: "Route 32 (Angeln / Schwarm)" },
+      212: { de: "Scherox", en: "Scizor", t: ["bug","steel"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1 Rot)", evo: "Tausch + Metallmantel (Gen 2)", item: "Metallmantel", xgen: "⬆ Ursprung Gen 1 Rot (Sichlor) → Tausch + Metallmantel in Gen 2", route: "Gen 1 Rot Sichlor mit Metallmantel in Gen 2 tauschen" },
+      215: { de: "Sniebel", en: "Sneasel", t: ["dark","ice"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv.-Up Nacht + Scharfklaue (ab Gen 4) → Snibunna", item: "Scharfklaue", xgen: "⚡ Extra Dupe in Gen 2 fangen → in Gen 4 zu Snibunna (#461)!", route: "Silberberg (Nacht), Eispfad (Kristall)" },
+      217: { de: "Ursaring", en: "Ursaring", t: ["normal"], eg: 2, excl: "Nur Silber / Kristall", evo: "Torfblock bei Vollmond (PLA) → Ursaluna", item: "Torfblock", xgen: "⚡ Extra Dupe in Silber/Kristall fangen → in PLA zu Ursaluna (#901)!", route: "Nur Silber/Kristall: Route 28, Silberberg" },
+      221: { de: "Keifel", en: "Piloswine", t: ["ice","ground"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv.-Up mit Antik-Kraft (ab Gen 4) → Mamutel", xgen: "⚡ Extra Dupe in Gen 2 fangen → in Gen 4 zu Mamutel (#473) entwickeln!", route: "Eispfad (Quiekel auf Lv. 33)" },
+      230: { de: "Seedraking", en: "Kingdra", t: ["water","dragon"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Drachenhaut (Gen 2)", item: "Drachenhaut", xgen: "⬆ Ursprung Gen 1 (Seeper/Seemon) → Tausch + Drachenhaut in Gen 2", route: "Gen 1 Seemon mit Drachenhaut in Gen 2 tauschen" },
+      233: { de: "Porygon2", en: "Porygon2", t: ["normal"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Up-Grade (Gen 2)", item: "Up-Grade", xgen: "⬆ Ursprung Gen 1 (Porygon) → Tausch + Up-Grade in Gen 2", route: "Gen 1 Porygon mit Up-Grade in Gen 2 tauschen" },
+      234: { de: "Damhirplex", en: "Stantler", t: ["normal"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "20x Barrierestoß Tempo-Stil (PLA) → Damythir", xgen: "⚡ Extra Dupe in Gen 2 fangen → in PLA zu Damythir (#899) entwickeln!", route: "Route 36, Route 37" },
+      242: { de: "Heiteira", en: "Blissey", t: ["normal"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Chaneira) → in Gen 2 per Freundschaft entwickeln", route: "Gen 1 Chaneira in Gen 2 per Freundschaft auf Lv.-Up bringen" },
+      251: { de: "Celebi", en: "Celebi", t: ["psychic","grass"], eg: 2, excl: "Nur Kristall (3DS VC)", evo: "Keine Entwicklung", route: "Steineichenwald (GS-Ball nach Top Vier in Kristall VC)" },
+      298: { de: "Azurill", en: "Azurill", t: ["normal","fairy"], eg: 3, excl: "Zucht (ab Gen 3)", evo: "Freundschaft → Marill", item: "Seerauch", xgen: "⬆ Ursprung Gen 2 Marill mit Seerauch in Gen 3 paaren!", route: "Marill/Azumarill mit Seerauch in Pension (Gen 3)" }
+    };
+
+    const DEFAULT_OTS = {
+      1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: ""
+    };
+
+    const DEFAULT_CHECKLIST = [
+      { id: "chk_1", text: "Pokémon Bank & PokéMover auf dem 3DS starten und Verbindung testen", done: false },
+      { id: "chk_2", text: "3DS-Empfängerspiel (XY / ORAS / S / M / US / UM) hat Pokédex freigeschaltet", done: false },
+      { id: "chk_3", text: "Alle getragenen Items aus Gen 2 VC Box 1 vor dem PokéMover entfernen", done: false },
+      { id: "chk_4", text: "Cross-Gen Dupes (Zubat, Chaneira, Evoli, Menki, Sichlor...) rechtzeitig hochtauschen", done: false },
+      { id: "chk_5", text: "Alle 100 Bank-Boxen vor dem 26. Feb 2027 leer auf HOME Premium übertragen", done: false }
+    ];
+
+    let state = {
+      settings: {
+        accent: "lavender",
+        font: "sans",
+        view: "cards",
+        pageSize: 12,
+        lang: "de",
+        activeGen: 1
+      },
+      ots: { ...DEFAULT_OTS },
+      checklist: [...DEFAULT_CHECKLIST],
+      pokemon: {} // keyed by id: { status, ot, dupes, excl, originGen, evo, item, itemReady, xgen, route }
+    };
+
+    let apiCache = {}; // keyed by id: { de, en, t, evo, item, routeFetched }
+    let activeFilter = "all";
+    let searchQuery = "";
+    let currentPage = 1;
+    let editingId = null;
+    let modalStatus = "needed";
+    let isSyncing = false;
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            settings: { ...state.settings, ...(parsed.settings || {}) },
+            ots: { ...DEFAULT_OTS, ...(parsed.ots || {}) },
+            checklist: Array.isArray(parsed.checklist) && parsed.checklist.length ? parsed.checklist : [...DEFAULT_CHECKLIST],
+            pokemon: parsed.pokemon || {}
+          };
+        }
+      } catch (e) {}
+
+      try {
+        const rawCache = localStorage.getItem(CACHE_KEY);
+        if (rawCache) apiCache = JSON.parse(rawCache) || {};
+      } catch (e) {}
+    }
+
+    function saveStorage() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function saveCache() {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(apiCache)); } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function getGenObj(genNum) {
+      return GENERATIONS.find(g => g.gen === genNum) || GENERATIONS[0];
+    }
+
+    function getDexGenForId(id) {
+      for (const g of GENERATIONS) {
+        if (id >= g.start && id <= g.end) return g.gen;
+      }
+      return 1;
+    }
+
+    function getPokemonRecord(id) {
+      const dexGen = getDexGenForId(id);
+      const spec = CURATED_SPECIALS[id] || {};
+      const cached = apiCache[id] || {};
+      const user = state.pokemon[id] || {};
+
+      const originGen = user.originGen || spec.eg || dexGen;
+      const status = user.status || "needed";
+      const dupes = Number(user.dupes || 0);
+      const excl = user.excl !== undefined ? user.excl : (spec.excl || "Alle Editionen");
+      const evo = user.evo !== undefined ? user.evo : (spec.evo || cached.evo || "");
+      const item = user.item !== undefined ? user.item : (spec.item || cached.item || "");
+      const itemReady = Boolean(user.itemReady);
+      const xgen = user.xgen !== undefined ? user.xgen : (spec.xgen || "");
+      const route = user.route !== undefined ? user.route : (spec.route || cached.route || "");
+      const ot = user.ot !== undefined ? user.ot : (status !== "needed" ? (state.ots[originGen] || "") : "");
+
+      const nameDe = cached.de || spec.de || `Pokémon #${String(id).padStart(4, "0")}`;
+      const nameEn = cached.en || spec.en || `Pokémon #${String(id).padStart(4, "0")}`;
+      const types = (cached.t && cached.t.length) ? cached.t : (spec.t || []);
+
+      return {
+        id, dexGen, originGen, status, dupes, excl, evo, item, itemReady, xgen, route, ot,
+        nameDe, nameEn, types
+      };
+    }
+
+    function updatePokemonField(id, patch) {
+      const current = state.pokemon[id] || {};
+      const next = { ...current, ...patch };
+      if (patch.status && patch.status !== "needed" && !next.ot) {
+        const rec = getPokemonRecord(id);
+        const genOt = state.ots[rec.originGen];
+        if (genOt) next.ot = genOt;
+      }
+      state.pokemon[id] = next;
+      saveStorage();
+    }
+
+    function applyTheme() {
+      const acc = PALETTE.find(p => p.id === state.settings.accent) || PALETTE[0];
+      document.documentElement.style.setProperty("--accent", acc.hex);
+      document.documentElement.style.setProperty("--accent-soft", acc.soft);
+
+      const fontMap = {
+        sans: "var(--font-sans)",
+        serif: "var(--font-serif)",
+        mono: "var(--font-mono)",
+        round: "var(--font-round)"
+      };
+      document.documentElement.style.setProperty("--tracker-font", fontMap[state.settings.font] || fontMap.sans);
+
+      document.querySelectorAll("#accentSwatches .swatch").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === acc.id);
+      });
+      document.querySelectorAll("#fontSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.font === state.settings.font);
+      });
+      document.querySelectorAll("#viewSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === state.settings.view);
+      });
+      document.querySelectorAll("#pageSizeSeg button").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.pagesize) === Number(state.settings.pageSize || 12));
+      });
+    }
+
+    function updateSummaryBars() {
+      let bankTotal = 0, bankCaught = 0, bankHome = 0;
+      let natTotal = 1025, natCaught = 0, natHome = 0;
+
+      for (let id = 1; id <= 1025; id++) {
+        const dexGen = getDexGenForId(id);
+        const spec = CURATED_SPECIALS[id] || {};
+        const user = state.pokemon[id] || {};
+        const originGen = user.originGen || spec.eg || dexGen;
+        const st = user.status || "needed";
+
+        const isBank = originGen <= 7;
+        if (isBank) bankTotal++;
+
+        if (st === "home") {
+          natHome++;
+          natCaught++;
+          if (isBank) { bankHome++; bankCaught++; }
+        } else if (st === "caught" || st === "dupe" || st === "bank") {
+          natCaught++;
+          if (isBank) bankCaught++;
+        }
+      }
+
+      const isDe = state.settings.lang === "de";
+      document.getElementById("bankLabel").textContent = isDe
+        ? "Bank-Priorität (Ursprung Gen 1–7 → HOME)"
+        : "Bank Priority (Origin Gen 1–7 → HOME)";
+      document.getElementById("natLabel").textContent = isDe
+        ? "Gesamter National-Dex (Gen 1–9)"
+        : "Full National Living Dex (Gen 1–9)";
+
+      document.getElementById("bankStats").textContent = isDe
+        ? `${bankCaught} gefangen • ${bankHome} / ${bankTotal} in HOME`
+        : `${bankCaught} caught • ${bankHome} / ${bankTotal} in HOME`;
+      document.getElementById("bankHomeBar").style.width = `${(bankHome / Math.max(1, bankTotal)) * 100}%`;
+      document.getElementById("bankCaughtBar").style.width = `${(Math.max(0, bankCaught - bankHome) / Math.max(1, bankTotal)) * 100}%`;
+
+      document.getElementById("natStats").textContent = isDe
+        ? `${natCaught} gefangen • ${natHome} / ${natTotal} in HOME`
+        : `${natCaught} caught • ${natHome} / ${natTotal} in HOME`;
+      document.getElementById("natHomeBar").style.width = `${(natHome / natTotal) * 100}%`;
+      document.getElementById("natCaughtBar").style.width = `${(Math.max(0, natCaught - natHome) / natTotal) * 100}%`;
+    }
+
+    function renderGenTabs() {
+      const isDe = state.settings.lang === "de";
+      const tabs = document.getElementById("genTabs");
+      tabs.innerHTML = GENERATIONS.map(g => {
+        let homeCount = 0;
+        const total = g.end - g.start + 1;
+        for (let id = g.start; id <= g.end; id++) {
+          if ((state.pokemon[id]?.status || "needed") === "home") homeCount++;
+        }
+        return `
+          <button type="button" class="gen-tab ${state.settings.activeGen === g.gen ? "active" : ""}" data-gen="${g.gen}">
+            <span>${isDe ? g.de : g.en}</span>
+            <span class="gen-tab-count">${homeCount}/${total}</span>
+          </button>
+        `;
+      }).join("");
+
+      tabs.querySelectorAll(".gen-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.activeGen = Number(btn.dataset.gen);
+          currentPage = 1;
+          saveStorage();
+          renderAll();
+          hydrateGenerationRange(state.settings.activeGen);
+        });
+      });
+    }
+
+    function renderOtDrawer() {
+      const isDe = state.settings.lang === "de";
+      const grid = document.getElementById("otGrid");
+      grid.innerHTML = GENERATIONS.map(g => `
+        <div class="ot-box">
+          <div class="ot-box-label">${isDe ? g.de : g.en}</div>
+          <input type="text" class="ot-input" data-ot-gen="${g.gen}" value="${escapeHtml(state.ots[g.gen] || "")}" placeholder="${isDe ? "OT Name..." : "OT Name..."}" />
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".ot-input").forEach(inp => {
+        inp.addEventListener("input", e => {
+          state.ots[Number(inp.dataset.otGen)] = e.target.value;
+          saveStorage();
+        });
+      });
+    }
+
+    function renderChecklist() {
+      const done = state.checklist.filter(c => c.done).length;
+      document.getElementById("chkCount").textContent = `${done} / ${state.checklist.length} bereit`;
+      const grid = document.getElementById("checklistGrid");
+      grid.innerHTML = state.checklist.map(item => `
+        <div class="check-item ${item.done ? "checked" : ""}" data-chk="${item.id}">
+          <span class="check-box">${item.done ? "✓" : ""}</span>
+          <span>${escapeHtml(item.text)}</span>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".check-item").forEach(el => {
+        el.addEventListener("click", () => {
+          const found = state.checklist.find(c => c.id === el.dataset.chk);
+          if (found) {
+            found.done = !found.done;
+            saveStorage();
+            renderChecklist();
+          }
+        });
+      });
+    }
+
+    function renderAll() {
+      const isDe = state.settings.lang === "de";
+      document.getElementById("langToggleBtn").textContent = isDe ? "Sprache: DE" : "Lang: EN";
+
+      updateSummaryBars();
+      renderGenTabs();
+      renderOtDrawer();
+      renderChecklist();
+
+      const genObj = getGenObj(state.settings.activeGen);
+      const genOt = state.ots[genObj.gen];
+      document.getElementById("genBanner").innerHTML = `
+        <div class="gen-banner-info">
+          <strong style="color:var(--text-main);">${isDe ? genObj.gamesDe : genObj.gamesEn}</strong>
+          <span>• ${genObj.route}</span>
+          ${genOt ? `<span>• Gen ${genObj.gen} OT: <strong style="color:var(--accent);">${escapeHtml(genOt)}</strong></span>` : ""}
+        </div>
+        <div style="color:var(--text-faint);font-size:0.7rem;">#${String(genObj.start).padStart(4,"0")}–#${String(genObj.end).padStart(4,"0")}</div>
+      `;
+
+      // Build list for active generation
+      const list = [];
+      for (let id = genObj.start; id <= genObj.end; id++) {
+        list.push(getPokemonRecord(id));
+      }
+
+      const filtered = list.filter(p => {
+        if (activeFilter === "needed" && p.status !== "needed") return false;
+        if (activeFilter === "dupe" && p.status !== "dupe" && p.dupes <= 0) return false;
+        if (activeFilter === "item" && !p.item) return false;
+        if (activeFilter === "xgen" && !p.xgen && p.originGen === p.dexGen) return false;
+        if (activeFilter === "excl" && (!p.excl || p.excl === "Alle Editionen")) return false;
+        if (activeFilter === "home" && p.status !== "home") return false;
+
+        if (searchQuery) {
+          const hay = [
+            `#${p.id}`, String(p.id).padStart(4, "0"),
+            p.nameDe, p.nameEn, p.excl, p.evo, p.item, p.xgen, p.route, p.ot,
+            ...p.types.map(t => (TYPE_MAP[t]?.de || "") + " " + (TYPE_MAP[t]?.en || ""))
+          ].join(" ").toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      const pageSize = Number(state.settings.pageSize || 12);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIdx = (currentPage - 1) * pageSize;
+      const visible = filtered.slice(startIdx, startIdx + pageSize);
+
+      document.getElementById("pagerInfo").textContent = isDe
+        ? `Seite ${currentPage} von ${totalPages} (${filtered.length} Pokémon)`
+        : `Page ${currentPage} of ${totalPages} (${filtered.length} Pokémon)`;
+      document.getElementById("prevPageBtn").disabled = currentPage <= 1;
+      document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
+
+      const container = document.getElementById("trackerContent");
+
+      if (visible.length === 0) {
+        container.innerHTML = `<div style="text-align:center;padding:30px;background:var(--bg-surface);border:1px dashed var(--border-strong);border-radius:var(--radius-lg);color:var(--text-muted);font-size:0.82rem;">Keine Pokémon für diesen Filter gefunden.</div>`;
+        return;
+      }
+
+      const isRows = state.settings.view === "rows";
+
+      container.innerHTML = `
+        <div class="poke-grid ${isRows ? "is-rows" : ""}">
+          ${visible.map(p => {
+            const stObj = STATUSES.find(s => s.id === p.status) || STATUSES[0];
+            const mainName = isDe ? p.nameDe : p.nameEn;
+            const subName = isDe ? p.nameEn : p.nameDe;
+            const spriteUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`;
+
+            const typesHtml = p.types.map(tKey => {
+              const tm = TYPE_MAP[tKey] || { de: tKey, en: tKey, bg: "var(--bg-elevated)", fg: "var(--text-muted)" };
+              return `<span class="type-badge" style="background:${tm.bg};color:${tm.fg};">${isDe ? tm.de : tm.en}</span>`;
+            }).join("");
+
+            const isExcl = p.excl && p.excl !== "Alle Editionen";
+            const isXgen = Boolean(p.xgen) || p.originGen !== p.dexGen;
+
+            if (isRows) {
+              return `
+                <article class="poke-card ${p.status === "home" ? "is-home" : ""}">
+                  <div class="row-left">
+                    <span class="dex-num">#${String(p.id).padStart(4, "0")}</span>
+                    <img src="${spriteUrl}" alt="${escapeHtml(mainName)}" loading="lazy" />
+                    <strong style="font-size:0.85rem;">${escapeHtml(mainName)}</strong>
+                    <div class="type-row" style="margin-top:0;">${typesHtml}</div>
+                    ${isExcl ? `<span class="tag-chip tag-excl">${escapeHtml(p.excl)}</span>` : ""}
+                    ${isXgen ? `<span class="tag-chip tag-xgen">⚡ Ursprung Gen ${p.originGen}</span>` : ""}
+                  </div>
+                  <div class="row-right">
+                    ${p.evo ? `<span class="tag-chip">${escapeHtml(p.evo)}</span>` : ""}
+                    ${p.item ? `<button type="button" class="item-check-btn ${p.itemReady ? "ready" : ""}" data-act="toggle-item" data-id="${p.id}">${p.itemReady ? "✓" : "○"} ${escapeHtml(p.item)}</button>` : ""}
+                    <button type="button" class="dupe-btn ${p.dupes > 0 ? "has-dupes" : ""}" data-act="add-dupe" data-id="${p.id}" title="Dupe zum Entwickeln hinzufügen">+Dupe (${p.dupes})</button>
+                    <button type="button" class="status-pill" data-act="cycle-status" data-id="${p.id}" style="background:${stObj.bg};color:${stObj.fg};">${isDe ? stObj.de : stObj.en}</button>
+                    <button type="button" class="mini-btn" data-act="edit" data-id="${p.id}">Edit</button>
+                  </div>
+                </article>
+              `;
+            }
+
+            return `
+              <article class="poke-card ${p.status === "home" ? "is-home" : ""}">
+                <div class="poke-top">
+                  <div style="display:flex;align-items:center;gap:5px;">
+                    <span class="dex-num">#${String(p.id).padStart(4, "0")}</span>
+                    ${p.originGen !== p.dexGen ? `<span class="tag-chip tag-xgen">Ursprung Gen ${p.originGen}</span>` : ""}
+                  </div>
+                  <button type="button" class="status-pill" data-act="cycle-status" data-id="${p.id}" style="background:${stObj.bg};color:${stObj.fg};" title="Klicken für nächsten Status">
+                    ${isDe ? stObj.de : stObj.en}
+                  </button>
+                </div>
+
+                <div class="poke-identity">
+                  <div class="sprite-box">
+                    <img src="${spriteUrl}" alt="${escapeHtml(mainName)}" loading="lazy" />
+                  </div>
+                  <div class="poke-names">
+                    <div class="poke-name-main">${escapeHtml(mainName)}</div>
+                    <div class="poke-name-sub">${escapeHtml(subName)} • Gen ${p.dexGen}</div>
+                    <div class="type-row">${typesHtml}</div>
+                  </div>
+                </div>
+
+                <div class="origin-strip">
+                  <span class="tag-chip ${isExcl ? "tag-excl" : ""}">${escapeHtml(p.excl)}</span>
+                  ${isXgen ? `<span class="tag-chip tag-xgen">⚡ Cross-Gen</span>` : ""}
+                </div>
+
+                ${(p.evo || p.item || p.xgen) ? `
+                  <div class="evo-box">
+                    <div class="evo-top">
+                      <span class="evo-label">${escapeHtml(p.evo || (p.item ? `Item: ${p.item}` : "Cross-Gen Entwicklung"))}</span>
+                      ${p.item ? `
+                        <button type="button" class="item-check-btn ${p.itemReady ? "ready" : ""}" data-act="toggle-item" data-id="${p.id}" title="Evolution-Item vorhanden?">
+                          ${p.itemReady ? "✓ Item bereit:" : "○ Item:"} ${escapeHtml(p.item)}
+                        </button>
+                      ` : ""}
+                    </div>
+                    ${p.xgen ? `<div class="xgen-note">${escapeHtml(p.xgen)}</div>` : ""}
+                  </div>
+                ` : ""}
+
+                <div class="route-box">
+                  <span>${p.route ? escapeHtml(p.route) : (isDe ? "Kein Fundort gespeichert" : "No route cached yet")}</span>
+                  ${!p.route ? `<button type="button" class="route-fetch-btn" data-act="fetch-route" data-id="${p.id}">${isDe ? "Fundort laden" : "Load route"}</button>` : ""}
+                </div>
+
+                <div class="poke-footer">
+                  <span class="ot-pill">OT: <strong>${escapeHtml(p.ot || state.ots[p.originGen] || "—")}</strong></span>
+                  <div class="footer-controls">
+                    <button type="button" class="dupe-btn ${p.dupes > 0 ? "has-dupes" : ""}" data-act="add-dupe" data-id="${p.id}" title="Extra Dupe zum Entwickeln zählen">
+                      +1 Dupe (${p.dupes})
+                    </button>
+                    <button type="button" class="mini-btn" data-act="edit" data-id="${p.id}">Edit</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      bindCardEvents(container);
+    }
+
+    function bindCardEvents(root) {
+      root.querySelectorAll("[data-act='cycle-status']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const rec = getPokemonRecord(id);
+          const idx = STATUSES.findIndex(s => s.id === rec.status);
+          const next = STATUSES[(idx + 1) % STATUSES.length].id;
+          updatePokemonField(id, { status: next });
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll("[data-act='toggle-item']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const rec = getPokemonRecord(id);
+          updatePokemonField(id, { itemReady: !rec.itemReady });
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll("[data-act='add-dupe']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const rec = getPokemonRecord(id);
+          const nextDupes = (rec.dupes + 1) % 6;
+          const patch = { dupes: nextDupes };
+          if (nextDupes > 0 && rec.status === "needed") patch.status = "dupe";
+          updatePokemonField(id, patch);
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll("[data-act='fetch-route']").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.id);
+          btn.textContent = "...";
+          await fetchSingleRoute(id);
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll("[data-act='edit']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openModal(Number(btn.dataset.id));
+        });
+      });
+    }
+
+    // PokéAPI Hydration for German/English names, types, evolutions & routes
+    async function fetchPokemonDetails(id) {
+      if (apiCache[id] && apiCache[id].de && apiCache[id].t && apiCache[id].t.length) return;
+      try {
+        const [pRes, sRes] = await Promise.all([
+          fetch(`https://pokeapi.co/api/v2/pokemon/${id}`),
+          fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`)
+        ]);
+        if (!pRes.ok || !sRes.ok) return;
+        const pData = await pRes.json();
+        const sData = await sRes.json();
+
+        const deObj = (sData.names || []).find(n => n.language.name === "de");
+        const enObj = (sData.names || []).find(n => n.language.name === "en");
+        const types = (pData.types || []).map(x => x.type.name);
+
+        apiCache[id] = {
+          ...(apiCache[id] || {}),
+          de: deObj ? deObj.name : `Pokémon #${id}`,
+          en: enObj ? enObj.name : `Pokémon #${id}`,
+          t: types
+        };
+
+        // Parse evolution chain if available
+        if (sData.evolution_chain && sData.evolution_chain.url) {
+          const evoRes = await fetch(sData.evolution_chain.url);
+          if (evoRes.ok) {
+            const evoData = await evoRes.json();
+            parseEvoChainNode(evoData.chain);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function parseEvoChainNode(node) {
+      if (!node || !node.species) return;
+      const urlParts = node.species.url.split("/").filter(Boolean);
+      const id = Number(urlParts[urlParts.length - 1]);
+
+      if (node.evolves_to && node.evolves_to.length > 0) {
+        const detailsList = [];
+        let foundItem = "";
+
+        for (const nextNode of node.evolves_to) {
+          const d = (nextNode.evolution_details || [])[0] || {};
+          const trig = d.trigger ? d.trigger.name : "";
+          let desc = "";
+          if (trig === "level-up") {
+            if (d.min_level) desc = `Lv. ${d.min_level}`;
+            else if (d.min_happiness) desc = "Freundschaft";
+            else if (d.known_move) desc = `Attacke (${d.known_move.name})`;
+            else desc = "Level-Up";
+          } else if (trig === "trade") {
+            if (d.held_item) {
+              const itName = ITEM_DE[d.held_item.name] || d.held_item.name;
+              desc = `Tausch + ${itName}`;
+              foundItem = itName;
+            } else {
+              desc = "Tausch";
+            }
+          } else if (trig === "use-item" && d.item) {
+            const itName = ITEM_DE[d.item.name] || d.item.name;
+            desc = itName;
+            foundItem = itName;
+          }
+          if (desc) detailsList.push(desc);
+          parseEvoChainNode(nextNode);
+        }
+
+        if (id && detailsList.length > 0) {
+          apiCache[id] = {
+            ...(apiCache[id] || {}),
+            evo: Array.from(new Set(detailsList)).join(" / "),
+            ...(foundItem ? { item: foundItem } : {})
+          };
+        }
+      }
+    }
+
+    async function fetchSingleRoute(id) {
+      try {
+        const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}/encounters`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) {
+          apiCache[id] = { ...(apiCache[id] || {}), route: "Nur Entwicklung / Zucht / Event" };
+        } else {
+          const areas = Array.from(new Set(
+            data.slice(0, 4).map(e =>
+              e.location_area.name
+                .replace(/-area$/i, "")
+                .replace(/-/g, " ")
+                .replace(/\b\w/g, c => c.toUpperCase())
+            )
+          ));
+          apiCache[id] = { ...(apiCache[id] || {}), route: areas.join(", ") };
+        }
+        saveCache();
+      } catch (e) {}
+    }
+
+    async function hydrateGenerationRange(genNum) {
+      if (isSyncing) return;
+      const genObj = getGenObj(genNum);
+      const missing = [];
+      for (let id = genObj.start; id <= genObj.end; id++) {
+        if (!apiCache[id] || !apiCache[id].de || !apiCache[id].t) missing.push(id);
+      }
+      if (missing.length === 0) return;
+
+      isSyncing = true;
+      const btn = document.getElementById("syncAllBtn");
+      btn.textContent = "Syncing...";
+      btn.disabled = true;
+
+      const batchSize = 15;
+      for (let i = 0; i < missing.length; i += batchSize) {
+        const batch = missing.slice(i, i + batchSize);
+        await Promise.all(batch.map(id => fetchPokemonDetails(id)));
+        saveCache();
+        renderAll();
+      }
+
+      isSyncing = false;
+      btn.textContent = "↻ Sync Gen";
+      btn.disabled = false;
+    }
+
+    async function hydrateAll1025() {
+      if (isSyncing) return;
+      isSyncing = true;
+      const link = document.getElementById("syncFullBtn");
+      for (let g = 1; g <= 9; g++) {
+        link.textContent = `Lade Gen ${g} / 9...`;
+        const genObj = getGenObj(g);
+        const ids = [];
+        for (let id = genObj.start; id <= genObj.end; id++) {
+          if (!apiCache[id] || !apiCache[id].de) ids.push(id);
+        }
+        for (let i = 0; i < ids.length; i += 20) {
+          await Promise.all(ids.slice(i, i + 20).map(id => fetchPokemonDetails(id)));
+          saveCache();
+        }
+      }
+      isSyncing = false;
+      link.textContent = "Alle 1025 Pokémon offline gespeichert ✓";
+      renderAll();
+    }
+
+    function renderModalStatuses() {
+      const isDe = state.settings.lang === "de";
+      const box = document.getElementById("modalStatusChips");
+      box.innerHTML = STATUSES.map(st => `
+        <button type="button" class="select-chip ${st.id === modalStatus ? "selected" : ""}" data-st="${st.id}">
+          ${isDe ? st.de : st.en}
+        </button>
+      `).join("");
+      box.querySelectorAll(".select-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          modalStatus = btn.dataset.st;
+          renderModalStatuses();
+        });
+      });
+    }
+
+    function openModal(id) {
+      editingId = id;
+      const rec = getPokemonRecord(id);
+      const isDe = state.settings.lang === "de";
+      document.getElementById("modalTitle").textContent = `#${String(id).padStart(4, "0")} ${isDe ? rec.nameDe : rec.nameEn}`;
+      modalStatus = rec.status;
+      document.getElementById("modalOtInput").value = rec.ot || state.ots[rec.originGen] || "";
+      document.getElementById("modalDupesInput").value = rec.dupes || 0;
+      document.getElementById("modalExclInput").value = rec.excl || "";
+      document.getElementById("modalOriginGenSelect").value = String(rec.originGen);
+      document.getElementById("modalEvoInput").value = rec.evo || "";
+      document.getElementById("modalItemInput").value = rec.item || "";
+      document.getElementById("modalXgenInput").value = rec.xgen || "";
+      document.getElementById("modalRouteInput").value = rec.route || "";
+
+      renderModalStatuses();
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function saveModal() {
+      if (!editingId) return;
+      updatePokemonField(editingId, {
+        status: modalStatus,
+        ot: document.getElementById("modalOtInput").value.trim(),
+        dupes: Math.max(0, parseInt(document.getElementById("modalDupesInput").value, 10) || 0),
+        excl: document.getElementById("modalExclInput").value.trim(),
+        originGen: Number(document.getElementById("modalOriginGenSelect").value) || getDexGenForId(editingId),
+        evo: document.getElementById("modalEvoInput").value.trim(),
+        item: document.getElementById("modalItemInput").value.trim(),
+        xgen: document.getElementById("modalXgenInput").value.trim(),
+        route: document.getElementById("modalRouteInput").value.trim()
+      });
+      document.getElementById("modalBackdrop").classList.remove("open");
+      renderAll();
+    }
+
+    function init() {
+      const swatches = document.getElementById("accentSwatches");
+      swatches.innerHTML = PALETTE.map(p =>
+        `<div class="swatch" data-id="${p.id}" title="${p.name}" style="background:${p.hex};"></div>`
+      ).join("");
+      swatches.querySelectorAll(".swatch").forEach(el => {
+        el.addEventListener("click", () => {
+          state.settings.accent = el.dataset.id;
+          saveStorage();
+          applyTheme();
+        });
+      });
+
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        state.settings.lang = state.settings.lang === "de" ? "en" : "de";
+        saveStorage();
+        renderAll();
+      });
+
+      document.getElementById("syncAllBtn").addEventListener("click", () => {
+        hydrateGenerationRange(state.settings.activeGen);
+      });
+
+      document.getElementById("syncFullBtn").addEventListener("click", () => {
+        hydrateAll1025();
+      });
+
+      document.getElementById("toggleOtBtn").addEventListener("click", () => {
+        document.getElementById("otPanel").classList.toggle("open");
+        document.getElementById("toggleOtBtn").classList.toggle("active");
+      });
+
+      document.getElementById("applyOtsBtn").addEventListener("click", () => {
+        for (let id = 1; id <= 1025; id++) {
+          const rec = getPokemonRecord(id);
+          if (rec.status !== "needed" && state.ots[rec.originGen]) {
+            state.pokemon[id] = { ...(state.pokemon[id] || {}), ot: state.ots[rec.originGen] };
+          }
+        }
+        saveStorage();
+        renderAll();
+      });
+
+      document.getElementById("toggleChecklistBtn").addEventListener("click", () => {
+        document.getElementById("checklistPanel").classList.toggle("open");
+        document.getElementById("toggleChecklistBtn").classList.toggle("active");
+      });
+
+      document.getElementById("toggleStyleBtn").addEventListener("click", () => {
+        document.getElementById("stylePanel").classList.toggle("open");
+        document.getElementById("toggleStyleBtn").classList.toggle("active");
+      });
+
+      document.querySelectorAll("#fontSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.font = btn.dataset.font;
+          saveStorage();
+          applyTheme();
+        });
+      });
+
+      document.querySelectorAll("#viewSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.view = btn.dataset.view;
+          saveStorage();
+          applyTheme();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("#pageSizeSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.pageSize = Number(btn.dataset.pagesize);
+          currentPage = 1;
+          saveStorage();
+          applyTheme();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("#statusFilters .filter-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          currentPage = 1;
+          document.querySelectorAll("#statusFilters .filter-chip").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderAll();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        currentPage = 1;
+        renderAll();
+      });
+
+      document.getElementById("prevPageBtn").addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("nextPageBtn").addEventListener("click", () => {
+        currentPage++;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      });
+      document.getElementById("cancelModalBtn").addEventListener("click", () => {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      });
+      document.getElementById("modalBackdrop").addEventListener("click", e => {
+        if (e.target.id === "modalBackdrop") {
+          document.getElementById("modalBackdrop").classList.remove("open");
+        }
+      });
+      document.getElementById("savePokeBtn").addEventListener("click", saveModal);
+
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "pokemon-living-dex-de-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("importBtn").addEventListener("click", () => {
+        document.getElementById("importFile").click();
+      });
+      document.getElementById("importFile").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && imported.pokemon) {
+              state = imported;
+              saveStorage();
+              applyTheme();
+              renderAll();
+            }
+          } catch (err) {}
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    loadStorage();
+    init();
+    applyTheme();
+    renderAll();
+    hydrateGenerationRange(state.settings.activeGen);
+  </script>
+</body>
+</html>
