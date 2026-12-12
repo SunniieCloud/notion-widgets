@@ -56,9 +56,9 @@
 
     .tracker-wrap {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 0 clamp(10px, 2vw, 18px) 20px;
+      padding: 0 clamp(10px, 2vw, 18px) 22px;
     }
 
     /* Sticky Top */
@@ -104,15 +104,8 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .badge-deadline {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .badge-home {
-      color: #bce8da;
-      background: rgba(152, 214, 194, 0.16);
-    }
+    .badge-deadline { color: var(--accent); background: var(--accent-soft); }
+    .badge-home { color: #bce8da; background: rgba(152, 214, 194, 0.16); }
 
     .header-actions {
       display: flex;
@@ -128,7 +121,7 @@
       border-radius: var(--radius-sm);
       padding: 5px 9px;
       font-family: var(--tracker-font);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -234,11 +227,7 @@
       gap: 4px;
     }
 
-    .ot-box-label {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
+    .ot-box-label { font-size: 0.68rem; color: var(--text-muted); font-weight: 600; }
 
     .ot-input {
       background: var(--bg-surface);
@@ -415,7 +404,7 @@
       border-radius: 999px;
       padding: 3.5px 9px;
       font-family: var(--tracker-font);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       cursor: pointer;
     }
 
@@ -426,6 +415,20 @@
       color: var(--accent);
       border-color: var(--accent);
       font-weight: 500;
+    }
+
+    .variant-toggle-btn {
+      border-style: dashed;
+      border-color: rgba(214, 194, 159, 0.45);
+      color: #ebdcb9;
+    }
+
+    .variant-toggle-btn.active {
+      border-style: solid;
+      background: rgba(214, 194, 159, 0.22);
+      border-color: #d6c29f;
+      color: #f5e8ca;
+      font-weight: 600;
     }
 
     .search-input {
@@ -468,7 +471,7 @@
     /* Pokémon Grid */
     .poke-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 11px;
     }
 
@@ -489,19 +492,33 @@
       transform: translateY(-1px);
     }
 
-    .poke-card.is-home { opacity: 0.78; }
+    .poke-card.is-variant {
+      border-style: dashed;
+      border-color: rgba(214, 194, 159, 0.28);
+      background: #1d1d20;
+    }
+
+    .poke-card.is-home { opacity: 0.8; }
     .poke-card.is-home:hover { opacity: 1; }
 
     .poke-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .top-left-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
     }
 
     .dex-num {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--text-muted);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
@@ -509,9 +526,53 @@
       border-radius: 4px;
     }
 
+    .slot-badge {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--text-faint);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      padding: 1.5px 5px;
+      border-radius: 4px;
+    }
+
+    .top-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Quick Gefangen (Caught) Button */
+    .caught-toggle-btn {
+      font-family: var(--tracker-font);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+
+    .caught-toggle-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .caught-toggle-btn.is-caught {
+      background: rgba(216, 162, 173, 0.22);
+      border-color: rgba(216, 162, 173, 0.5);
+      color: #f2ccd4;
+    }
+
     .status-pill {
       font-family: var(--tracker-font);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 600;
       padding: 2.5px 8px;
       border-radius: 999px;
@@ -524,6 +585,7 @@
 
     .status-pill:hover { filter: brightness(1.1); }
 
+    /* Sprite + Pokéball Marker + Name */
     .poke-identity {
       display: flex;
       align-items: center;
@@ -531,8 +593,9 @@
     }
 
     .sprite-box {
-      width: 56px;
-      height: 56px;
+      position: relative;
+      width: 58px;
+      height: 58px;
       border-radius: var(--radius-md);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
@@ -540,7 +603,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      overflow: hidden;
     }
 
     .sprite-box img {
@@ -548,6 +610,21 @@
       height: 54px;
       image-rendering: pixelated;
       object-fit: contain;
+    }
+
+    .sprite-pokeball-badge {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #191919;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 
     .poke-names {
@@ -558,6 +635,13 @@
       flex: 1;
     }
 
+    .name-title-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
     .poke-name-main {
       font-size: 0.94rem;
       font-weight: 600;
@@ -565,8 +649,15 @@
       line-height: 1.2;
     }
 
+    .pokeball-svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
     .poke-name-sub {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--text-muted);
     }
 
@@ -579,20 +670,20 @@
     }
 
     .type-badge {
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       font-weight: 600;
       padding: 1.5px 6px;
       border-radius: 4px;
       letter-spacing: 0.01em;
     }
 
-    /* Origin & Exclusivity Strip */
+    /* Origin, Exclusivity & Dupe-for-Evolution Pills */
     .origin-strip {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
     }
 
     .tag-chip {
@@ -617,7 +708,21 @@
       font-weight: 500;
     }
 
-    /* Evolution & Item Bar */
+    .tag-variant {
+      background: rgba(136, 206, 214, 0.16);
+      border-color: rgba(136, 206, 214, 0.34);
+      color: #b5e3e8;
+      font-weight: 500;
+    }
+
+    .tag-dupe-evo {
+      background: rgba(180, 167, 214, 0.20);
+      border-color: rgba(180, 167, 214, 0.42);
+      color: #e0d7f7;
+      font-weight: 600;
+    }
+
+    /* Evolution Pills, Item Icon & Item Location */
     .evo-box {
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border-subtle);
@@ -626,49 +731,79 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
     }
 
-    .evo-top {
+    .evo-pills-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
-    .evo-label { color: var(--text-main); font-weight: 500; }
-
-    .item-check-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      border-radius: 4px;
-      padding: 2px 7px;
-      font-family: var(--tracker-font);
-      font-size: 0.67rem;
-      cursor: pointer;
+    .evo-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 500;
     }
 
-    .item-check-btn.ready {
-      background: rgba(152, 214, 194, 0.18);
-      border-color: rgba(152, 214, 194, 0.4);
-      color: #bce8da;
+    .item-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(214, 194, 159, 0.14);
+      border: 1px solid rgba(214, 194, 159, 0.38);
+      color: #ebdcb9;
+      border-radius: 999px;
+      padding: 2px 8px 2px 5px;
+      font-family: var(--tracker-font);
+      font-size: 0.67rem;
       font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .item-pill-btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .item-pill-btn.ready {
+      background: rgba(152, 214, 194, 0.20);
+      border-color: rgba(152, 214, 194, 0.48);
+      color: #bce8da;
+    }
+
+    .item-sprite-icon {
+      width: 18px;
+      height: 18px;
+      image-rendering: pixelated;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .item-loc-line {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      line-height: 1.32;
+      padding-left: 2px;
     }
 
     .xgen-note {
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       color: #ebdcb9;
       line-height: 1.3;
     }
 
-    /* Route / Location */
+    /* Fundort / Route with Edition */
     .route-box {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.02);
       border-left: 2px solid var(--accent);
@@ -681,6 +816,11 @@
       gap: 6px;
     }
 
+    .edition-prefix {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
     .route-fetch-btn {
       background: none;
       border: none;
@@ -688,27 +828,28 @@
       text-decoration: underline;
       cursor: pointer;
       font-family: var(--tracker-font);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Footer: OT + Dupes + Edit */
+    /* Footer: OT + Dupe for Evolution + Edit */
     .poke-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       padding-top: 6px;
       border-top: 1px solid var(--border-subtle);
       margin-top: auto;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
+      flex-wrap: wrap;
     }
 
     .ot-pill {
       color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
     }
 
     .ot-pill strong { color: var(--text-main); font-weight: 600; }
@@ -719,21 +860,38 @@
       gap: 4px;
     }
 
-    .dupe-btn {
+    .dupe-group {
+      display: inline-flex;
+      align-items: center;
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
       border-radius: 4px;
-      padding: 2px 6px;
+      overflow: hidden;
+    }
+
+    .dupe-group.has-dupes {
+      background: rgba(180, 167, 214, 0.18);
+      border-color: rgba(180, 167, 214, 0.42);
+      color: #dfd6f7;
+    }
+
+    .dupe-step-btn {
+      background: transparent;
+      border: none;
+      color: inherit;
+      padding: 2px 5px;
       font-family: var(--font-mono);
       font-size: 0.65rem;
       cursor: pointer;
     }
 
-    .dupe-btn.has-dupes {
-      background: rgba(180, 167, 214, 0.18);
-      border-color: rgba(180, 167, 214, 0.35);
-      color: #d6cdf0;
+    .dupe-step-btn:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .dupe-label {
+      padding: 2px 5px;
+      font-size: 0.64rem;
+      font-weight: 500;
+      white-space: nowrap;
     }
 
     .mini-btn {
@@ -743,7 +901,7 @@
       border-radius: 4px;
       padding: 2px 6px;
       font-family: var(--tracker-font);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       cursor: pointer;
     }
 
@@ -772,8 +930,8 @@
     .row-left {
       display: flex;
       align-items: center;
-      gap: 8px;
-      min-width: 210px;
+      gap: 7px;
+      min-width: 220px;
       flex: 1;
       flex-wrap: wrap;
     }
@@ -787,7 +945,7 @@
     .row-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -824,12 +982,12 @@
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 490px;
+      max-width: 510px;
       padding: 16px;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       max-height: 92vh;
       overflow-y: auto;
     }
@@ -902,14 +1060,15 @@
       <!-- Top Header -->
       <div class="tracker-header">
         <div class="title-group">
-          <div class="tracker-title" id="widgetTitle">Living Dex &amp; Bank Hub</div>
-          <span class="badge-pill badge-deadline" id="deadlineBadge">Bank Closure: 26. Feb 2027</span>
-          <span class="badge-pill badge-home" id="homePassBadge">HOME Premium ✓</span>
+          <div class="tracker-title">Living Dex &amp; Bank Hub</div>
+          <span class="badge-pill badge-deadline">Bank Closure: 26. Feb 2027</span>
+          <span class="badge-pill badge-home">HOME Premium ✓</span>
         </div>
 
         <div class="header-actions">
-          <button class="btn" id="langToggleBtn" title="Sprache wechseln / Switch language">DE / EN</button>
-          <button class="btn" id="syncAllBtn" title="PokéAPI Daten (Namen, Typen, Entwicklungen) für aktive Gen laden">↻ Sync Gen</button>
+          <button class="btn" id="langToggleBtn">Sprache: DE</button>
+          <button class="btn btn-primary" id="openAddVariantBtn">+ Form / Variante</button>
+          <button class="btn" id="syncAllBtn" title="PokéAPI Daten für aktive Gen laden">↻ Sync Gen</button>
           <button class="btn" id="toggleOtBtn">Trainer OTs</button>
           <button class="btn" id="toggleChecklistBtn">Bank Check</button>
           <button class="btn" id="toggleStyleBtn">Style</button>
@@ -931,7 +1090,7 @@
 
         <div class="summary-card">
           <div class="summary-top">
-            <span class="summary-label" id="natLabel">Gesamter National-Dex (Gen 1–9)</span>
+            <span class="summary-label" id="natLabel">Gesamter National-Dex (1025 + Formen)</span>
             <span class="summary-val" id="natStats">0 gefangen • 0 / 1025 in HOME</span>
           </div>
           <div class="summary-bar">
@@ -944,7 +1103,7 @@
       <!-- Trainer OT Drawer -->
       <div class="drawer-panel" id="otPanel">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <span style="font-size:0.76rem;font-weight:600;" id="otDrawerTitle">Trainer OT Namen pro Generation (wird beim Fangen automatisch gesetzt)</span>
+          <span style="font-size:0.76rem;font-weight:600;">Trainer OT Namen pro Generation (wird beim Fangen automatisch gesetzt)</span>
           <button class="btn btn-primary" id="applyOtsBtn" style="padding:3.5px 9px;font-size:0.71rem;">Auf gefangene Pokémon anwenden</button>
         </div>
         <div class="ot-grid" id="otGrid"></div>
@@ -953,8 +1112,8 @@
       <!-- Bank Checklist Drawer -->
       <div class="drawer-panel" id="checklistPanel">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <span style="font-size:0.76rem;font-weight:600;" id="chkDrawerTitle">Pre-Feb 2027 Bank &amp; PokéMover Checkliste</span>
-          <span style="font-size:0.7rem;color:var(--text-muted);" id="chkCount">0 / 5 bereit</span>
+          <span style="font-size:0.76rem;font-weight:600;">Pre-Feb 2027 Bank &amp; PokéMover Checkliste</span>
+          <span style="font-size:0.7rem;color:var(--text-muted);" id="chkCount">0 / 6 bereit</span>
         </div>
         <div class="checklist-grid" id="checklistGrid"></div>
       </div>
@@ -1006,16 +1165,18 @@
       <!-- Filter & Search -->
       <div class="filter-bar">
         <div class="filter-pills" id="statusFilters">
-          <button class="filter-chip active" data-filter="all">Alle</button>
-          <button class="filter-chip" data-filter="needed">Fehlt</button>
-          <button class="filter-chip" data-filter="dupe">Dupe (Entwickeln)</button>
-          <button class="filter-chip" data-filter="item">Item nötig</button>
-          <button class="filter-chip" data-filter="xgen">⚡ Cross-Gen Evos</button>
-          <button class="filter-chip" data-filter="excl">Editions-Exklusiv</button>
-          <button class="filter-chip" data-filter="home">In HOME ✓</button>
+          <button type="button" class="filter-chip variant-toggle-btn" id="toggleVariantsBtn" title="Regionale Formen, Geschlechter & Muster neben dem Basis-Pokémon anzeigen">Formen &amp; ♀/♂: AUS</button>
+          <button type="button" class="filter-chip active" data-filter="all">Alle</button>
+          <button type="button" class="filter-chip" data-filter="needed">Fehlt</button>
+          <button type="button" class="filter-chip" data-filter="caught">Gefangen</button>
+          <button type="button" class="filter-chip" data-filter="dupe">🧬 Dupe für Entw.</button>
+          <button type="button" class="filter-chip" data-filter="item">Item nötig</button>
+          <button type="button" class="filter-chip" data-filter="xgen">⚡ Cross-Gen</button>
+          <button type="button" class="filter-chip" data-filter="variants">✨ Nur Formen/♀</button>
+          <button type="button" class="filter-chip" data-filter="home">In HOME ✓</button>
         </div>
 
-        <input type="text" class="search-input" id="searchInput" placeholder="Name, #Nr, Route, Item, OT..." />
+        <input type="text" class="search-input" id="searchInput" placeholder="Name, #Nr, Route, Item, Form, OT..." />
       </div>
     </div>
 
@@ -1052,7 +1213,7 @@
           <input type="text" class="text-input" id="modalOtInput" placeholder="z.B. Dein Gen-OT" />
         </div>
         <div class="field-group">
-          <label class="field-label" for="modalDupesInput">Extra Dupes zum Entwickeln</label>
+          <label class="field-label" for="modalDupesInput">Dupes für Entwicklung (Anzahl)</label>
           <input type="number" class="text-input" id="modalDupesInput" min="0" max="20" />
         </div>
       </div>
@@ -1090,18 +1251,91 @@
       </div>
 
       <div class="field-group">
+        <label class="field-label" for="modalItemLocInput">Item-Fundort &amp; Spiel-Edition</label>
+        <input type="text" class="text-input" id="modalItemLocInput" placeholder="z.B. Prismania City Kaufhaus (4. Stock) — Rot / Blau / Gelb" />
+      </div>
+
+      <div class="field-group">
         <label class="field-label" for="modalXgenInput">Cross-Gen Entwicklungs-Hinweis (optional)</label>
         <input type="text" class="text-input" id="modalXgenInput" placeholder="z.B. Extra Dupe in Gen 1 fangen → Gen 2 entwickeln" />
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="modalRouteInput">Fundort / Route &amp; Notizen</label>
-        <input type="text" class="text-input" id="modalRouteInput" placeholder="z.B. Route 2, Vertania-Wald (10%)" />
+        <label class="field-label" for="modalRouteInput">Pokémon-Fundort &amp; Edition</label>
+        <input type="text" class="text-input" id="modalRouteInput" placeholder="z.B. [Rot / Blau] Route 2, Vertania-Wald" />
       </div>
 
       <div class="modal-footer">
         <button type="button" class="btn" id="cancelModalBtn">Abbrechen</button>
         <button type="button" class="btn btn-primary" id="savePokeBtn">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Form / Variant Modal -->
+  <div class="modal-backdrop" id="variantModalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title">Form / Muster / Geschlecht hinzufügen</div>
+        <button class="btn" id="closeVarModalBtn">&#10005;</button>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="varBaseIdInput">Basis National-Dex Nr. (1–1025)</label>
+          <input type="number" class="text-input" id="varBaseIdInput" min="1" max="1025" value="25" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="varTypeSelect">Kategorie</label>
+          <select class="filter-select" id="varTypeSelect">
+            <option value="Regionalform">Regionalform (Alola/Galar/Hisui/Paldea)</option>
+            <option value="Geschlecht (♀/♂)">Geschlechtsunterschied (♀/♂)</option>
+            <option value="Muster / Form">Muster / Form (Icognito, Vivillon...)</option>
+            <option value="Kostüm / Spezial">Kostüm / Spezialform</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="varNameDeInput">Name (Deutsch)</label>
+          <input type="text" class="text-input" id="varNameDeInput" placeholder="z.B. Pikachu (Alola-Kappe)" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="varNameEnInput">Name (English)</label>
+          <input type="text" class="text-input" id="varNameEnInput" placeholder="z.B. Pikachu (Alola Cap)" />
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="varOriginGenSelect">Ursprungs-Generation</label>
+          <select class="filter-select" id="varOriginGenSelect">
+            <option value="1">Gen 1</option>
+            <option value="2">Gen 2</option>
+            <option value="3">Gen 3</option>
+            <option value="4">Gen 4</option>
+            <option value="5">Gen 5</option>
+            <option value="6">Gen 6</option>
+            <option value="7" selected>Gen 7</option>
+            <option value="8">Gen 8</option>
+            <option value="9">Gen 9</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="varSpriteIdInput">PokéAPI Sprite-ID (optional)</label>
+          <input type="text" class="text-input" id="varSpriteIdInput" placeholder="z.B. 10094 oder female/25" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="varRouteInput">Fundort &amp; Edition</label>
+        <input type="text" class="text-input" id="varRouteInput" placeholder="z.B. [Ultrasonne / Ultramond] Pikachu-Tal QR-Code" />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelVarModalBtn">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="saveVarBtn">Form hinzufügen</button>
       </div>
     </div>
   </div>
@@ -1123,23 +1357,23 @@
     ];
 
     const GENERATIONS = [
-      { gen: 1, start: 1, end: 151,   de: "Gen 1 • Kanto",        en: "Gen 1 • Kanto",         gamesDe: "Rot / Blau / Gelb (3DS VC)",         gamesEn: "Red / Blue / Yellow (3DS VC)",        route: "Box 1 → PokéMover → Bank → HOME", bank: true },
-      { gen: 2, start: 152, end: 251, de: "Gen 2 • Johto",        en: "Gen 2 • Johto",         gamesDe: "Gold / Silber / Kristall (3DS VC)",   gamesEn: "Gold / Silver / Crystal (3DS VC)",    route: "Box 1 (ohne Items) → PokéMover → Bank → HOME", bank: true },
-      { gen: 3, start: 252, end: 386, de: "Gen 3 • Hoenn",        en: "Gen 3 • Hoenn",         gamesDe: "Rubin / Saphir / Smaragd (+FR/BG)",   gamesEn: "Ruby / Sapphire / Emerald (+FR/LG)",  route: "Gen 3 → Gen 4 → Gen 5 → PokéMover → Bank", bank: true },
-      { gen: 4, start: 387, end: 493, de: "Gen 4 • Sinnoh",       en: "Gen 4 • Sinnoh",        gamesDe: "Diamant / Perl / Platin (+HG/SS)",    gamesEn: "Diamond / Pearl / Platinum (+HG/SS)", route: "Gen 4 → Gen 5 Poképorter → PokéMover → Bank", bank: true },
-      { gen: 5, start: 494, end: 649, de: "Gen 5 • Einall",       en: "Gen 5 • Unova",         gamesDe: "Schwarz / Weiß / Schwarz 2 / Weiß 2", gamesEn: "Black / White / Black 2 / White 2",   route: "Box 1 → PokéMover → Bank → HOME", bank: true },
-      { gen: 6, start: 650, end: 721, de: "Gen 6 • Kalos",        en: "Gen 6 • Kalos",         gamesDe: "X / Y (+Omega Rubin / Alpha Saphir)", gamesEn: "X / Y (+Omega Ruby / Alpha Sapphire)",route: "Direkt in Pokémon Bank → HOME", bank: true },
-      { gen: 7, start: 722, end: 807, de: "Gen 7 • Alola",        en: "Gen 7 • Alola",         gamesDe: "Sonne / Mond / Ultrasonne / Ultramond",gamesEn: "Sun / Moon / Ultra Sun / Ultra Moon", route: "Direkt in Pokémon Bank → HOME", bank: true },
-      { gen: 8, start: 808, end: 905, de: "Gen 8 • Galar & Hisui",en: "Gen 8 • Galar & Hisui", gamesDe: "Schwert / Schild + Legenden: Arceus", gamesEn: "Sword / Shield + Legends: Arceus",    route: "Switch → HOME (Kein Bank-Limit)", bank: false },
-      { gen: 9, start: 906, end: 1025,de: "Gen 9 • Paldea",       en: "Gen 9 • Paldea",        gamesDe: "Karmesin / Purpur + DLC",             gamesEn: "Scarlet / Violet + DLC",              route: "Switch → HOME (Kein Bank-Limit)", bank: false }
+      { gen: 1, start: 1, end: 151,   de: "Gen 1 • Kanto",        en: "Gen 1 • Kanto",         gamesDe: "Rot / Blau / Gelb (3DS VC)",          gamesEn: "Red / Blue / Yellow (3DS VC)",         shortDe: "Rot / Blau / Gelb",          route: "Box 1 → PokéMover → Bank → HOME", bank: true },
+      { gen: 2, start: 152, end: 251, de: "Gen 2 • Johto",        en: "Gen 2 • Johto",         gamesDe: "Gold / Silber / Kristall (3DS VC)",    gamesEn: "Gold / Silver / Crystal (3DS VC)",     shortDe: "Gold / Silber / Kristall",   route: "Box 1 (ohne Items) → PokéMover → Bank → HOME", bank: true },
+      { gen: 3, start: 252, end: 386, de: "Gen 3 • Hoenn",        en: "Gen 3 • Hoenn",         gamesDe: "Rubin / Saphir / Smaragd (+FR/BG)",    gamesEn: "Ruby / Sapphire / Emerald (+FR/LG)",   shortDe: "Rubin / Saphir / Smaragd",   route: "Gen 3 → Gen 4 → Gen 5 → PokéMover → Bank", bank: true },
+      { gen: 4, start: 387, end: 493, de: "Gen 4 • Sinnoh",       en: "Gen 4 • Sinnoh",        gamesDe: "Diamant / Perl / Platin (+HG/SS)",     gamesEn: "Diamond / Pearl / Platinum (+HG/SS)",  shortDe: "Diamant / Perl / Platin",    route: "Gen 4 → Gen 5 Poképorter → PokéMover → Bank", bank: true },
+      { gen: 5, start: 494, end: 649, de: "Gen 5 • Einall",       en: "Gen 5 • Unova",         gamesDe: "Schwarz / Weiß / Schwarz 2 / Weiß 2",  gamesEn: "Black / White / Black 2 / White 2",    shortDe: "Schwarz / Weiß / S2 / W2",   route: "Box 1 → PokéMover → Bank → HOME", bank: true },
+      { gen: 6, start: 650, end: 721, de: "Gen 6 • Kalos",        en: "Gen 6 • Kalos",         gamesDe: "X / Y (+Omega Rubin / Alpha Saphir)",  gamesEn: "X / Y (+Omega Ruby / Alpha Sapphire)", shortDe: "X / Y / OR / AS",            route: "Direkt in Pokémon Bank → HOME", bank: true },
+      { gen: 7, start: 722, end: 807, de: "Gen 7 • Alola",        en: "Gen 7 • Alola",         gamesDe: "Sonne / Mond / Ultrasonne / Ultramond", gamesEn: "Sun / Moon / Ultra Sun / Ultra Moon",  shortDe: "Sonne / Mond / US / UM",     route: "Direkt in Pokémon Bank → HOME", bank: true },
+      { gen: 8, start: 808, end: 905, de: "Gen 8 • Galar & Hisui",en: "Gen 8 • Galar & Hisui", gamesDe: "Schwert / Schild + Legenden: Arceus",  gamesEn: "Sword / Shield + Legends: Arceus",     shortDe: "Schwert / Schild / Arceus",  route: "Switch → HOME (Kein Bank-Limit)", bank: false },
+      { gen: 9, start: 906, end: 1025,de: "Gen 9 • Paldea",       en: "Gen 9 • Paldea",        gamesDe: "Karmesin / Purpur + DLC",              gamesEn: "Scarlet / Violet + DLC",               shortDe: "Karmesin / Purpur + DLC",    route: "Switch → HOME (Kein Bank-Limit)", bank: false }
     ];
 
     const STATUSES = [
-      { id: "needed", de: "Fehlt",            en: "Needed",          bg: "rgba(146, 146, 152, 0.16)", fg: "#b8bcc2" },
-      { id: "caught", de: "Gefangen (Origin)",en: "Caught (Origin)", bg: "rgba(149, 179, 209, 0.20)", fg: "#bcd4eb" },
-      { id: "dupe",   de: "Dupe (Entwickeln)",en: "Dupe (To Evolve)",bg: "rgba(214, 194, 159, 0.22)", fg: "#ebdcb9" },
-      { id: "bank",   de: "In Bank",          en: "In Bank",         bg: "rgba(136, 206, 214, 0.20)", fg: "#b5e3e8" },
-      { id: "home",   de: "In HOME ✓",        en: "Safe in HOME ✓",  bg: "rgba(152, 214, 194, 0.22)", fg: "#bce8da" }
+      { id: "needed", de: "Fehlt",                  en: "Needed",             bg: "rgba(146, 146, 152, 0.16)", fg: "#b8bcc2" },
+      { id: "caught", de: "Gefangen (Origin)",      en: "Caught (Origin)",    bg: "rgba(149, 179, 209, 0.20)", fg: "#bcd4eb" },
+      { id: "dupe",   de: "Dupe für Entwicklung",   en: "Dupe for Evolution", bg: "rgba(180, 167, 214, 0.22)", fg: "#e0d7f7" },
+      { id: "bank",   de: "In Bank",                en: "In Bank",            bg: "rgba(136, 206, 214, 0.20)", fg: "#b5e3e8" },
+      { id: "home",   de: "In HOME ✓",              en: "Safe in HOME ✓",     bg: "rgba(152, 214, 194, 0.22)", fg: "#bce8da" }
     ];
 
     const TYPE_MAP = {
@@ -1176,76 +1410,215 @@
       "sweet-apple": "Süßer Apfel", "tart-apple": "Saurer Apfel", "syrupy-apple": "Sirupapfel",
       "cracked-pot": "Rissige Kanne", "chipped-pot": "Löchrige Kanne", "galarica-cuff": "Galar-Reif",
       "galarica-wreath": "Galar-Kranz", "black-augurite": "Schwarzaugit", "peat-block": "Torfblock",
-      "auspicious-armor": "Glorienrüstung", "malicious-armor": "Fluchrüstung", "metal-alloy": "Metalllegierung"
+      "auspicious-armor": "Glorienrüstung", "malicious-armor": "Fluchrüstung", "metal-alloy": "Metalllegierung",
+      "sea-incense": "Seerauch"
     };
 
-    // Curated Cross-Gen Evolution Lines & Special Notes (Early-Gen Base -> Later-Gen Evo & Baby Links)
+    // Item Name -> { slug (for PokéAPI item sprite), loc (where to find it & in which game) }
+    const ITEM_INFO = {
+      "Feuerstein":      { slug: "fire-stone",      loc: "Prismania City Kaufhaus (4. Stock) — Rot / Blau / Gelb" },
+      "Wasserstein":     { slug: "water-stone",     loc: "Prismania City Kaufhaus (4. Stock) — Rot / Blau / Gelb" },
+      "Donnerstein":     { slug: "thunder-stone",   loc: "Prismania City Kaufhaus (4. Stock) — Rot / Blau / Gelb" },
+      "Blattstein":      { slug: "leaf-stone",      loc: "Prismania City Kaufhaus (4. Stock) — Rot / Blau / Gelb" },
+      "Mondstein":       { slug: "moon-stone",      loc: "Mondberg (2x), Prismania Kaufhaus, Route 2 — Rot / Blau / Gelb" },
+      "Sonnenstein":     { slug: "sun-stone",       loc: "Käferturnier 1. Platz (Nationalpark) — Gold / Silber / Kristall" },
+      "King-Stein":      { slug: "kings-rock",      loc: "Flegmon-Brunnen (Untergeschoss) — Gold / Silber / Kristall" },
+      "Metallmantel":    { slug: "metal-coat",      loc: "M.S. Aqua (Kapitän) / wilde Magnetilo (2%) — Gold / Silber / Kristall" },
+      "Drachenhaut":     { slug: "dragon-scale",    loc: "Kesselberg (B1F) / wilde Seeper & Seemon (2%) — Gold / Silber / Kristall" },
+      "Up-Grade":        { slug: "up-grade",        loc: "Silph Co. Gebäude (Saffronia City) — Gold / Silber / Kristall" },
+      "Dubiosdisc":      { slug: "dubious-disc",    loc: "Route 225 / Galaktik-Zentrale (Platin) — Diamant / Perl / Platin" },
+      "Schützer":        { slug: "protector",       loc: "Route 228 / Eiseninsel — Diamant / Perl / Platin" },
+      "Stromisierer":    { slug: "electirizer",     loc: "Windkraftwerk (GBA Feuerrot-Slot) / Route 222 — Platin" },
+      "Magmaisierer":    { slug: "magmarizer",      loc: "Feuriohütte (GBA Blattgrün-Slot) / Route 214 — Platin" },
+      "Scharfklaue":     { slug: "razor-claw",      loc: "Siegesstraße / Route 224 (48 GP Duellturm) — Diamant / Perl / Platin" },
+      "Scharfzahn":      { slug: "razor-fang",      loc: "Route 214 (versteckt) / Duellzone (48 GP) — Platin" },
+      "Düsterumhang":    { slug: "reaper-cloth",    loc: "Route 229 / Höhle der Umkehr — Diamant / Perl / Platin" },
+      "Leuchtstein":     { slug: "shiny-stone",     loc: "Eiseninsel / Route 228 — Diamant / Perl / Platin" },
+      "Finsterstein":    { slug: "dusk-stone",      loc: "Galaktik-Zentrale (Schleiede) / Siegesstraße — Diamant / Perl / Platin" },
+      "Funkelstein":     { slug: "dawn-stone",      loc: "Kraterberg / Route 212 / Eiseninsel — Diamant / Perl / Platin" },
+      "Eisstein":        { slug: "ice-stone",       loc: "Po'u (Team Skull Versteck) / Poké-Resort — Sonne / Mond / USUM" },
+      "Abysszahn":       { slug: "deep-sea-tooth",  loc: "Graphitport City (Kapt. Brigg für Scanner) — Rubin / Saphir / Smaragd" },
+      "Abyssplatte":     { slug: "deep-sea-scale",  loc: "Graphitport City (Kapt. Brigg für Scanner) — Rubin / Saphir / Smaragd" },
+      "Schönschuppe":    { slug: "prism-scale",     loc: "Route 119 (Angeln / versteckt) — Omega Rubin / Alpha Saphir" },
+      "Ovaler Stein":    { slug: "oval-stone",      loc: "Turm der Ruhenden / wilde Wonneira (5%) — Diamant / Perl / Platin" },
+      "Duftbeutel":      { slug: "sachet",          loc: "Tempera City / Kampfhaus (32 GP) — X / Y" },
+      "Sahnehäubchen":   { slug: "whipped-dream",   loc: "Tempera City / Kampfhaus (32 GP) — X / Y" },
+      "Süßer Apfel":     { slug: "sweet-apple",     loc: "Claw City (NPC-Tausch gegen Knapfel) — Pokémon Schild" },
+      "Saurer Apfel":    { slug: "tart-apple",      loc: "Claw City (NPC-Tausch gegen Knapfel) — Pokémon Schwert" },
+      "Sirupapfel":      { slug: "syrupy-apple",    loc: "Apfelhügel-Kiosk (Kitakami-Provinz) — Karmesin / Purpur DLC" },
+      "Rissige Kanne":   { slug: "cracked-pot",     loc: "Passbeck (Dachboden über Poké-Center) — Schwert / Schild" },
+      "Löchrige Kanne":  { slug: "chipped-pot",     loc: "Passbeck (Schnäppchen-Händler, 3.000 ₽) — Schwert / Schild" },
+      "Galar-Reif":      { slug: "galarica-cuff",   loc: "Rüstungsinsel (NPC auf Meer-Insel, 8 Galar-Zweige) — Schwert / Schild DLC" },
+      "Galar-Kranz":     { slug: "galarica-wreath", loc: "Kronen-Schneelande (NPC in Frostfeld-Höhle, 15 Zweige) — Schwert / Schild DLC" },
+      "Schwarzaugit":    { slug: "black-augurite",  loc: "Wilde Georok / Ursaluna-Schatzsuche — Pokémon-Legenden: Arceus" },
+      "Torfblock":       { slug: "peat-block",      loc: "Ursaluna-Schatzsuche (Rotes Moorland) — Pokémon-Legenden: Arceus" },
+      "Glorienrüstung":  { slug: "auspicious-armor",loc: "Zapapico (NPC: 10 Bronzel-Fragmente) — Pokémon Karmesin" },
+      "Fluchrüstung":    { slug: "malicious-armor", loc: "Zapapico (NPC: 10 Fatalitee-Splitter) — Pokémon Purpur" },
+      "Metalllegierung": { slug: "metal-alloy",     loc: "Blaubeer-Liga-Shop (300 BP) — Karmesin / Purpur DLC" },
+      "Seerauch":        { slug: "sea-incense",     loc: "Pyroberg (Innenbereich) — Rubin / Saphir / Smaragd" }
+    };
+
+    function resolveItemMeta(itemStr) {
+      if (!itemStr) return { slug: "", loc: "" };
+      // Direct match or partial match against ITEM_INFO keys
+      if (ITEM_INFO[itemStr]) return ITEM_INFO[itemStr];
+      for (const [key, val] of Object.entries(ITEM_INFO)) {
+        if (itemStr.toLowerCase().includes(key.toLowerCase())) return val;
+      }
+      return { slug: "", loc: "" };
+    }
+
+    // Curated Pokémon Metadata
     const CURATED_SPECIALS = {
-      1:   { de: "Bisasam", en: "Bulbasaur", t: ["grass","poison"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Bisaknosp", route: "Alabastia (Prof. Eich) / Azuria City (Gelb)" },
-      4:   { de: "Glumanda", en: "Charmander", t: ["fire"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Glutexo", route: "Alabastia (Prof. Eich) / Route 24 (Gelb)" },
-      7:   { de: "Schiggy", en: "Squirtle", t: ["water"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Schillok", route: "Alabastia (Prof. Eich) / Orania City (Gelb)" },
-      25:  { de: "Pikachu", en: "Pikachu", t: ["electric"], excl: "Alle Editionen", evo: "Donnerstein → Raichu", item: "Donnerstein", xgen: "In Gen 2 paaren für Pichu (#172)", route: "Vertania-Wald, Kraftwerk (Starter in Gelb)" },
-      37:  { de: "Vulpix", en: "Vulpix", t: ["fire"], excl: "Nur Blau (Gen 1)", evo: "Feuerstein → Vulnona", item: "Feuerstein", route: "Nur Blau: Route 7, 8, Pokémon-Haus" },
-      41:  { de: "Zubat", en: "Zubat", t: ["poison","flying"], excl: "Alle Editionen", evo: "Lv. 22 → Golbat", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 zu Iksbat (#169) entwickeln!", route: "Mondberg, Felstunnel, Seeschauminseln" },
-      42:  { de: "Golbat", en: "Golbat", t: ["poison","flying"], excl: "Alle Editionen", evo: "Freundschaft (ab Gen 2) → Iksbat", xgen: "⚡ Extra Dupe in Gen 1 fangen & in Gen 2 per Freundschaft entwickeln!", route: "Seeschauminseln, Azuria-Höhle, Siegesstraße" },
-      43:  { de: "Myrapla", en: "Oddish", t: ["grass","poison"], excl: "Nur Rot (Gen 1)", evo: "Lv. 21 → Duflor", xgen: "⚡ 2 extra Dupes in Rot fangen (für Giflor + Blubella in Gen 2!)", route: "Nur Rot: Route 5, 6, 7, 12, 13, 14, 15, 24, 25" },
-      44:  { de: "Duflor", en: "Gloom", t: ["grass","poison"], excl: "Nur Rot (Gen 1)", evo: "Blattstein → Giflor / Sonnenstein (Gen 2) → Blubella", item: "Blattstein / Sonnenstein", xgen: "⚡ Extra Dupe aus Rot in Gen 2 mit Sonnenstein zu Blubella (#182) entwickeln!", route: "Nur Rot: Route 12, 13, 14, 15" },
-      56:  { de: "Menki", en: "Mankey", t: ["fighting"], excl: "Nur Rot (Gen 1)", evo: "Lv. 28 → Rasaff", xgen: "⚡ Extra Dupe in Rot fangen → bis Gen 9 zu Epitaff (#979) entwickeln!", route: "Nur Rot: Route 5, 6, 7, 8 (Gelb: Route 3, 4, 22)" },
-      57:  { de: "Rasaff", en: "Primeape", t: ["fighting"], excl: "Nur Rot (Gen 1)", evo: "20x Zornesfaust (Gen 9) → Epitaff", xgen: "⚡ Extra Dupe aus Rot in Karmesin/Purpur zu Epitaff (#979) entwickeln!", route: "Nur Rot: Azuria-Höhle" },
-      58:  { de: "Fukano", en: "Growlithe", t: ["fire"], excl: "Nur Rot (Gen 1)", evo: "Feuerstein → Arkani", item: "Feuerstein", route: "Nur Rot: Route 7, 8, Pokémon-Haus" },
-      60:  { de: "Quapsel", en: "Poliwag", t: ["water"], excl: "Alle Editionen", evo: "Lv. 25 → Quaputzi", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit King-Stein zu Quaxo (#186)!", route: "Angeln (Superangel): Route 6, 10, 22, Azuria City" },
-      61:  { de: "Quaputzi", en: "Poliwhirl", t: ["water"], excl: "Alle Editionen", evo: "Wasserstein → Quappo / Tausch + King-Stein (Gen 2) → Quaxo", item: "Wasserstein / King-Stein", xgen: "⚡ Extra Dupe aus Gen 1 in Gen 2 per Tausch + King-Stein zu Quaxo (#186)!", route: "Route 10, Azuria-Höhle (Superangel)" },
-      79:  { de: "Flegmon", en: "Slowpoke", t: ["water","psychic"], excl: "Alle Editionen", evo: "Lv. 37 → Lahmus / Tausch + King-Stein (Gen 2) → Laschoking", item: "King-Stein (für Laschoking)", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit King-Stein zu Laschoking (#199)!", route: "Route 10, Seeschauminseln, Azuria-Höhle" },
-      82:  { de: "Magneton", en: "Magneton", t: ["electric","steel"], excl: "Alle Editionen", evo: "Donnerstein / Magnetfeld (ab Gen 4) → Magnezone", item: "Donnerstein (ab Gen 8)", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 (Kraterberg) zu Magnezone (#462)!", route: "Kraftwerk, Azuria-Höhle" },
-      95:  { de: "Onix", en: "Onix", t: ["rock","ground"], excl: "Alle Editionen", evo: "Tausch + Metallmantel (ab Gen 2) → Stahlos", item: "Metallmantel", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit Metallmantel zu Stahlos (#208)!", route: "Felstunnel, Siegesstraße" },
-      108: { de: "Schlurp", en: "Lickitung", t: ["normal"], excl: "Alle Editionen", evo: "Lv.-Up mit Walzer (ab Gen 4) → Schlurplek", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Walzer zu Schlurplek (#463)!", route: "Route 18 (Ingame-Tausch gegen Enton / Flegmon)" },
-      112: { de: "Rizeros", en: "Rhydon", t: ["ground","rock"], excl: "Alle Editionen", evo: "Tausch + Schützer (ab Gen 4) → Rihornior", item: "Schützer", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Schützer zu Rihornior (#464)!", route: "Azuria-Höhle" },
-      113: { de: "Chaneira", en: "Chansey", t: ["normal"], excl: "Alle Editionen", evo: "Freundschaft (ab Gen 2) → Heiteira", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 per Freundschaft zu Heiteira (#242)!", route: "Safari-Zone (Selten), Azuria-Höhle" },
-      114: { de: "Tangela", en: "Tangela", t: ["grass"], excl: "Alle Editionen", evo: "Lv.-Up mit Antik-Kraft (ab Gen 4) → Tangoloss", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Antik-Kraft zu Tangoloss (#465)!", route: "Route 21 (Gras südlich von Alabastia)" },
-      117: { de: "Seemon", en: "Seadra", t: ["water"], excl: "Alle Editionen", evo: "Tausch + Drachenhaut (ab Gen 2) → Seedraking", item: "Drachenhaut", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit Drachenhaut zu Seedraking (#230)!", route: "Route 20, Seeschauminseln (Superangel)" },
-      123: { de: "Sichlor", en: "Scyther", t: ["bug","flying"], excl: "Nur Rot (Gen 1)", evo: "Metallmantel → Scherox (Gen 2) / Schwarzaugit → Axantor (Gen 8)", item: "Metallmantel / Schwarzaugit", xgen: "⚡ 2 extra Dupes in Rot fangen → Scherox (#212, Gen 2) & Axantor (#900, PLA)!", route: "Nur Rot: Safari-Zone, Spielhalle Prismania City" },
-      125: { de: "Elektek", en: "Electabuzz", t: ["electric"], excl: "Nur Rot (Gen 1)", evo: "Tausch + Stromisierer (ab Gen 4) → Elevoltek", item: "Stromisierer", xgen: "⚡ Extra Dupe in Rot fangen → in Gen 4 mit Stromisierer zu Elevoltek (#466)!", route: "Nur Rot: Kraftwerk" },
-      126: { de: "Magmar", en: "Magmar", t: ["fire"], excl: "Nur Blau (Gen 1)", evo: "Tausch + Magmaisierer (ab Gen 4) → Magbrant", item: "Magmaisierer", xgen: "⚡ Extra Dupe in Blau fangen → in Gen 4 mit Magmaisierer zu Magbrant (#467)!", route: "Nur Blau: Pokémon-Haus (Zinnoberinsel)" },
-      133: { de: "Evoli", en: "Eevee", t: ["normal"], excl: "Geschenk (Prismania City)", evo: "Wasser-/Donner-/Feuerstein + 5 Cross-Gen Evos", item: "Evolutionssteine", xgen: "⚡ Für Psiana/Nachtara (Gen 2), Folipurba/Glaziola (Gen 4), Feelinara (Gen 6)!", route: "Prismania City (Dachgeschoss) — in Gen 2 nachzüchten" },
-      137: { de: "Porygon", en: "Porygon", t: ["normal"], excl: "Spielhalle Prismania", evo: "Tausch + Up-Grade (Gen 2) → Porygon2 → Dubiosdisc (Gen 4)", item: "Up-Grade + Dubiosdisc", xgen: "⚡ 2 extra Dupes in Gen 1 holen → Porygon2 (#233) & Porygon-Z (#474)!", route: "Spielhalle Prismania City (9.999 / 6.500 Münzen)" },
-      169: { de: "Iksbat", en: "Crobat", t: ["poison","flying"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Aus Gen 1 Golbat per Freundschaft in Gen 2", xgen: "⬆ Ursprung Gen 1 (Zubat) → in Gen 2 per Freundschaft entwickeln", route: "Gen 1 Zubat/Golbat übertragen & Freundschaft maximieren" },
-      182: { de: "Blubella", en: "Bellossom", t: ["grass"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1 Rot)", evo: "Aus Gen 1 Duflor mit Sonnenstein in Gen 2", item: "Sonnenstein", xgen: "⬆ Ursprung Gen 1 Rot (Myrapla/Duflor) → Sonnenstein in Gen 2", route: "Gen 1 Rot Duflor übertragen + Sonnenstein einsetzen" },
-      183: { de: "Marill", en: "Marill", t: ["water","fairy"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv. 18 → Azumarill", xgen: "⚡ In Gen 3 mit Seerauch paaren für Azurill (#298)!", route: "Kesselberg (Mt. Mortar) — 1% oder Schwarm-Anruf" },
-      184: { de: "Azumarill", en: "Azumarill", t: ["water","fairy"], eg: 2, excl: "Entwicklung (Gen 2)", evo: "Aus Gen 2 Marill (Lv. 18)", route: "Marill aus Kesselberg auf Lv. 18 trainieren" },
-      186: { de: "Quaxo", en: "Politoed", t: ["water"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + King-Stein (Gen 2)", item: "King-Stein", xgen: "⬆ Ursprung Gen 1 (Quapsel/Quaputzi) → Tausch + King-Stein in Gen 2", route: "Gen 1 Quaputzi mit King-Stein in Gen 2 tauschen" },
-      193: { de: "Yanma", en: "Yanma", t: ["bug","flying"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv.-Up mit Antik-Kraft (ab Gen 4) → Yanmega", xgen: "⚡ Extra Dupe in Gen 2 fangen → in Gen 4 zu Yanmega (#469) entwickeln!", route: "Route 35 (1% oder Schwarm)" },
-      196: { de: "Psiana", en: "Espeon", t: ["psychic"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft am Tag (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Evoli) → tagsüber in Gen 2 per Freundschaft entwickeln", route: "Gen 1 Evoli in Gen 2 am Tag auf Lv.-Up bringen" },
-      197: { de: "Nachtara", en: "Umbreon", t: ["dark"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft bei Nacht (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Evoli) → nachts in Gen 2 per Freundschaft entwickeln", route: "Gen 1 Evoli in Gen 2 bei Nacht auf Lv.-Up bringen" },
-      198: { de: "Kramurx", en: "Murkrow", t: ["dark","flying"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Finsterstein (ab Gen 4) → Kramshef", item: "Finsterstein", xgen: "⚡ Extra Dupe in Gen 2 fangen → in Gen 4 zu Kramshef (#430) entwickeln!", route: "Route 7, Route 16 (Nacht)" },
-      199: { de: "Laschoking", en: "Slowking", t: ["water","psychic"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + King-Stein (Gen 2)", item: "King-Stein", xgen: "⬆ Ursprung Gen 1 (Flegmon) → Tausch + King-Stein in Gen 2", route: "Gen 1 Flegmon mit King-Stein in Gen 2 tauschen" },
-      200: { de: "Traunfugil", en: "Misdreavus", t: ["ghost"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Finsterstein (ab Gen 4) → Traunmagil", item: "Finsterstein", xgen: "⚡ Extra Dupe in Gen 2 fangen → in Gen 4 zu Traunmagil (#429) entwickeln!", route: "Silberberg (Mt. Silver) — Nacht" },
-      203: { de: "Girafarig", en: "Girafarig", t: ["normal","psychic"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv.-Up mit Zwillingsstrahl (Gen 9) → Farigiraf", xgen: "⚡ Extra Dupe in Gen 2 fangen → bis Gen 9 zu Farigiraf (#981) entwickeln!", route: "Route 43" },
-      206: { de: "Dummisel", en: "Dunsparce", t: ["normal"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv.-Up mit Hyperbohrer (Gen 9) → Dummimisel", xgen: "⚡ Extra Dupe in Gen 2 fangen → bis Gen 9 zu Dummimisel (#982) entwickeln!", route: "Dunkelhöhlle (1% oder Schwarm)" },
-      207: { de: "Skorgla", en: "Gligar", t: ["ground","flying"], eg: 2, excl: "Nur Gold / Kristall", evo: "Lv.-Up Nacht + Scharfzahn (ab Gen 4) → Skorgro", item: "Scharfzahn", xgen: "⚡ Extra Dupe in Gold/Kristall fangen → in Gen 4 zu Skorgro (#472)!", route: "Nur Gold/Kristall: Route 45" },
-      208: { de: "Stahlos", en: "Steelix", t: ["steel","ground"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Metallmantel (Gen 2)", item: "Metallmantel", xgen: "⬆ Ursprung Gen 1 (Onix) → Tausch + Metallmantel in Gen 2", route: "Gen 1 Onix mit Metallmantel in Gen 2 tauschen" },
-      211: { de: "Baldorfish", en: "Qwilfish", t: ["water","poison"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "20x Stachelfinale Kraft-Stil (PLA) → Myriador", xgen: "⚡ Extra Dupe in Gen 2 fangen → in PLA zu Myriador (#904) entwickeln!", route: "Route 32 (Angeln / Schwarm)" },
-      212: { de: "Scherox", en: "Scizor", t: ["bug","steel"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1 Rot)", evo: "Tausch + Metallmantel (Gen 2)", item: "Metallmantel", xgen: "⬆ Ursprung Gen 1 Rot (Sichlor) → Tausch + Metallmantel in Gen 2", route: "Gen 1 Rot Sichlor mit Metallmantel in Gen 2 tauschen" },
-      215: { de: "Sniebel", en: "Sneasel", t: ["dark","ice"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv.-Up Nacht + Scharfklaue (ab Gen 4) → Snibunna", item: "Scharfklaue", xgen: "⚡ Extra Dupe in Gen 2 fangen → in Gen 4 zu Snibunna (#461)!", route: "Silberberg (Nacht), Eispfad (Kristall)" },
-      217: { de: "Ursaring", en: "Ursaring", t: ["normal"], eg: 2, excl: "Nur Silber / Kristall", evo: "Torfblock bei Vollmond (PLA) → Ursaluna", item: "Torfblock", xgen: "⚡ Extra Dupe in Silber/Kristall fangen → in PLA zu Ursaluna (#901)!", route: "Nur Silber/Kristall: Route 28, Silberberg" },
-      221: { de: "Keifel", en: "Piloswine", t: ["ice","ground"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv.-Up mit Antik-Kraft (ab Gen 4) → Mamutel", xgen: "⚡ Extra Dupe in Gen 2 fangen → in Gen 4 zu Mamutel (#473) entwickeln!", route: "Eispfad (Quiekel auf Lv. 33)" },
-      230: { de: "Seedraking", en: "Kingdra", t: ["water","dragon"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Drachenhaut (Gen 2)", item: "Drachenhaut", xgen: "⬆ Ursprung Gen 1 (Seeper/Seemon) → Tausch + Drachenhaut in Gen 2", route: "Gen 1 Seemon mit Drachenhaut in Gen 2 tauschen" },
-      233: { de: "Porygon2", en: "Porygon2", t: ["normal"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Up-Grade (Gen 2)", item: "Up-Grade", xgen: "⬆ Ursprung Gen 1 (Porygon) → Tausch + Up-Grade in Gen 2", route: "Gen 1 Porygon mit Up-Grade in Gen 2 tauschen" },
-      234: { de: "Damhirplex", en: "Stantler", t: ["normal"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "20x Barrierestoß Tempo-Stil (PLA) → Damythir", xgen: "⚡ Extra Dupe in Gen 2 fangen → in PLA zu Damythir (#899) entwickeln!", route: "Route 36, Route 37" },
-      242: { de: "Heiteira", en: "Blissey", t: ["normal"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Chaneira) → in Gen 2 per Freundschaft entwickeln", route: "Gen 1 Chaneira in Gen 2 per Freundschaft auf Lv.-Up bringen" },
-      251: { de: "Celebi", en: "Celebi", t: ["psychic","grass"], eg: 2, excl: "Nur Kristall (3DS VC)", evo: "Keine Entwicklung", route: "Steineichenwald (GS-Ball nach Top Vier in Kristall VC)" },
-      298: { de: "Azurill", en: "Azurill", t: ["normal","fairy"], eg: 3, excl: "Zucht (ab Gen 3)", evo: "Freundschaft → Marill", item: "Seerauch", xgen: "⬆ Ursprung Gen 2 Marill mit Seerauch in Gen 3 paaren!", route: "Marill/Azumarill mit Seerauch in Pension (Gen 3)" }
+      1:   { de: "Bisasam", en: "Bulbasaur", t: ["grass","poison"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Bisaknosp", route: "[Rot / Blau / Gelb] Alabastia (Prof. Eich) / Azuria City (Gelb)" },
+      3:   { de: "Bisaflor", en: "Venusaur", t: ["grass","poison"], excl: "Entwicklung (Rot/Blau/Gelb)", evo: "Aus Bisaknosp (Lv. 32)", route: "[Rot / Blau / Gelb] Bisaknosp auf Lv. 32 trainieren" },
+      4:   { de: "Glumanda", en: "Charmander", t: ["fire"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Glutexo", route: "[Rot / Blau / Gelb] Alabastia (Prof. Eich) / Route 24 (Gelb)" },
+      7:   { de: "Schiggy", en: "Squirtle", t: ["water"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Schillok", route: "[Rot / Blau / Gelb] Alabastia (Prof. Eich) / Orania City (Gelb)" },
+      19:  { de: "Rattfratz", en: "Rattata", t: ["normal"], excl: "Alle Editionen (Gen 1)", evo: "Lv. 20 → Rattikarl", route: "[Rot / Blau / Gelb] Route 1, 2, 4, 9, 16, 21" },
+      25:  { de: "Pikachu", en: "Pikachu", t: ["electric"], excl: "Alle Editionen (Starter Gelb)", evo: "Donnerstein → Raichu", item: "Donnerstein", xgen: "In Gen 2 paaren für Pichu (#172)", route: "[Rot / Blau / Gelb] Vertania-Wald, Kraftwerk (Starter in Gelb)" },
+      26:  { de: "Raichu", en: "Raichu", t: ["electric"], excl: "Entwicklung (Rot/Blau/Gelb)", evo: "Aus Pikachu + Donnerstein", item: "Donnerstein", route: "[Rot / Blau / Gelb] Pikachu mit Donnerstein entwickeln" },
+      27:  { de: "Sandan", en: "Sandshrew", t: ["ground"], excl: "Nur Blau (Gen 1)", evo: "Lv. 22 → Sandamer", route: "[Nur Blau] Route 4, 8, 9, 10, 11, 23" },
+      37:  { de: "Vulpix", en: "Vulpix", t: ["fire"], excl: "Nur Blau (Gen 1)", evo: "Feuerstein → Vulnona", item: "Feuerstein", route: "[Nur Blau] Route 7, 8, Pokémon-Haus" },
+      41:  { de: "Zubat", en: "Zubat", t: ["poison","flying"], excl: "Alle Editionen", evo: "Lv. 22 → Golbat", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 zu Iksbat (#169) entwickeln!", route: "[Rot / Blau / Gelb] Mondberg, Felstunnel, Seeschauminseln" },
+      42:  { de: "Golbat", en: "Golbat", t: ["poison","flying"], excl: "Alle Editionen", evo: "Freundschaft (ab Gen 2) → Iksbat", xgen: "⚡ Extra Dupe in Gen 1 fangen & in Gen 2 per Freundschaft entwickeln!", route: "[Rot / Blau / Gelb] Seeschauminseln, Azuria-Höhle, Siegesstraße" },
+      43:  { de: "Myrapla", en: "Oddish", t: ["grass","poison"], excl: "Nur Rot (Gen 1)", evo: "Lv. 21 → Duflor", xgen: "⚡ 2 extra Dupes in Rot fangen (für Giflor + Blubella in Gen 2!)", route: "[Nur Rot] Route 5, 6, 7, 12, 13, 14, 15, 24, 25" },
+      44:  { de: "Duflor", en: "Gloom", t: ["grass","poison"], excl: "Nur Rot (Gen 1)", evo: "Blattstein → Giflor / Sonnenstein (Gen 2) → Blubella", item: "Blattstein", xgen: "⚡ Extra Dupe aus Rot in Gen 2 mit Sonnenstein zu Blubella (#182)!", route: "[Nur Rot] Route 12, 13, 14, 15" },
+      52:  { de: "Mauzi", en: "Meowth", t: ["normal"], excl: "Nur Blau (Gen 1)", evo: "Lv. 28 → Snobilikat", route: "[Nur Blau] Route 5, 6, 7, 8" },
+      56:  { de: "Menki", en: "Mankey", t: ["fighting"], excl: "Nur Rot (Gen 1)", evo: "Lv. 28 → Rasaff", xgen: "⚡ Extra Dupe in Rot fangen → bis Gen 9 zu Epitaff (#979) entwickeln!", route: "[Nur Rot] Route 5, 6, 7, 8 (Gelb: Route 3, 4, 22)" },
+      57:  { de: "Rasaff", en: "Primeape", t: ["fighting"], excl: "Nur Rot (Gen 1)", evo: "20x Zornesfaust (Gen 9) → Epitaff", xgen: "⚡ Extra Dupe aus Rot in Karmesin/Purpur zu Epitaff (#979) entwickeln!", route: "[Nur Rot] Azuria-Höhle" },
+      58:  { de: "Fukano", en: "Growlithe", t: ["fire"], excl: "Nur Rot (Gen 1)", evo: "Feuerstein → Arkani", item: "Feuerstein", route: "[Nur Rot] Route 7, 8, Pokémon-Haus" },
+      60:  { de: "Quapsel", en: "Poliwag", t: ["water"], excl: "Alle Editionen", evo: "Lv. 25 → Quaputzi", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit King-Stein zu Quaxo (#186)!", route: "[Rot / Blau / Gelb] Angeln (Superangel): Route 6, 10, 22, Azuria City" },
+      61:  { de: "Quaputzi", en: "Poliwhirl", t: ["water"], excl: "Alle Editionen", evo: "Wasserstein → Quappo / Tausch + King-Stein (Gen 2)", item: "Wasserstein", xgen: "⚡ Extra Dupe aus Gen 1 in Gen 2 per Tausch + King-Stein zu Quaxo (#186)!", route: "[Rot / Blau / Gelb] Route 10, Azuria-Höhle (Superangel)" },
+      79:  { de: "Flegmon", en: "Slowpoke", t: ["water","psychic"], excl: "Alle Editionen", evo: "Lv. 37 → Lahmus / Tausch + King-Stein (Gen 2)", item: "King-Stein", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit King-Stein zu Laschoking (#199)!", route: "[Rot / Blau / Gelb] Route 10, Seeschauminseln, Azuria-Höhle" },
+      82:  { de: "Magneton", en: "Magneton", t: ["electric","steel"], excl: "Alle Editionen", evo: "Magnetfeld (ab Gen 4) → Magnezone", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 (Kraterberg) zu Magnezone (#462)!", route: "[Rot / Blau / Gelb] Kraftwerk, Azuria-Höhle" },
+      95:  { de: "Onix", en: "Onix", t: ["rock","ground"], excl: "Alle Editionen", evo: "Tausch + Metallmantel (ab Gen 2) → Stahlos", item: "Metallmantel", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit Metallmantel zu Stahlos (#208)!", route: "[Rot / Blau / Gelb] Felstunnel, Siegesstraße" },
+      108: { de: "Schlurp", en: "Lickitung", t: ["normal"], excl: "Alle Editionen", evo: "Lv.-Up mit Walzer (ab Gen 4) → Schlurplek", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Walzer zu Schlurplek (#463)!", route: "[Rot / Blau / Gelb] Route 18 (Ingame-Tausch gegen Enton / Flegmon)" },
+      112: { de: "Rizeros", en: "Rhydon", t: ["ground","rock"], excl: "Alle Editionen", evo: "Tausch + Schützer (ab Gen 4) → Rihornior", item: "Schützer", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Schützer zu Rihornior (#464)!", route: "[Rot / Blau / Gelb] Azuria-Höhle" },
+      113: { de: "Chaneira", en: "Chansey", t: ["normal"], excl: "Alle Editionen", evo: "Freundschaft (ab Gen 2) → Heiteira", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 per Freundschaft zu Heiteira (#242)!", route: "[Rot / Blau / Gelb] Safari-Zone (Selten), Azuria-Höhle" },
+      114: { de: "Tangela", en: "Tangela", t: ["grass"], excl: "Alle Editionen", evo: "Lv.-Up mit Antik-Kraft (ab Gen 4) → Tangoloss", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Antik-Kraft zu Tangoloss (#465)!", route: "[Rot / Blau / Gelb] Route 21 (Gras südlich von Alabastia)" },
+      117: { de: "Seemon", en: "Seadra", t: ["water"], excl: "Alle Editionen", evo: "Tausch + Drachenhaut (ab Gen 2) → Seedraking", item: "Drachenhaut", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit Drachenhaut zu Seedraking (#230)!", route: "[Rot / Blau / Gelb] Route 20, Seeschauminseln (Superangel)" },
+      123: { de: "Sichlor", en: "Scyther", t: ["bug","flying"], excl: "Nur Rot (Gen 1)", evo: "Metallmantel → Scherox / Schwarzaugit → Axantor", item: "Metallmantel", xgen: "⚡ 2 extra Dupes in Rot fangen → Scherox (#212, Gen 2) & Axantor (#900, PLA)!", route: "[Nur Rot] Safari-Zone, Spielhalle Prismania City" },
+      125: { de: "Elektek", en: "Electabuzz", t: ["electric"], excl: "Nur Rot (Gen 1)", evo: "Tausch + Stromisierer (ab Gen 4) → Elevoltek", item: "Stromisierer", xgen: "⚡ Extra Dupe in Rot fangen → in Gen 4 mit Stromisierer zu Elevoltek (#466)!", route: "[Nur Rot] Kraftwerk" },
+      126: { de: "Magmar", en: "Magmar", t: ["fire"], excl: "Nur Blau (Gen 1)", evo: "Tausch + Magmaisierer (ab Gen 4) → Magbrant", item: "Magmaisierer", xgen: "⚡ Extra Dupe in Blau fangen → in Gen 4 mit Magmaisierer zu Magbrant (#467)!", route: "[Nur Blau] Pokémon-Haus (Zinnoberinsel)" },
+      128: { de: "Tauros", en: "Tauros", t: ["normal"], excl: "Safari-Zone (Gen 1)", evo: "Keine Entwicklung (Paldea-Formen in Gen 9)", route: "[Rot / Blau / Gelb] Safari-Zone (Areal 2 & 3)" },
+      130: { de: "Garados", en: "Gyarados", t: ["water","flying"], excl: "Alle Editionen", evo: "Aus Karpador (Lv. 20)", route: "[Rot / Blau / Gelb] Karpador auf Lv. 20 trainieren (♀ weiße Barteln!)" },
+      133: { de: "Evoli", en: "Eevee", t: ["normal"], excl: "Geschenk (Prismania City)", evo: "Wasser-/Donner-/Feuerstein + 5 Cross-Gen Evos", item: "Feuerstein", xgen: "⚡ Für Psiana/Nachtara (Gen 2), Folipurba/Glaziola (Gen 4), Feelinara (Gen 6)!", route: "[Rot / Blau / Gelb] Prismania City (Dachgeschoss) — in Gen 2 nachzüchten" },
+      137: { de: "Porygon", en: "Porygon", t: ["normal"], excl: "Spielhalle Prismania", evo: "Tausch + Up-Grade (Gen 2) → Porygon2", item: "Up-Grade", xgen: "⚡ 2 extra Dupes in Gen 1 holen → Porygon2 (#233) & Porygon-Z (#474)!", route: "[Rot / Blau / Gelb] Spielhalle Prismania City (9.999 / 6.500 Münzen)" },
+      169: { de: "Iksbat", en: "Crobat", t: ["poison","flying"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Zubat) → in Gen 2 per Freundschaft entwickeln", route: "[Gold / Silber / Kristall] Gen 1 Zubat/Golbat übertragen & Freundschaft maximieren" },
+      182: { de: "Blubella", en: "Bellossom", t: ["grass"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1 Rot)", evo: "Sonnenstein (Gen 2)", item: "Sonnenstein", xgen: "⬆ Ursprung Gen 1 Rot (Myrapla/Duflor) → Sonnenstein in Gen 2", route: "[Gold / Silber / Kristall] Gen 1 Rot Duflor übertragen + Sonnenstein einsetzen" },
+      183: { de: "Marill", en: "Marill", t: ["water","fairy"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv. 18 → Azumarill", xgen: "⚡ In Gen 3 mit Seerauch paaren für Azurill (#298)!", route: "[Gold / Silber / Kristall] Kesselberg (Mt. Mortar) — 1% oder Schwarm-Anruf" },
+      186: { de: "Quaxo", en: "Politoed", t: ["water"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + King-Stein (Gen 2)", item: "King-Stein", xgen: "⬆ Ursprung Gen 1 (Quapsel/Quaputzi) → Tausch + King-Stein in Gen 2", route: "[Gold / Silber / Kristall] Gen 1 Quaputzi mit King-Stein in Gen 2 tauschen" },
+      196: { de: "Psiana", en: "Espeon", t: ["psychic"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft am Tag (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Evoli) → tagsüber in Gen 2 per Freundschaft entwickeln", route: "[Gold / Silber / Kristall] Gen 1 Evoli in Gen 2 am Tag auf Lv.-Up bringen" },
+      197: { de: "Nachtara", en: "Umbreon", t: ["dark"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft bei Nacht (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Evoli) → nachts in Gen 2 per Freundschaft entwickeln", route: "[Gold / Silber / Kristall] Gen 1 Evoli in Gen 2 bei Nacht auf Lv.-Up bringen" },
+      199: { de: "Laschoking", en: "Slowking", t: ["water","psychic"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + King-Stein (Gen 2)", item: "King-Stein", xgen: "⬆ Ursprung Gen 1 (Flegmon) → Tausch + King-Stein in Gen 2", route: "[Gold / Silber / Kristall] Gen 1 Flegmon mit King-Stein in Gen 2 tauschen" },
+      201: { de: "Icognito", en: "Unown", t: ["psychic"], eg: 2, excl: "28 Buchstaben-Formen (A–Z, !, ?)", evo: "Keine Entwicklung", route: "[Gold / Silber / Kristall] Alph-Ruinen (alle 4 Rätsel lösen für 26 Formen; ! & ? in FR/BG/DPPt)" },
+      202: { de: "Woingenau", en: "Wobbuffet", t: ["psychic"], eg: 2, excl: "Alle Editionen (♀ Lippenstift!)", evo: "Keine Entwicklung (Isso in Gen 3 züchten)", route: "[Gold / Silber / Kristall] Dunkelhöhle (Ebenholz-Eingang)" },
+      208: { de: "Stahlos", en: "Steelix", t: ["steel","ground"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Metallmantel (Gen 2)", item: "Metallmantel", xgen: "⬆ Ursprung Gen 1 (Onix) → Tausch + Metallmantel in Gen 2", route: "[Gold / Silber / Kristall] Gen 1 Onix mit Metallmantel in Gen 2 tauschen" },
+      212: { de: "Scherox", en: "Scizor", t: ["bug","steel"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1 Rot)", evo: "Tausch + Metallmantel (Gen 2)", item: "Metallmantel", xgen: "⬆ Ursprung Gen 1 Rot (Sichlor) → Tausch + Metallmantel in Gen 2", route: "[Gold / Silber / Kristall] Gen 1 Rot Sichlor mit Metallmantel in Gen 2 tauschen" },
+      214: { de: "Skaraborn", en: "Heracross", t: ["bug","fighting"], eg: 2, excl: "Alle Editionen (♀ Herz-Horn!)", evo: "Keine Entwicklung", route: "[Gold / Silber / Kristall] Kopfnuss-Bäume: Azalea City, Route 33, 42, 44" },
+      230: { de: "Seedraking", en: "Kingdra", t: ["water","dragon"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Drachenhaut (Gen 2)", item: "Drachenhaut", xgen: "⬆ Ursprung Gen 1 (Seeper/Seemon) → Tausch + Drachenhaut in Gen 2", route: "[Gold / Silber / Kristall] Gen 1 Seemon mit Drachenhaut in Gen 2 tauschen" },
+      233: { de: "Porygon2", en: "Porygon2", t: ["normal"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Up-Grade (Gen 2)", item: "Up-Grade", xgen: "⬆ Ursprung Gen 1 (Porygon) → Tausch + Up-Grade in Gen 2", route: "[Gold / Silber / Kristall] Gen 1 Porygon mit Up-Grade in Gen 2 tauschen" },
+      242: { de: "Heiteira", en: "Blissey", t: ["normal"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Chaneira) → in Gen 2 per Freundschaft entwickeln", route: "[Gold / Silber / Kristall] Gen 1 Chaneira in Gen 2 per Freundschaft auf Lv.-Up bringen" },
+      251: { de: "Celebi", en: "Celebi", t: ["psychic","grass"], eg: 2, excl: "Nur Kristall (3DS VC)", evo: "Keine Entwicklung", route: "[Nur Kristall 3DS VC] Steineichenwald (GS-Ball nach Top Vier)" },
+      298: { de: "Azurill", en: "Azurill", t: ["normal","fairy"], eg: 3, excl: "Zucht (ab Gen 3)", evo: "Freundschaft → Marill", item: "Seerauch", xgen: "⬆ Ursprung Gen 2 Marill mit Seerauch in Gen 3 paaren!", route: "[Rubin / Saphir / Smaragd] Marill/Azumarill mit Seerauch in Pension" },
+      327: { de: "Pandir", en: "Spinda", t: ["normal"], eg: 3, excl: "⚠ Bank-Pflicht (BDSP-Sperre!)", evo: "Keine Entwicklung", xgen: "⚠ BDSP-Pandir sind in HOME gesperrt! Unbedingt über Bank (Gen 3–7) holen!", route: "[Rubin / Saphir / Smaragd] Route 113 (Vulkanasche-Gras)" },
+      415: { de: "Wadribie", en: "Combee", t: ["bug","flying"], eg: 4, excl: "♀ Weiblich (roter Punkt) für Honweisel", evo: "Lv. 21 (nur ♀) → Honweisel", route: "[Diamant / Perl / Platin] Honigbäume (nur 12,5% sind ♀!)" },
+      449: { de: "Hippopotas", en: "Hippopotas", t: ["ground"], eg: 4, excl: "Starker ♂/♀ Farbunterschied", evo: "Lv. 34 → Hippoterus", route: "[Diamant / Perl / Platin] Maniac-Tunnel (Route 214)" },
+      450: { de: "Hippoterus", en: "Hippowdon", t: ["ground"], eg: 4, excl: "Starker ♂/♀ Farbunterschied", evo: "Aus Hippopotas (Lv. 34)", route: "[Diamant / Perl / Platin] Route 228" },
+      521: { de: "Fasasnob", en: "Unfezant", t: ["normal","flying"], eg: 5, excl: "Starker ♂/♀ Unterschied", evo: "Aus Navitaub (Lv. 32)", route: "[Schwarz / Weiß] Route 6, 7, Drachenstiege" },
+      592: { de: "Quabbel", en: "Frillish", t: ["water","ghost"], eg: 5, excl: "Blau (♂) vs. Pink (♀)", evo: "Lv. 40 → Apoquallyp", route: "[Schwarz / Weiß] Route 4, 17, 18, Marea City (Surfer)" },
+      593: { de: "Apoquallyp", en: "Jellicent", t: ["water","ghost"], eg: 5, excl: "Blau (♂) vs. Pink (♀)", evo: "Aus Quabbel (Lv. 40)", route: "[Schwarz / Weiß] Route 4, 17, 18 (Blubberblasen)" },
+      666: { de: "Vivillon", en: "Vivillon", t: ["bug","flying"], eg: 6, excl: "20 Flügelmuster (Region + Postkarten)", evo: "Aus Puponcho (Lv. 12)", route: "[X / Y + Karmesin / Purpur] 3DS-Region (DE = Kontinental/Blumenmeer) + GO-Postkarten in SV" },
+      668: { de: "Pyroleo", en: "Pyroar", t: ["fire","normal"], eg: 6, excl: "♂ Mähne vs. ♀ Schweif", evo: "Aus Leufeo (Lv. 35)", route: "[X / Y] Route 22 (Leufeo)" },
+      676: { de: "Coiffwaff", en: "Furfrou", t: ["normal"], eg: 6, excl: "⚠ Schnitte nur via Pokémon GO!", evo: "Keine Entwicklung", xgen: "⚠ Schnitte aus XY/USUM verschwinden in Bank! Nur GO-Coiffwaff behalten ihren Schnitt in HOME!", route: "[X / Y] Route 5 (Schnitte für HOME nur über Pokémon GO!)" },
+      678: { de: "Psiaugon", en: "Meowstic", t: ["psychic"], eg: 6, excl: "♂ Blau vs. ♀ Weiß (eigene Attacken)", evo: "Aus Psiau (Lv. 25)", route: "[X / Y] Route 6, 7 (Psiau)" },
+      876: { de: "Servol", en: "Indeedee", t: ["psychic","normal"], eg: 8, excl: "♂ Schwarz (Schwert) / ♀ Weiß (Schild)", evo: "Keine Entwicklung", route: "[Schwert / Schild] Wirrschein-Wald (editionsabhängig)" },
+      902: { de: "Salmagnis", en: "Basculegion", t: ["water","ghost"], eg: 8, excl: "♂ Rot vs. ♀ Weiß (Weißlinig)", evo: "294 Rückstoßschaden (Weißliniges Barschuft)", route: "[Legenden: Arceus] Kobalt-Küstenland (Weißliniges Barschuft entwickeln)" },
+      916: { de: "Fragrunz", en: "Oinkologne", t: ["normal"], eg: 9, excl: "♂ Schwarz vs. ♀ Braun", evo: "Aus Ferkuli (Lv. 18)", route: "[Karmesin / Purpur] Südliche Zone 1, 2, 3" }
     };
 
-    const DEFAULT_OTS = {
-      1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: ""
-    };
+    // Built-in Regional Forms, Gender Variants, Patterns & Costumes displayed next to base Pokémon
+    const CURATED_VARIANTS = [
+      // Gen 1 Base -> Regional / Gender / Cap Variants
+      { vid: "v_3_f", baseId: 3, gen: 1, originGen: 1, vTag: "♀ Geschlecht", de: "Bisaflor (♀ Samen-Knospe)", en: "Venusaur (♀ Seed)", t: ["grass","poison"], spritePath: "female/3.png", route: "[Rot / Blau / Gelb] Weibliches Bisasam/Bisaknosp entwickeln" },
+      { vid: "v_19_alola", baseId: 19, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Rattfratz", en: "Alolan Rattata", t: ["dark","normal"], spriteId: 10091, route: "[Sonne / Mond / US / UM] Route 1, 2, 3 (Nacht)" },
+      { vid: "v_20_alola", baseId: 20, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Rattikarl", en: "Alolan Raticate", t: ["dark","normal"], spriteId: 10092, evo: "Lv. 20 (Nacht)", route: "[Sonne / Mond / US / UM] Poni-Wildnis (Nacht)" },
+      { vid: "v_25_f", baseId: 25, gen: 1, originGen: 1, vTag: "♀ Geschlecht", de: "Pikachu (♀ Herz-Schweif)", en: "Pikachu (♀ Heart Tail)", t: ["electric"], spritePath: "female/25.png", route: "[Rot / Blau / Gelb] Weibliches Pikachu im Vertania-Wald fangen" },
+      { vid: "v_25_caps", baseId: 25, gen: 1, originGen: 7, vTag: "Kostüm / Kappen", de: "Pikachu (8x Weltreise-Kappen)", en: "Pikachu (8x World Caps)", t: ["electric"], spriteId: 10094, route: "[USUM / Schwert & Schild] Partner-Kappe per QR-Code in USUM (Pikachu-Tal) + Event-Kappen" },
+      { vid: "v_26_alola", baseId: 26, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Raichu", en: "Alolan Raichu", t: ["electric","psychic"], spriteId: 10100, evo: "Donnerstein in Alola", item: "Donnerstein", route: "[Sonne / Mond / US / UM] Pikachu in Alola mit Donnerstein entwickeln" },
+      { vid: "v_27_alola", baseId: 27, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Sandan", en: "Alolan Sandshrew", t: ["ice","steel"], spriteId: 10101, evo: "Eisstein → Alola-Sandamer", item: "Eisstein", route: "[Nur Mond / Ultramond] Mount Lanakila" },
+      { vid: "v_28_alola", baseId: 28, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Sandamer", en: "Alolan Sandslash", t: ["ice","steel"], spriteId: 10102, evo: "Aus Alola-Sandan + Eisstein", item: "Eisstein", route: "[Nur Mond / Ultramond] Alola-Sandan mit Eisstein entwickeln" },
+      { vid: "v_37_alola", baseId: 37, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Vulpix", en: "Alolan Vulpix", t: ["ice"], spriteId: 10103, evo: "Eisstein → Alola-Vulnona", item: "Eisstein", route: "[Nur Sonne / Ultrasonne] Mount Lanakila" },
+      { vid: "v_38_alola", baseId: 38, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Vulnona", en: "Alolan Ninetales", t: ["ice","fairy"], spriteId: 10104, evo: "Aus Alola-Vulpix + Eisstein", item: "Eisstein", route: "[Nur Sonne / Ultrasonne] Alola-Vulpix mit Eisstein entwickeln" },
+      { vid: "v_50_alola", baseId: 50, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Digda", en: "Alolan Diglett", t: ["ground","steel"], spriteId: 10105, evo: "Lv. 26 → Alola-Digdri", route: "[Sonne / Mond / US / UM] Digda-Tunnel, Finalhöhle" },
+      { vid: "v_51_alola", baseId: 51, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Digdri", en: "Alolan Dugtrio", t: ["ground","steel"], spriteId: 10106, route: "[Sonne / Mond / US / UM] Finalhöhle, Poni-Wiese" },
+      { vid: "v_52_alola", baseId: 52, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Mauzi", en: "Alolan Meowth", t: ["dark"], spriteId: 10107, evo: "Freundschaft → Alola-Snobilikat", route: "[Sonne / Mond / US / UM] Route 1, 2, Malie-Garten" },
+      { vid: "v_52_galar", baseId: 52, gen: 1, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Mauzi", en: "Galarian Meowth", t: ["steel"], spriteId: 10161, evo: "Lv. 28 → Mauzinger (#863)", route: "[Schwert / Schild] Route 4" },
+      { vid: "v_58_hisui", baseId: 58, gen: 1, originGen: 8, vTag: "Hisui-Form (Gen 8)", de: "Hisui-Fukano", en: "Hisuian Growlithe", t: ["fire","rock"], spriteId: 10229, evo: "Feuerstein → Hisui-Arkani", item: "Feuerstein", route: "[Legenden: Arceus] Kobalt-Küstenland (Windbruch-Kap)" },
+      { vid: "v_59_hisui", baseId: 59, gen: 1, originGen: 8, vTag: "Hisui-Form (Gen 8)", de: "Hisui-Arkani", en: "Hisuian Arcanine", t: ["fire","rock"], spriteId: 10230, item: "Feuerstein", route: "[Legenden: Arceus] Hisui-Fukano mit Feuerstein entwickeln" },
+      { vid: "v_74_alola", baseId: 74, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Kleinstein", en: "Alolan Geodude", t: ["rock","electric"], spriteId: 10109, evo: "Lv. 25 → Alola-Georok", route: "[Sonne / Mond / US / UM] Route 12, Glühberg" },
+      { vid: "v_77_galar", baseId: 77, gen: 1, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Ponita", en: "Galarian Ponyta", t: ["psychic"], spriteId: 10162, evo: "Lv. 40 → Galar-Gallopa", route: "[Nur Schild] Wirrschein-Wald" },
+      { vid: "v_79_galar", baseId: 79, gen: 1, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Flegmon", en: "Galarian Slowpoke", t: ["psychic"], spriteId: 10164, evo: "Galar-Reif (Lahmus) / Galar-Kranz (Laschoking)", item: "Galar-Reif", route: "[Schwert / Schild DLC] Bahnhof Brassbury / Rüstungsinsel" },
+      { vid: "v_83_galar", baseId: 83, gen: 1, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Porenta", en: "Galarian Farfetch'd", t: ["fighting"], spriteId: 10166, evo: "3 Volltreffer in 1 Kampf → Lauchzelot (#865)", route: "[Nur Schwert] Route 5, Riesen-Spiegel" },
+      { vid: "v_88_alola", baseId: 88, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Sleima", en: "Alolan Grimer", t: ["poison","dark"], spriteId: 10112, evo: "Lv. 38 → Alola-Sleimok", route: "[Sonne / Mond / US / UM] Hauholi City, Malie City" },
+      { vid: "v_100_hisui", baseId: 100, gen: 1, originGen: 8, vTag: "Hisui-Form (Gen 8)", de: "Hisui-Voltobal", en: "Hisuian Voltorb", t: ["electric","grass"], spriteId: 10231, evo: "Blattstein → Hisui-Lektrobal", item: "Blattstein", route: "[Legenden: Arceus] Kraterberg-Hochland (Heilige Hallen)" },
+      { vid: "v_103_alola", baseId: 103, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Kokowei", en: "Alolan Exeggutor", t: ["grass","dragon"], spriteId: 10114, item: "Blattstein", route: "[Sonne / Mond / US / UM] Kokowei-Eiland" },
+      { vid: "v_105_alola", baseId: 105, gen: 1, originGen: 7, vTag: "Alola-Form (Gen 7)", de: "Alola-Knogga", en: "Alolan Marowak", t: ["fire","ghost"], spriteId: 10115, evo: "Tragosso Lv. 28 bei Nacht in Alola", route: "[Sonne / Mond / US / UM] Tragosso (Wela-Vulkanpark) nachts auf Lv. 28" },
+      { vid: "v_110_galar", baseId: 110, gen: 1, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Smogmog", en: "Galarian Weezing", t: ["poison","fairy"], spriteId: 10167, route: "[Schwert / Schild] Schlummerwald, Wutanfall-See" },
+      { vid: "v_122_galar", baseId: 122, gen: 1, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Pantimos", en: "Galarian Mr. Mime", t: ["ice","psychic"], spriteId: 10168, evo: "Lv. 42 → Pantifrost (#866)", route: "[Schwert / Schild] Route 10, Wutanfall-See" },
+      { vid: "v_128_paldea", baseId: 128, gen: 1, originGen: 9, vTag: "Paldea-Formen (Gen 9)", de: "Paldea-Tauros (Gefecht / Flammen / Fluten)", en: "Paldean Tauros (3 Breeds)", t: ["fighting"], spriteId: 10250, route: "[Karmesin / Purpur] Östliche Zone 2 (Flammen = Karmesin, Fluten = Purpur)" },
+      { vid: "v_130_f", baseId: 130, gen: 1, originGen: 1, vTag: "♀ Geschlecht", de: "Garados (♀ Weiße Barteln)", en: "Gyarados (♀ White Whiskers)", t: ["water","flying"], spritePath: "female/130.png", route: "[Rot / Blau / Gelb] Weibliches Karpador auf Lv. 20 entwickeln" },
+      { vid: "v_144_galar", baseId: 144, gen: 1, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Arktos", en: "Galarian Articuno", t: ["psychic","flying"], spriteId: 10169, route: "[Schwert / Schild DLC] Kronen-Schneelande (Wander-Pokémon)" },
+      { vid: "v_145_galar", baseId: 145, gen: 1, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Zapdos", en: "Galarian Zapdos", t: ["fighting","flying"], spriteId: 10170, route: "[Schwert / Schild DLC] Naturzone (Wander-Pokémon)" },
+      { vid: "v_146_galar", baseId: 146, gen: 1, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Lavados", en: "Galarian Moltres", t: ["dark","flying"], spriteId: 10171, route: "[Schwert / Schild DLC] Rüstungsinsel (Wander-Pokémon)" },
+
+      // Gen 2 Base -> Variants
+      { vid: "v_157_hisui", baseId: 157, gen: 2, originGen: 8, vTag: "Hisui-Form (Gen 8)", de: "Hisui-Tornupto", en: "Hisuian Typhlosion", t: ["fire","ghost"], spriteId: 10233, route: "[Legenden: Arceus] Feurigel/Igelavar in Hisui auf Lv. 36 entwickeln" },
+      { vid: "v_172_spiky", baseId: 172, gen: 2, originGen: 4, vTag: "⚠ Nur HGSS", de: "Strubbelohr-Pichu (⚠ Bank-Sperre)", en: "Spiky-eared Pichu (⚠ Trapped)", t: ["electric"], spriteId: 10065, route: "[HeartGold / SoulSilver] Steineichenwald-Event (kann HGSS nicht verlassen!)" },
+      { vid: "v_194_paldea", baseId: 194, gen: 2, originGen: 9, vTag: "Paldea-Form (Gen 9)", de: "Paldea-Felino", en: "Paldean Wooper", t: ["poison","ground"], spriteId: 10253, evo: "Lv. 20 → Suelord (#980)", route: "[Karmesin / Purpur] Südliche Zone 1, 4, 5" },
+      { vid: "v_201_forms", baseId: 201, gen: 2, originGen: 2, vTag: "28 Muster (A–Z, !, ?)", de: "Icognito (Komplettes Alphabet 28x)", en: "Unown (All 28 Forms)", t: ["psychic"], spriteId: 201, route: "[GSK + FR/BG/DPPt] Alph-Ruinen (A–Z) + Eiland 7 / Trostu-Ruinen (! & ?)" },
+      { vid: "v_202_f", baseId: 202, gen: 2, originGen: 2, vTag: "♀ Geschlecht", de: "Woingenau (♀ Lippenstift)", en: "Wobbuffet (♀ Lipstick)", t: ["psychic"], spritePath: "female/202.png", route: "[Gold / Silber / Kristall] Weibliches Woingenau in der Dunkelhöhle" },
+      { vid: "v_211_hisui", baseId: 211, gen: 2, originGen: 8, vTag: "Hisui-Form (Gen 8)", de: "Hisui-Baldorfish", en: "Hisuian Qwilfish", t: ["dark","poison"], spriteId: 10234, evo: "20x Stachelfinale Kraft-Stil → Myriador", route: "[Legenden: Arceus] Kobalt-Küstenland, Obsidian-Grasland" },
+      { vid: "v_214_f", baseId: 214, gen: 2, originGen: 2, vTag: "♀ Geschlecht", de: "Skaraborn (♀ Herz-Horn)", en: "Heracross (♀ Heart Horn)", t: ["bug","fighting"], spritePath: "female/214.png", route: "[Gold / Silber / Kristall] Weibliches Skaraborn von Kopfnuss-Bäumen" },
+      { vid: "v_215_hisui", baseId: 215, gen: 2, originGen: 8, vTag: "Hisui-Form (Gen 8)", de: "Hisui-Sniebel", en: "Hisuian Sneasel", t: ["fighting","poison"], spriteId: 10235, evo: "Scharfklaue am Tag → Snieboss (#903)", item: "Scharfklaue", route: "[Legenden: Arceus] Kraterberg-Hochland, Weißes Frostland" },
+      { vid: "v_222_galar", baseId: 222, gen: 2, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Corasonn", en: "Galarian Corsola", t: ["ghost"], spriteId: 10173, evo: "Lv. 38 → Gorgasonn (#864)", route: "[Nur Schild] Riesen-Spiegel (Bewölkt)" },
+
+      // Gen 3–9 Key Variants
+      { vid: "v_263_galar", baseId: 263, gen: 3, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Zigzachs", en: "Galarian Zigzagoon", t: ["dark","normal"], spriteId: 10174, evo: "Lv. 20 → Galar-Geradaks → Barrikadax", route: "[Schwert / Schild] Route 2, 3, Naturzone" },
+      { vid: "v_351_forms", baseId: 351, gen: 3, originGen: 3, vTag: "3 Wetter-Formen", de: "Formeo (Sonnen / Regen / Schnee)", en: "Castform (3 Weather Forms)", t: ["normal"], spriteId: 10013, route: "[Rubin / Saphir / Smaragd] Klima-Institut (Route 119)" },
+      { vid: "v_386_forms", baseId: 386, gen: 3, originGen: 6, vTag: "4 Formen", de: "Deoxys (Normal / Angriff / Vert. / Init.)", en: "Deoxys (4 Forms)", t: ["psychic"], spriteId: 10001, route: "[Omega Rubin / Alpha Saphir] Delta-Episode + Meteoriten in Laubwechselfeld" },
+      { vid: "v_412_forms", baseId: 412, gen: 4, originGen: 4, vTag: "3 Umhänge", de: "Burmy & Burmadame (Pflanze / Sand / Lumpen)", en: "Burmy & Wormadam (3 Cloaks)", t: ["bug"], spriteId: 412, route: "[Diamant / Perl / Platin] Honigbäume (Kampf-Ort bestimmt den Umhang!)" },
+      { vid: "v_422_east", baseId: 422, gen: 4, originGen: 4, vTag: "Östliches Meer (Blau)", de: "Schalellos & Gastrodon (Östliches Meer)", en: "Shellos & Gastrodon (East Sea)", t: ["water"], spriteId: 422, route: "[Diamant / Perl / Platin] Östlich des Kraterbergs (Route 212, 213, Weideburg)" },
+      { vid: "v_449_f", baseId: 449, gen: 4, originGen: 4, vTag: "♀ Geschlecht", de: "Hippopotas & Hippoterus (♀ Dunkel)", en: "Hippopotas & Hippowdon (♀)", t: ["ground"], spritePath: "female/449.png", route: "[Diamant / Perl / Platin] Maniac-Tunnel / Route 228" },
+      { vid: "v_479_forms", baseId: 479, gen: 4, originGen: 4, vTag: "5 Geräte-Formen", de: "Rotom (Hitze / Wasch / Frost / Wirbel / Schneid)", en: "Rotom (5 Appliance Forms)", t: ["electric","ghost"], spriteId: 10008, route: "[Platin / Gen 5+] Alte Villa (Nacht) + Katalog-Geräte" },
+      { vid: "v_550_forms", baseId: 550, gen: 5, originGen: 5, vTag: "3 Streifen-Formen", de: "Barschuft (Rot / Blau / Weißlinig)", en: "Basculin (Red / Blue / White)", t: ["water"], spriteId: 10016, route: "[S/W + PLA] Einall (Rot/Blau) & Hisui Kobalt-Küstenland (Weißlinig)" },
+      { vid: "v_554_galar", baseId: 554, gen: 5, originGen: 8, vTag: "Galar-Form (Gen 8)", de: "Galar-Flampion & Galar-Flampivian", en: "Galarian Darumaka & Darmanitan", t: ["ice"], spriteId: 10176, item: "Eisstein", route: "[Nur Schwert] Route 8, 10 + Eisstein" },
+      { vid: "v_570_hisui", baseId: 570, gen: 5, originGen: 8, vTag: "Hisui-Form (Gen 8)", de: "Hisui-Zorua & Hisui-Zoroark", en: "Hisuian Zorua & Zoroark", t: ["normal","ghost"], spriteId: 10238, route: "[Legenden: Arceus] Weißes Frostland (Eishöhlen)" },
+      { vid: "v_585_seasons", baseId: 585, gen: 5, originGen: 5, vTag: "4 Jahreszeiten", de: "Sesokitz & Kronjuwild (Frühling–Winter)", en: "Deerling & Sawsbuck (4 Seasons)", t: ["normal","grass"], spriteId: 585, route: "[Schwarz / Weiß / SV] Route 6, 7 (Monat / Biom bestimmt Jahreszeit)" },
+      { vid: "v_592_f", baseId: 592, gen: 5, originGen: 5, vTag: "♀ Geschlecht (Pink)", de: "Quabbel & Apoquallyp (♀ Pink)", en: "Frillish & Jellicent (♀ Pink)", t: ["water","ghost"], spritePath: "female/592.png", route: "[Schwarz / Weiß] Route 4, 17, 18 (Surfer)" },
+      { vid: "v_666_patterns", baseId: 666, gen: 6, originGen: 6, vTag: "20 Flügelmuster", de: "Vivillon (20 Muster inkl. Pokéball & Fantasie)", en: "Vivillon (20 Wing Patterns)", t: ["bug","flying"], spriteId: 666, route: "[X / Y + SV] 3DS-Regionen + Pokémon GO Postkarten in Karmesin/Purpur" },
+      { vid: "v_669_colors", baseId: 669, gen: 6, originGen: 6, vTag: "5 Blütenfarben", de: "Flabébé, Floette & Florges (Rot/Gelb/Orange/Blau/Weiß)", en: "Flabébé Line (5 Flower Colors)", t: ["fairy"], spriteId: 669, route: "[X / Y] Route 4 & Route 7 (Blumenbeete)" },
+      { vid: "v_676_trims", baseId: 676, gen: 6, originGen: 8, vTag: "9 Fell-Schnitte (GO)", de: "Coiffwaff (9 Schnitte via Pokémon GO)", en: "Furfrou (9 Trims via GO)", t: ["normal"], spriteId: 676, route: "[Pokémon GO → HOME] Nur in GO geschnittene Coiffwaff behalten ihren Schnitt in HOME" },
+      { vid: "v_678_f", baseId: 678, gen: 6, originGen: 6, vTag: "♀ Geschlecht (Weiß)", de: "Psiaugon (♀ Weiß)", en: "Meowstic (♀ White)", t: ["psychic"], spritePath: "female/678.png", route: "[X / Y] Weibliches Psiau auf Route 6 auf Lv. 25 entwickeln" },
+      { vid: "v_741_styles", baseId: 741, gen: 7, originGen: 7, vTag: "4 Nektar-Stile", de: "Choreogel (Flamenco / Cheerleading / Hula / Buyo)", en: "Oricorio (4 Dance Styles)", t: ["fire","flying"], spriteId: 10123, route: "[Sonne / Mond / USUM] Mele-Mele, Akala, Ula-Ula, Poni Blumenwiesen" },
+      { vid: "v_745_forms", baseId: 745, gen: 7, originGen: 7, vTag: "3 Tageszeit-Formen", de: "Wolwerock (Tag / Nacht / Zwielicht)", en: "Lycanroc (Midday / Midnight / Dusk)", t: ["rock"], spriteId: 10126, route: "[Sonne / Mond / USUM] Wuffels + Tempomacher (Zwielicht um 17–18 Uhr)" },
+      { vid: "v_774_cores", baseId: 774, gen: 7, originGen: 7, vTag: "7 Kern-Farben", de: "Meteno (7 Regenbogen-Kerne)", en: "Minior (7 Core Colors)", t: ["rock","flying"], spriteId: 10136, route: "[Sonne / Mond / USUM] Hokulani-Berg" },
+      { vid: "v_801_orig", baseId: 801, gen: 7, originGen: 8, vTag: "HOME Belohnung", de: "Magearna (Originalfarbe)", en: "Magearna (Original Color)", t: ["steel","fairy"], spriteId: 10147, route: "[Pokémon HOME] Belohnung für vollständigen National-Dex (#001–#890)" },
+      { vid: "v_854_antique", baseId: 854, gen: 8, originGen: 8, vTag: "Originalform (Stempel)", de: "Fatalitee & Mortipot (Originalform)", en: "Sinistea & Polteageist (Antique)", t: ["ghost"], item: "Löchrige Kanne", spriteId: 854, route: "[Schwert / Schild] Wirrschein-Wald (1% mit Echtheitsstempel + Löchrige Kanne)" },
+      { vid: "v_869_sweets", baseId: 869, gen: 8, originGen: 8, vTag: "7 Zucker-Sorten (63 Formen)", de: "Pokusan (7 Zucker-Dekos × 9 Cremes)", en: "Alcremie (7 Sweets / 63 Forms)", t: ["fairy"], spriteId: 869, route: "[Schwert / Schild] Hokumil mit Zucker-Item drehen" },
+      { vid: "v_925_three", baseId: 925, gen: 9, originGen: 9, vTag: "3er-Familie (1%)", de: "Famieps (Dreierfamilie)", en: "Maushold (Family of Three)", t: ["normal"], spriteId: 925, route: "[Karmesin / Purpur] Zwieps entwickeln (1% Chance) oder 4★ Tera-Raids" },
+      { vid: "v_982_three", baseId: 982, gen: 9, originGen: 9, vTag: "Dreisegment-Form (1%)", de: "Dummimisel (Dreisegment-Form)", en: "Dudunsparce (Three-Segment)", t: ["normal"], spriteId: 982, route: "[Karmesin / Purpur] Dummisel mit Hyperbohrer entwickeln (1% Chance)" }
+    ];
+
+    const DEFAULT_OTS = { 1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: "" };
 
     const DEFAULT_CHECKLIST = [
       { id: "chk_1", text: "Pokémon Bank & PokéMover auf dem 3DS starten und Verbindung testen", done: false },
       { id: "chk_2", text: "3DS-Empfängerspiel (XY / ORAS / S / M / US / UM) hat Pokédex freigeschaltet", done: false },
       { id: "chk_3", text: "Alle getragenen Items aus Gen 2 VC Box 1 vor dem PokéMover entfernen", done: false },
-      { id: "chk_4", text: "Cross-Gen Dupes (Zubat, Chaneira, Evoli, Menki, Sichlor...) rechtzeitig hochtauschen", done: false },
-      { id: "chk_5", text: "Alle 100 Bank-Boxen vor dem 26. Feb 2027 leer auf HOME Premium übertragen", done: false }
+      { id: "chk_4", text: "Bank-Pflicht-Pokémon wie Pandir (#327, BDSP-Sperre!) & Cross-Gen Dupes übertragen", done: false },
+      { id: "chk_5", text: "Coiffwaff-Schnitte aus Pokémon GO (nicht Bank!) direkt in HOME übertragen", done: false },
+      { id: "chk_6", text: "Alle 100 Bank-Boxen vor dem 26. Feb 2027 leer auf HOME Premium übertragen", done: false }
     ];
 
     let state = {
@@ -1255,18 +1628,21 @@
         view: "cards",
         pageSize: 12,
         lang: "de",
-        activeGen: 1
+        activeGen: 1,
+        showVariants: false
       },
       ots: { ...DEFAULT_OTS },
       checklist: [...DEFAULT_CHECKLIST],
-      pokemon: {} // keyed by id: { status, ot, dupes, excl, originGen, evo, item, itemReady, xgen, route }
+      pokemon: {},       // keyed by numeric id (1..1025)
+      variants: {},      // keyed by vid (e.g. "v_25_f")
+      customVariants: [] // user-added forms/variants
     };
 
-    let apiCache = {}; // keyed by id: { de, en, t, evo, item, routeFetched }
+    let apiCache = {};
     let activeFilter = "all";
     let searchQuery = "";
     let currentPage = 1;
-    let editingId = null;
+    let editingKey = null; // numeric id or string vid
     let modalStatus = "needed";
     let isSyncing = false;
 
@@ -1279,7 +1655,9 @@
             settings: { ...state.settings, ...(parsed.settings || {}) },
             ots: { ...DEFAULT_OTS, ...(parsed.ots || {}) },
             checklist: Array.isArray(parsed.checklist) && parsed.checklist.length ? parsed.checklist : [...DEFAULT_CHECKLIST],
-            pokemon: parsed.pokemon || {}
+            pokemon: parsed.pokemon || {},
+            variants: parsed.variants || {},
+            customVariants: Array.isArray(parsed.customVariants) ? parsed.customVariants : []
           };
         }
       } catch (e) {}
@@ -1315,43 +1693,167 @@
       return 1;
     }
 
+    function getAllVariants() {
+      return [...CURATED_VARIANTS, ...(state.customVariants || [])];
+    }
+
     function getPokemonRecord(id) {
       const dexGen = getDexGenForId(id);
+      const genObj = getGenObj(dexGen);
       const spec = CURATED_SPECIALS[id] || {};
       const cached = apiCache[id] || {};
       const user = state.pokemon[id] || {};
 
       const originGen = user.originGen || spec.eg || dexGen;
+      const originGenObj = getGenObj(originGen);
       const status = user.status || "needed";
       const dupes = Number(user.dupes || 0);
       const excl = user.excl !== undefined ? user.excl : (spec.excl || "Alle Editionen");
       const evo = user.evo !== undefined ? user.evo : (spec.evo || cached.evo || "");
       const item = user.item !== undefined ? user.item : (spec.item || cached.item || "");
+      const itemMeta = resolveItemMeta(item);
+      const itemLoc = user.itemLoc !== undefined ? user.itemLoc : (spec.itemLoc || itemMeta.loc || "");
       const itemReady = Boolean(user.itemReady);
       const xgen = user.xgen !== undefined ? user.xgen : (spec.xgen || "");
-      const route = user.route !== undefined ? user.route : (spec.route || cached.route || "");
-      const ot = user.ot !== undefined ? user.ot : (status !== "needed" ? (state.ots[originGen] || "") : "");
 
+      let rawRoute = user.route !== undefined ? user.route : (spec.route || cached.route || "");
+      if (rawRoute && !rawRoute.startsWith("[")) {
+        rawRoute = `[${originGenObj.shortDe}] ${rawRoute}`;
+      }
+
+      const ot = user.ot !== undefined ? user.ot : (status !== "needed" ? (state.ots[originGen] || "") : "");
       const nameDe = cached.de || spec.de || `Pokémon #${String(id).padStart(4, "0")}`;
       const nameEn = cached.en || spec.en || `Pokémon #${String(id).padStart(4, "0")}`;
       const types = (cached.t && cached.t.length) ? cached.t : (spec.t || []);
 
+      const homeBox = Math.ceil(id / 30);
+      const homeSlot = ((id - 1) % 30) + 1;
+      const variantCount = getAllVariants().filter(v => Number(v.baseId) === id).length;
+
       return {
-        id, dexGen, originGen, status, dupes, excl, evo, item, itemReady, xgen, route, ot,
-        nameDe, nameEn, types
+        key: id,
+        isVariant: false,
+        id,
+        dexGen,
+        originGen,
+        status,
+        dupes,
+        excl,
+        evo,
+        item,
+        itemSlug: itemMeta.slug,
+        itemLoc,
+        itemReady,
+        xgen,
+        route: rawRoute,
+        ot,
+        nameDe,
+        nameEn,
+        types,
+        homeBox,
+        homeSlot,
+        variantCount,
+        spriteUrl: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`,
+        fallbackSpriteUrl: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`
       };
     }
 
-    function updatePokemonField(id, patch) {
-      const current = state.pokemon[id] || {};
-      const next = { ...current, ...patch };
-      if (patch.status && patch.status !== "needed" && !next.ot) {
-        const rec = getPokemonRecord(id);
-        const genOt = state.ots[rec.originGen];
-        if (genOt) next.ot = genOt;
+    function getVariantRecord(v) {
+      const baseId = Number(v.baseId);
+      const dexGen = Number(v.gen || getDexGenForId(baseId));
+      const originGen = Number(v.originGen || dexGen);
+      const originGenObj = getGenObj(originGen);
+      const user = state.variants[v.vid] || {};
+
+      const status = user.status || "needed";
+      const dupes = Number(user.dupes || 0);
+      const excl = user.excl !== undefined ? user.excl : (v.vTag || "Form / Variante");
+      const evo = user.evo !== undefined ? user.evo : (v.evo || "");
+      const item = user.item !== undefined ? user.item : (v.item || "");
+      const itemMeta = resolveItemMeta(item);
+      const itemLoc = user.itemLoc !== undefined ? user.itemLoc : (v.itemLoc || itemMeta.loc || "");
+      const itemReady = Boolean(user.itemReady);
+      const xgen = user.xgen !== undefined ? user.xgen : (v.xgen || "");
+
+      let rawRoute = user.route !== undefined ? user.route : (v.route || "");
+      if (rawRoute && !rawRoute.startsWith("[")) {
+        rawRoute = `[${originGenObj.shortDe}] ${rawRoute}`;
       }
-      state.pokemon[id] = next;
+
+      const ot = user.ot !== undefined ? user.ot : (status !== "needed" ? (state.ots[originGen] || "") : "");
+
+      let spriteUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${baseId}.png`;
+      if (v.spritePath) {
+        spriteUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${v.spritePath}`;
+      } else if (v.spriteId) {
+        spriteUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${v.spriteId}.png`;
+      }
+
+      return {
+        key: v.vid,
+        isVariant: true,
+        vid: v.vid,
+        id: baseId,
+        dexGen,
+        originGen,
+        vTag: v.vTag || "Form",
+        status,
+        dupes,
+        excl,
+        evo,
+        item,
+        itemSlug: itemMeta.slug,
+        itemLoc,
+        itemReady,
+        xgen,
+        route: rawRoute,
+        ot,
+        nameDe: v.de,
+        nameEn: v.en || v.de,
+        types: v.t || [],
+        homeBox: null,
+        homeSlot: null,
+        variantCount: 0,
+        spriteUrl,
+        fallbackSpriteUrl: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${baseId}.png`
+      };
+    }
+
+    function updateRecordField(key, patch) {
+      const isVar = typeof key === "string";
+      const store = isVar ? state.variants : state.pokemon;
+      const current = store[key] || {};
+      const next = { ...current, ...patch };
+
+      if (patch.status && patch.status !== "needed" && !next.ot) {
+        const rec = isVar
+          ? getVariantRecord(getAllVariants().find(x => x.vid === key))
+          : getPokemonRecord(Number(key));
+        if (rec && state.ots[rec.originGen]) {
+          next.ot = state.ots[rec.originGen];
+        }
+      }
+      store[key] = next;
       saveStorage();
+    }
+
+    function isCaughtStatus(st) {
+      return st === "caught" || st === "dupe" || st === "bank" || st === "home";
+    }
+
+    function renderPokeballSvg(status) {
+      const topColor = status === "home" ? "#98d6c2"
+        : status === "bank" ? "#88ced6"
+        : status === "dupe" ? "#b4a7d6"
+        : "#d8a2ad";
+      return `
+        <svg class="pokeball-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#27272a" stroke="rgba(255,255,255,0.4)" stroke-width="1.6"/>
+          <path d="M2 12a10 10 0 0 1 20 0z" fill="${topColor}"/>
+          <line x1="2" y1="12" x2="22" y2="12" stroke="#191919" stroke-width="2.2"/>
+          <circle cx="12" cy="12" r="3.2" fill="#ebebeb" stroke="#191919" stroke-width="1.6"/>
+        </svg>
+      `;
     }
 
     function applyTheme() {
@@ -1399,10 +1901,19 @@
           natHome++;
           natCaught++;
           if (isBank) { bankHome++; bankCaught++; }
-        } else if (st === "caught" || st === "dupe" || st === "bank") {
+        } else if (isCaughtStatus(st)) {
           natCaught++;
           if (isBank) bankCaught++;
         }
+      }
+
+      // Count variants if enabled or tracked
+      const allVars = getAllVariants();
+      let varCaught = 0, varHome = 0;
+      for (const v of allVars) {
+        const st = (state.variants[v.vid] || {}).status || "needed";
+        if (st === "home") { varHome++; varCaught++; }
+        else if (isCaughtStatus(st)) { varCaught++; }
       }
 
       const isDe = state.settings.lang === "de";
@@ -1410,8 +1921,8 @@
         ? "Bank-Priorität (Ursprung Gen 1–7 → HOME)"
         : "Bank Priority (Origin Gen 1–7 → HOME)";
       document.getElementById("natLabel").textContent = isDe
-        ? "Gesamter National-Dex (Gen 1–9)"
-        : "Full National Living Dex (Gen 1–9)";
+        ? `National-Dex + Formen (${allVars.length} Varianten)`
+        : `National Dex + Forms (${allVars.length} Variants)`;
 
       document.getElementById("bankStats").textContent = isDe
         ? `${bankCaught} gefangen • ${bankHome} / ${bankTotal} in HOME`
@@ -1419,9 +1930,10 @@
       document.getElementById("bankHomeBar").style.width = `${(bankHome / Math.max(1, bankTotal)) * 100}%`;
       document.getElementById("bankCaughtBar").style.width = `${(Math.max(0, bankCaught - bankHome) / Math.max(1, bankTotal)) * 100}%`;
 
+      const varSuffix = varCaught > 0 ? ` (+${varCaught} Formen)` : "";
       document.getElementById("natStats").textContent = isDe
-        ? `${natCaught} gefangen • ${natHome} / ${natTotal} in HOME`
-        : `${natCaught} caught • ${natHome} / ${natTotal} in HOME`;
+        ? `${natCaught} gefangen • ${natHome} / ${natTotal} in HOME${varSuffix}`
+        : `${natCaught} caught • ${natHome} / ${natTotal} in HOME${varSuffix}`;
       document.getElementById("natHomeBar").style.width = `${(natHome / natTotal) * 100}%`;
       document.getElementById("natCaughtBar").style.width = `${(Math.max(0, natCaught - natHome) / natTotal) * 100}%`;
     }
@@ -1460,7 +1972,7 @@
       grid.innerHTML = GENERATIONS.map(g => `
         <div class="ot-box">
           <div class="ot-box-label">${isDe ? g.de : g.en}</div>
-          <input type="text" class="ot-input" data-ot-gen="${g.gen}" value="${escapeHtml(state.ots[g.gen] || "")}" placeholder="${isDe ? "OT Name..." : "OT Name..."}" />
+          <input type="text" class="ot-input" data-ot-gen="${g.gen}" value="${escapeHtml(state.ots[g.gen] || "")}" placeholder="OT Name..." />
         </div>
       `).join("");
 
@@ -1495,9 +2007,27 @@
       });
     }
 
+    function renderRouteHtml(routeStr, isDe) {
+      if (!routeStr) {
+        return `<span>${isDe ? "Kein Fundort gespeichert" : "No route cached yet"}</span>`;
+      }
+      const match = routeStr.match(/^(\[[^\]]+\])\s*(.*)$/);
+      if (match) {
+        return `<span><span class="edition-prefix">${escapeHtml(match[1])}</span> ${escapeHtml(match[2])}</span>`;
+      }
+      return `<span>${escapeHtml(routeStr)}</span>`;
+    }
+
     function renderAll() {
       const isDe = state.settings.lang === "de";
       document.getElementById("langToggleBtn").textContent = isDe ? "Sprache: DE" : "Lang: EN";
+
+      const varBtn = document.getElementById("toggleVariantsBtn");
+      const showVars = Boolean(state.settings.showVariants) || activeFilter === "variants";
+      varBtn.classList.toggle("active", Boolean(state.settings.showVariants));
+      varBtn.textContent = isDe
+        ? `Formen & ♀/♂: ${state.settings.showVariants ? "AN" : "AUS"}`
+        : `Forms & ♀/♂: ${state.settings.showVariants ? "ON" : "OFF"}`;
 
       updateSummaryBars();
       renderGenTabs();
@@ -1506,33 +2036,44 @@
 
       const genObj = getGenObj(state.settings.activeGen);
       const genOt = state.ots[genObj.gen];
+      const startBox = Math.ceil(genObj.start / 30);
+      const endBox = Math.ceil(genObj.end / 30);
+
       document.getElementById("genBanner").innerHTML = `
         <div class="gen-banner-info">
           <strong style="color:var(--text-main);">${isDe ? genObj.gamesDe : genObj.gamesEn}</strong>
           <span>• ${genObj.route}</span>
           ${genOt ? `<span>• Gen ${genObj.gen} OT: <strong style="color:var(--accent);">${escapeHtml(genOt)}</strong></span>` : ""}
         </div>
-        <div style="color:var(--text-faint);font-size:0.7rem;">#${String(genObj.start).padStart(4,"0")}–#${String(genObj.end).padStart(4,"0")}</div>
+        <div style="color:var(--text-faint);font-size:0.7rem;">#${String(genObj.start).padStart(4,"0")}–#${String(genObj.end).padStart(4,"0")} • HOME Box ${startBox}–${endBox}</div>
       `;
 
-      // Build list for active generation
+      // Build combined list (inserting variants right next to their base Pokémon when toggled on)
+      const allVars = getAllVariants();
       const list = [];
       for (let id = genObj.start; id <= genObj.end; id++) {
         list.push(getPokemonRecord(id));
+        if (showVars) {
+          const matchingVars = allVars.filter(v => Number(v.baseId) === id);
+          for (const mv of matchingVars) {
+            list.push(getVariantRecord(mv));
+          }
+        }
       }
 
       const filtered = list.filter(p => {
         if (activeFilter === "needed" && p.status !== "needed") return false;
+        if (activeFilter === "caught" && !isCaughtStatus(p.status)) return false;
         if (activeFilter === "dupe" && p.status !== "dupe" && p.dupes <= 0) return false;
         if (activeFilter === "item" && !p.item) return false;
         if (activeFilter === "xgen" && !p.xgen && p.originGen === p.dexGen) return false;
-        if (activeFilter === "excl" && (!p.excl || p.excl === "Alle Editionen")) return false;
+        if (activeFilter === "variants" && !p.isVariant) return false;
         if (activeFilter === "home" && p.status !== "home") return false;
 
         if (searchQuery) {
           const hay = [
             `#${p.id}`, String(p.id).padStart(4, "0"),
-            p.nameDe, p.nameEn, p.excl, p.evo, p.item, p.xgen, p.route, p.ot,
+            p.nameDe, p.nameEn, p.excl, p.evo, p.item, p.itemLoc, p.xgen, p.route, p.ot, p.vTag || "",
             ...p.types.map(t => (TYPE_MAP[t]?.de || "") + " " + (TYPE_MAP[t]?.en || ""))
           ].join(" ").toLowerCase();
           if (!hay.includes(searchQuery)) return false;
@@ -1549,15 +2090,15 @@
       const visible = filtered.slice(startIdx, startIdx + pageSize);
 
       document.getElementById("pagerInfo").textContent = isDe
-        ? `Seite ${currentPage} von ${totalPages} (${filtered.length} Pokémon)`
-        : `Page ${currentPage} of ${totalPages} (${filtered.length} Pokémon)`;
+        ? `Seite ${currentPage} von ${totalPages} (${filtered.length} Einträge)`
+        : `Page ${currentPage} of ${totalPages} (${filtered.length} entries)`;
       document.getElementById("prevPageBtn").disabled = currentPage <= 1;
       document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
 
       const container = document.getElementById("trackerContent");
 
       if (visible.length === 0) {
-        container.innerHTML = `<div style="text-align:center;padding:30px;background:var(--bg-surface);border:1px dashed var(--border-strong);border-radius:var(--radius-lg);color:var(--text-muted);font-size:0.82rem;">Keine Pokémon für diesen Filter gefunden.</div>`;
+        container.innerHTML = `<div style="text-align:center;padding:30px;background:var(--bg-surface);border:1px dashed var(--border-strong);border-radius:var(--radius-lg);color:var(--text-muted);font-size:0.82rem;">Keine Pokémon oder Formen für diesen Filter gefunden.</div>`;
         return;
       }
 
@@ -1567,9 +2108,10 @@
         <div class="poke-grid ${isRows ? "is-rows" : ""}">
           ${visible.map(p => {
             const stObj = STATUSES.find(s => s.id === p.status) || STATUSES[0];
+            const caught = isCaughtStatus(p.status);
             const mainName = isDe ? p.nameDe : p.nameEn;
             const subName = isDe ? p.nameEn : p.nameDe;
-            const spriteUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`;
+            const keyAttr = escapeHtml(String(p.key));
 
             const typesHtml = p.types.map(tKey => {
               const tm = TYPE_MAP[tKey] || { de: tKey, en: tKey, bg: "var(--bg-elevated)", fg: "var(--text-muted)" };
@@ -1578,83 +2120,119 @@
 
             const isExcl = p.excl && p.excl !== "Alle Editionen";
             const isXgen = Boolean(p.xgen) || p.originGen !== p.dexGen;
+            const itemIconUrl = p.itemSlug
+              ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${p.itemSlug}.png`
+              : "";
 
             if (isRows) {
               return `
-                <article class="poke-card ${p.status === "home" ? "is-home" : ""}">
+                <article class="poke-card ${p.isVariant ? "is-variant" : ""} ${p.status === "home" ? "is-home" : ""}">
                   <div class="row-left">
-                    <span class="dex-num">#${String(p.id).padStart(4, "0")}</span>
-                    <img src="${spriteUrl}" alt="${escapeHtml(mainName)}" loading="lazy" />
-                    <strong style="font-size:0.85rem;">${escapeHtml(mainName)}</strong>
+                    <span class="dex-num">#${String(p.id).padStart(4, "0")}${p.isVariant ? " ★" : ""}</span>
+                    <img src="${p.spriteUrl}" onerror="this.onerror=null;this.src='${p.fallbackSpriteUrl}';" alt="${escapeHtml(mainName)}" loading="lazy" />
+                    ${caught ? renderPokeballSvg(p.status) : ""}
+                    <strong style="font-size:0.84rem;">${escapeHtml(mainName)}</strong>
                     <div class="type-row" style="margin-top:0;">${typesHtml}</div>
-                    ${isExcl ? `<span class="tag-chip tag-excl">${escapeHtml(p.excl)}</span>` : ""}
-                    ${isXgen ? `<span class="tag-chip tag-xgen">⚡ Ursprung Gen ${p.originGen}</span>` : ""}
+                    ${p.isVariant ? `<span class="tag-chip tag-variant">${escapeHtml(p.vTag)}</span>` : ""}
                   </div>
                   <div class="row-right">
-                    ${p.evo ? `<span class="tag-chip">${escapeHtml(p.evo)}</span>` : ""}
-                    ${p.item ? `<button type="button" class="item-check-btn ${p.itemReady ? "ready" : ""}" data-act="toggle-item" data-id="${p.id}">${p.itemReady ? "✓" : "○"} ${escapeHtml(p.item)}</button>` : ""}
-                    <button type="button" class="dupe-btn ${p.dupes > 0 ? "has-dupes" : ""}" data-act="add-dupe" data-id="${p.id}" title="Dupe zum Entwickeln hinzufügen">+Dupe (${p.dupes})</button>
-                    <button type="button" class="status-pill" data-act="cycle-status" data-id="${p.id}" style="background:${stObj.bg};color:${stObj.fg};">${isDe ? stObj.de : stObj.en}</button>
-                    <button type="button" class="mini-btn" data-act="edit" data-id="${p.id}">Edit</button>
+                    ${p.evo ? `<span class="evo-pill">${escapeHtml(p.evo)}</span>` : ""}
+                    ${p.item ? `
+                      <button type="button" class="item-pill-btn ${p.itemReady ? "ready" : ""}" data-act="toggle-item" data-key="${keyAttr}">
+                        ${itemIconUrl ? `<img class="item-sprite-icon" src="${itemIconUrl}" alt="" onerror="this.style.display='none'" />` : ""}
+                        <span>${p.itemReady ? "✓" : "○"} ${escapeHtml(p.item)}</span>
+                      </button>
+                    ` : ""}
+                    <button type="button" class="caught-toggle-btn ${caught ? "is-caught" : ""}" data-act="toggle-caught" data-key="${keyAttr}">
+                      ${caught ? "✓ Gefangen" : "○ Gefangen"}
+                    </button>
+                    <button type="button" class="status-pill" data-act="cycle-status" data-key="${keyAttr}" style="background:${stObj.bg};color:${stObj.fg};">${isDe ? stObj.de : stObj.en}</button>
+                    <button type="button" class="mini-btn" data-act="edit" data-key="${keyAttr}">Edit</button>
                   </div>
                 </article>
               `;
             }
 
             return `
-              <article class="poke-card ${p.status === "home" ? "is-home" : ""}">
+              <article class="poke-card ${p.isVariant ? "is-variant" : ""} ${p.status === "home" ? "is-home" : ""}">
                 <div class="poke-top">
-                  <div style="display:flex;align-items:center;gap:5px;">
-                    <span class="dex-num">#${String(p.id).padStart(4, "0")}</span>
+                  <div class="top-left-badges">
+                    <span class="dex-num">#${String(p.id).padStart(4, "0")}${p.isVariant ? " ★" : ""}</span>
+                    ${!p.isVariant ? `<span class="slot-badge" title="Ziel-Position in Pokémon HOME">Box ${p.homeBox} • S${p.homeSlot}</span>` : ""}
                     ${p.originGen !== p.dexGen ? `<span class="tag-chip tag-xgen">Ursprung Gen ${p.originGen}</span>` : ""}
                   </div>
-                  <button type="button" class="status-pill" data-act="cycle-status" data-id="${p.id}" style="background:${stObj.bg};color:${stObj.fg};" title="Klicken für nächsten Status">
-                    ${isDe ? stObj.de : stObj.en}
-                  </button>
+
+                  <div class="top-right-controls">
+                    <button type="button" class="caught-toggle-btn ${caught ? "is-caught" : ""}" data-act="toggle-caught" data-key="${keyAttr}" title="Als gefangen markieren / abwählen">
+                      ${caught ? "✓ Gefangen" : "○ Gefangen"}
+                    </button>
+                    <button type="button" class="status-pill" data-act="cycle-status" data-key="${keyAttr}" style="background:${stObj.bg};color:${stObj.fg};" title="Klicken für nächsten Status">
+                      ${isDe ? stObj.de : stObj.en}
+                    </button>
+                  </div>
                 </div>
 
                 <div class="poke-identity">
                   <div class="sprite-box">
-                    <img src="${spriteUrl}" alt="${escapeHtml(mainName)}" loading="lazy" />
+                    <img src="${p.spriteUrl}" onerror="this.onerror=null;this.src='${p.fallbackSpriteUrl}';" alt="${escapeHtml(mainName)}" loading="lazy" />
+                    ${caught ? `<span class="sprite-pokeball-badge" title="Gefangen">${renderPokeballSvg(p.status)}</span>` : ""}
                   </div>
                   <div class="poke-names">
-                    <div class="poke-name-main">${escapeHtml(mainName)}</div>
+                    <div class="name-title-row">
+                      ${caught ? renderPokeballSvg(p.status) : ""}
+                      <div class="poke-name-main">${escapeHtml(mainName)}</div>
+                    </div>
                     <div class="poke-name-sub">${escapeHtml(subName)} • Gen ${p.dexGen}</div>
                     <div class="type-row">${typesHtml}</div>
                   </div>
                 </div>
 
                 <div class="origin-strip">
-                  <span class="tag-chip ${isExcl ? "tag-excl" : ""}">${escapeHtml(p.excl)}</span>
+                  ${p.isVariant
+                    ? `<span class="tag-chip tag-variant">✨ ${escapeHtml(p.vTag)}</span>`
+                    : `<span class="tag-chip ${isExcl ? "tag-excl" : ""}">${escapeHtml(p.excl)}</span>`
+                  }
+                  ${(!p.isVariant && p.variantCount > 0 && !state.settings.showVariants)
+                    ? `<span class="tag-chip tag-variant" style="cursor:pointer;" data-act="show-vars">+${p.variantCount} Form(en)/♀</span>`
+                    : ""
+                  }
                   ${isXgen ? `<span class="tag-chip tag-xgen">⚡ Cross-Gen</span>` : ""}
+                  ${(p.dupes > 0 || p.status === "dupe")
+                    ? `<span class="tag-chip tag-dupe-evo">🧬 Dupe für Entwicklung${p.dupes > 0 ? ` (${p.dupes}x)` : ""}</span>`
+                    : ""
+                  }
                 </div>
 
-                ${(p.evo || p.item || p.xgen) ? `
+                ${(p.evo || p.item || p.itemLoc || p.xgen) ? `
                   <div class="evo-box">
-                    <div class="evo-top">
-                      <span class="evo-label">${escapeHtml(p.evo || (p.item ? `Item: ${p.item}` : "Cross-Gen Entwicklung"))}</span>
+                    <div class="evo-pills-row">
+                      ${p.evo ? `<span class="evo-pill">⟳ ${escapeHtml(p.evo)}</span>` : ""}
                       ${p.item ? `
-                        <button type="button" class="item-check-btn ${p.itemReady ? "ready" : ""}" data-act="toggle-item" data-id="${p.id}" title="Evolution-Item vorhanden?">
-                          ${p.itemReady ? "✓ Item bereit:" : "○ Item:"} ${escapeHtml(p.item)}
+                        <button type="button" class="item-pill-btn ${p.itemReady ? "ready" : ""}" data-act="toggle-item" data-key="${keyAttr}" title="Klicken wenn Evolution-Item bereit liegt">
+                          ${itemIconUrl ? `<img class="item-sprite-icon" src="${itemIconUrl}" alt="" onerror="this.style.display='none'" />` : ""}
+                          <span>${p.itemReady ? "✓" : "○"} ${escapeHtml(p.item)}</span>
                         </button>
                       ` : ""}
                     </div>
+                    ${p.itemLoc ? `<div class="item-loc-line">🎒 <strong>Item:</strong> ${escapeHtml(p.itemLoc)}</div>` : ""}
                     ${p.xgen ? `<div class="xgen-note">${escapeHtml(p.xgen)}</div>` : ""}
                   </div>
                 ` : ""}
 
                 <div class="route-box">
-                  <span>${p.route ? escapeHtml(p.route) : (isDe ? "Kein Fundort gespeichert" : "No route cached yet")}</span>
-                  ${!p.route ? `<button type="button" class="route-fetch-btn" data-act="fetch-route" data-id="${p.id}">${isDe ? "Fundort laden" : "Load route"}</button>` : ""}
+                  ${renderRouteHtml(p.route, isDe)}
+                  ${(!p.route && !p.isVariant) ? `<button type="button" class="route-fetch-btn" data-act="fetch-route" data-id="${p.id}">${isDe ? "Fundort laden" : "Load route"}</button>` : ""}
                 </div>
 
                 <div class="poke-footer">
                   <span class="ot-pill">OT: <strong>${escapeHtml(p.ot || state.ots[p.originGen] || "—")}</strong></span>
                   <div class="footer-controls">
-                    <button type="button" class="dupe-btn ${p.dupes > 0 ? "has-dupes" : ""}" data-act="add-dupe" data-id="${p.id}" title="Extra Dupe zum Entwickeln zählen">
-                      +1 Dupe (${p.dupes})
-                    </button>
-                    <button type="button" class="mini-btn" data-act="edit" data-id="${p.id}">Edit</button>
+                    <div class="dupe-group ${p.dupes > 0 ? "has-dupes" : ""}" title="Extra Dupes für spätere Entwicklungen zählen">
+                      <button type="button" class="dupe-step-btn" data-act="dupe-delta" data-delta="-1" data-key="${keyAttr}">−</button>
+                      <span class="dupe-label">Dupe: ${p.dupes}</span>
+                      <button type="button" class="dupe-step-btn" data-act="dupe-delta" data-delta="1" data-key="${keyAttr}">+</button>
+                    </div>
+                    <button type="button" class="mini-btn" data-act="edit" data-key="${keyAttr}">Edit</button>
                   </div>
                 </div>
               </article>
@@ -1666,35 +2244,69 @@
       bindCardEvents(container);
     }
 
+    function parseKey(rawKey) {
+      return /^\d+$/.test(rawKey) ? Number(rawKey) : rawKey;
+    }
+
+    function getRecordByKey(key) {
+      if (typeof key === "number") return getPokemonRecord(key);
+      const vObj = getAllVariants().find(x => x.vid === key);
+      return vObj ? getVariantRecord(vObj) : null;
+    }
+
     function bindCardEvents(root) {
+      root.querySelectorAll("[data-act='toggle-caught']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = parseKey(btn.dataset.key);
+          const rec = getRecordByKey(key);
+          if (!rec) return;
+          const nextStatus = isCaughtStatus(rec.status) ? "needed" : "caught";
+          updateRecordField(key, { status: nextStatus });
+          renderAll();
+        });
+      });
+
       root.querySelectorAll("[data-act='cycle-status']").forEach(btn => {
         btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.id);
-          const rec = getPokemonRecord(id);
+          const key = parseKey(btn.dataset.key);
+          const rec = getRecordByKey(key);
+          if (!rec) return;
           const idx = STATUSES.findIndex(s => s.id === rec.status);
           const next = STATUSES[(idx + 1) % STATUSES.length].id;
-          updatePokemonField(id, { status: next });
+          updateRecordField(key, { status: next });
           renderAll();
         });
       });
 
       root.querySelectorAll("[data-act='toggle-item']").forEach(btn => {
         btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.id);
-          const rec = getPokemonRecord(id);
-          updatePokemonField(id, { itemReady: !rec.itemReady });
+          const key = parseKey(btn.dataset.key);
+          const rec = getRecordByKey(key);
+          if (!rec) return;
+          updateRecordField(key, { itemReady: !rec.itemReady });
           renderAll();
         });
       });
 
-      root.querySelectorAll("[data-act='add-dupe']").forEach(btn => {
+      root.querySelectorAll("[data-act='dupe-delta']").forEach(btn => {
         btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.id);
-          const rec = getPokemonRecord(id);
-          const nextDupes = (rec.dupes + 1) % 6;
+          const key = parseKey(btn.dataset.key);
+          const delta = Number(btn.dataset.delta || 1);
+          const rec = getRecordByKey(key);
+          if (!rec) return;
+          const nextDupes = Math.max(0, Math.min(20, rec.dupes + delta));
           const patch = { dupes: nextDupes };
           if (nextDupes > 0 && rec.status === "needed") patch.status = "dupe";
-          updatePokemonField(id, patch);
+          if (nextDupes === 0 && rec.status === "dupe") patch.status = "caught";
+          updateRecordField(key, patch);
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll("[data-act='show-vars']").forEach(el => {
+        el.addEventListener("click", () => {
+          state.settings.showVariants = true;
+          saveStorage();
           renderAll();
         });
       });
@@ -1710,12 +2322,12 @@
 
       root.querySelectorAll("[data-act='edit']").forEach(btn => {
         btn.addEventListener("click", () => {
-          openModal(Number(btn.dataset.id));
+          openModal(parseKey(btn.dataset.key));
         });
       });
     }
 
-    // PokéAPI Hydration for German/English names, types, evolutions & routes
+    // PokéAPI Hydration
     async function fetchPokemonDetails(id) {
       if (apiCache[id] && apiCache[id].de && apiCache[id].t && apiCache[id].t.length) return;
       try {
@@ -1738,7 +2350,6 @@
           t: types
         };
 
-        // Parse evolution chain if available
         if (sData.evolution_chain && sData.evolution_chain.url) {
           const evoRes = await fetch(sData.evolution_chain.url);
           if (evoRes.ok) {
@@ -1799,8 +2410,9 @@
         const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}/encounters`);
         if (!res.ok) return;
         const data = await res.json();
+        const genObj = getGenObj(getDexGenForId(id));
         if (!Array.isArray(data) || data.length === 0) {
-          apiCache[id] = { ...(apiCache[id] || {}), route: "Nur Entwicklung / Zucht / Event" };
+          apiCache[id] = { ...(apiCache[id] || {}), route: `[${genObj.shortDe}] Nur Entwicklung / Zucht / Event` };
         } else {
           const areas = Array.from(new Set(
             data.slice(0, 4).map(e =>
@@ -1810,7 +2422,7 @@
                 .replace(/\b\w/g, c => c.toUpperCase())
             )
           ));
-          apiCache[id] = { ...(apiCache[id] || {}), route: areas.join(", ") };
+          apiCache[id] = { ...(apiCache[id] || {}), route: `[${genObj.shortDe}] ${areas.join(", ")}` };
         }
         saveCache();
       } catch (e) {}
@@ -1830,9 +2442,8 @@
       btn.textContent = "Syncing...";
       btn.disabled = true;
 
-      const batchSize = 15;
-      for (let i = 0; i < missing.length; i += batchSize) {
-        const batch = missing.slice(i, i + batchSize);
+      for (let i = 0; i < missing.length; i += 15) {
+        const batch = missing.slice(i, i + 15);
         await Promise.all(batch.map(id => fetchPokemonDetails(id)));
         saveCache();
         renderAll();
@@ -1880,11 +2491,12 @@
       });
     }
 
-    function openModal(id) {
-      editingId = id;
-      const rec = getPokemonRecord(id);
+    function openModal(key) {
+      editingKey = key;
+      const rec = getRecordByKey(key);
+      if (!rec) return;
       const isDe = state.settings.lang === "de";
-      document.getElementById("modalTitle").textContent = `#${String(id).padStart(4, "0")} ${isDe ? rec.nameDe : rec.nameEn}`;
+      document.getElementById("modalTitle").textContent = `#${String(rec.id).padStart(4, "0")} ${isDe ? rec.nameDe : rec.nameEn}`;
       modalStatus = rec.status;
       document.getElementById("modalOtInput").value = rec.ot || state.ots[rec.originGen] || "";
       document.getElementById("modalDupesInput").value = rec.dupes || 0;
@@ -1892,6 +2504,7 @@
       document.getElementById("modalOriginGenSelect").value = String(rec.originGen);
       document.getElementById("modalEvoInput").value = rec.evo || "";
       document.getElementById("modalItemInput").value = rec.item || "";
+      document.getElementById("modalItemLocInput").value = rec.itemLoc || "";
       document.getElementById("modalXgenInput").value = rec.xgen || "";
       document.getElementById("modalRouteInput").value = rec.route || "";
 
@@ -1900,19 +2513,59 @@
     }
 
     function saveModal() {
-      if (!editingId) return;
-      updatePokemonField(editingId, {
+      if (editingKey === null) return;
+      const itemVal = document.getElementById("modalItemInput").value.trim();
+      let itemLocVal = document.getElementById("modalItemLocInput").value.trim();
+      if (itemVal && !itemLocVal) {
+        itemLocVal = resolveItemMeta(itemVal).loc || "";
+      }
+
+      updateRecordField(editingKey, {
         status: modalStatus,
         ot: document.getElementById("modalOtInput").value.trim(),
         dupes: Math.max(0, parseInt(document.getElementById("modalDupesInput").value, 10) || 0),
         excl: document.getElementById("modalExclInput").value.trim(),
-        originGen: Number(document.getElementById("modalOriginGenSelect").value) || getDexGenForId(editingId),
+        originGen: Number(document.getElementById("modalOriginGenSelect").value) || 1,
         evo: document.getElementById("modalEvoInput").value.trim(),
-        item: document.getElementById("modalItemInput").value.trim(),
+        item: itemVal,
+        itemLoc: itemLocVal,
         xgen: document.getElementById("modalXgenInput").value.trim(),
         route: document.getElementById("modalRouteInput").value.trim()
       });
       document.getElementById("modalBackdrop").classList.remove("open");
+      renderAll();
+    }
+
+    function saveCustomVariant() {
+      const baseId = Math.max(1, Math.min(1025, parseInt(document.getElementById("varBaseIdInput").value, 10) || 25));
+      const vTag = document.getElementById("varTypeSelect").value;
+      const de = document.getElementById("varNameDeInput").value.trim() || `Form #${baseId}`;
+      const en = document.getElementById("varNameEnInput").value.trim() || de;
+      const originGen = Number(document.getElementById("varOriginGenSelect").value) || getDexGenForId(baseId);
+      const rawSprite = document.getElementById("varSpriteIdInput").value.trim();
+      const route = document.getElementById("varRouteInput").value.trim();
+      const baseRec = getPokemonRecord(baseId);
+
+      const newVar = {
+        vid: "vc_" + Date.now().toString(36),
+        baseId,
+        gen: getDexGenForId(baseId),
+        originGen,
+        vTag,
+        de,
+        en,
+        t: baseRec.types,
+        route
+      };
+
+      if (rawSprite.includes("/")) newVar.spritePath = rawSprite;
+      else if (/^\d+$/.test(rawSprite)) newVar.spriteId = Number(rawSprite);
+
+      state.customVariants.push(newVar);
+      state.settings.showVariants = true;
+      state.settings.activeGen = newVar.gen;
+      saveStorage();
+      document.getElementById("variantModalBackdrop").classList.remove("open");
       renderAll();
     }
 
@@ -1935,6 +2588,23 @@
         renderAll();
       });
 
+      document.getElementById("toggleVariantsBtn").addEventListener("click", () => {
+        state.settings.showVariants = !state.settings.showVariants;
+        saveStorage();
+        renderAll();
+      });
+
+      document.getElementById("openAddVariantBtn").addEventListener("click", () => {
+        document.getElementById("variantModalBackdrop").classList.add("open");
+      });
+      document.getElementById("closeVarModalBtn").addEventListener("click", () => {
+        document.getElementById("variantModalBackdrop").classList.remove("open");
+      });
+      document.getElementById("cancelVarModalBtn").addEventListener("click", () => {
+        document.getElementById("variantModalBackdrop").classList.remove("open");
+      });
+      document.getElementById("saveVarBtn").addEventListener("click", saveCustomVariant);
+
       document.getElementById("syncAllBtn").addEventListener("click", () => {
         hydrateGenerationRange(state.settings.activeGen);
       });
@@ -1953,6 +2623,12 @@
           const rec = getPokemonRecord(id);
           if (rec.status !== "needed" && state.ots[rec.originGen]) {
             state.pokemon[id] = { ...(state.pokemon[id] || {}), ot: state.ots[rec.originGen] };
+          }
+        }
+        for (const v of getAllVariants()) {
+          const rec = getVariantRecord(v);
+          if (rec.status !== "needed" && state.ots[rec.originGen]) {
+            state.variants[v.vid] = { ...(state.variants[v.vid] || {}), ot: state.ots[rec.originGen] };
           }
         }
         saveStorage();
@@ -1996,11 +2672,11 @@
         });
       });
 
-      document.querySelectorAll("#statusFilters .filter-chip").forEach(btn => {
+      document.querySelectorAll("#statusFilters .filter-chip[data-filter]").forEach(btn => {
         btn.addEventListener("click", () => {
           activeFilter = btn.dataset.filter;
           currentPage = 1;
-          document.querySelectorAll("#statusFilters .filter-chip").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll("#statusFilters .filter-chip[data-filter]").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           renderAll();
         });
