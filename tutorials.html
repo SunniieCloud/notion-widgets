@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calm Tutorial Vault</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #191919;
+      --bg-surface: #202022;
+      --bg-elevated: #27272a;
+      --bg-hover: #2e2e32;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text-main: #ebebeb;
+      --text-muted: #929298;
+      --text-faint: #606066;
+      --accent: #b4a7d6;
+      --accent-soft: rgba(180, 167, 214, 0.16);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-round: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", Quicksand, system-ui, sans-serif;
+      --vault-font: var(--font-sans);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--vault-font);
+      -webkit-font-smoothing: antialiased;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    .vault-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(10px, 2.2vw, 20px);
+    }
+
+    /* Header */
+    .vault-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vault-title {
+      font-size: clamp(1rem, 2.3vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .vault-stats {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-family: var(--vault-font);
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #191919;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #191919;
+      opacity: 0.9;
+    }
+
+    /* Style Drawer */
+    .custom-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-direction: column;
+    }
+
+    .custom-panel.open {
+      display: flex;
+    }
+
+    .custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .swatch-list {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .swatch:hover {
+      transform: scale(1.14);
+    }
+
+    .swatch.selected {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--bg-surface);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .segmented button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--vault-font);
+      font-size: 0.74rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--bg-surface);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .text-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: var(--vault-font);
+      font-size: 0.74rem;
+    }
+
+    .text-link:hover {
+      color: var(--accent);
+    }
+
+    /* Filter & Search Toolbar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: var(--vault-font);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .filter-chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .filter-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-select, .search-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--vault-font);
+      font-size: 0.76rem;
+      padding: 5px 9px;
+      outline: none;
+    }
+
+    .filter-select:focus, .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      width: 175px;
+    }
+
+    /* Gallery Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .cards-grid.is-compact {
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .tut-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .tut-card:hover {
+      border-color: var(--border-strong);
+      background: #232326;
+      transform: translateY(-1px);
+    }
+
+    .tut-card.is-watched {
+      opacity: 0.76;
+    }
+
+    .tut-card.is-watched:hover {
+      opacity: 1;
+    }
+
+    /* 16:9 Preview Thumbnail */
+    .thumb-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #141416;
+      overflow: hidden;
+      display: block;
+      text-decoration: none;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .tut-card:hover .thumb-img {
+      transform: scale(1.03);
+    }
+
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-faint);
+      font-size: 0.75rem;
+      background: radial-gradient(circle at center, #252529 0%, #161618 100%);
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(20, 20, 22, 0.84);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      font-family: var(--vault-font);
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .status-badge:hover {
+      border-color: var(--accent);
+    }
+
+    .status-badge.watched {
+      background: rgba(152, 214, 194, 0.22);
+      border-color: rgba(152, 214, 194, 0.45);
+      color: #bce8da;
+    }
+
+    .status-badge.progress {
+      background: rgba(214, 194, 159, 0.22);
+      border-color: rgba(214, 194, 159, 0.45);
+      color: #ebdcb9;
+    }
+
+    .duration-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 15, 17, 0.88);
+      color: #f2f2f2;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.01em;
+    }
+
+    .series-badge {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 7px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .series-badge.is-series {
+      color: var(--accent);
+      border-color: var(--accent-soft);
+      background: var(--accent-soft);
+      font-weight: 500;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-main);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-creator {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .series-sub {
+      font-size: 0.71rem;
+      color: var(--text-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .programs-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    .prog-tag {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 2px solid var(--accent);
+      padding: 4px 7px;
+      border-radius: 0 4px 4px 0;
+      line-height: 1.35;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 2px;
+    }
+
+    .watch-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      transition: background 0.15s ease;
+    }
+
+    .watch-link:hover {
+      background: var(--accent-soft);
+    }
+
+    .card-icon-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-family: var(--vault-font);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 38px 16px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.66);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 480px;
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-label {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .fetch-hint {
+      font-size: 0.68rem;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--accent);
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      color: var(--text-main);
+      font-family: var(--vault-font);
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    .chip-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .select-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-family: var(--vault-font);
+      font-size: 0.73rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .select-chip:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .select-chip.selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .inline-add {
+      display: flex;
+      gap: 5px;
+      margin-top: 3px;
+    }
+
+    .series-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .series-numbers {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .num-input {
+      width: 58px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 5px 7px;
+      color: var(--text-main);
+      font-family: var(--vault-font);
+      font-size: 0.8rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .num-input:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 500px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="vault-wrap">
+    <!-- Top Header -->
+    <div class="vault-header">
+      <div class="title-group">
+        <div class="vault-title">Tutorial Vault</div>
+        <div class="vault-stats" id="vaultStats">0 videos</div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" id="openAddBtn">+ Add Tutorial</button>
+        <button class="btn" id="toggleStyleBtn" title="Customize look">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+          </svg>
+          <span>Style</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Style Drawer -->
+    <div class="custom-panel" id="stylePanel">
+      <div class="custom-row">
+        <span>Theme Accent</span>
+        <div class="swatch-list" id="accentSwatches"></div>
+      </div>
+
+      <div class="custom-row">
+        <span>Font Style</span>
+        <div class="segmented" id="fontSeg">
+          <button data-font="sans" class="active">Sans</button>
+          <button data-font="serif">Serif</button>
+          <button data-font="mono">Mono</button>
+          <button data-font="round">Rounded</button>
+        </div>
+      </div>
+
+      <div class="custom-row">
+        <span>Card Size</span>
+        <div class="segmented" id="densitySeg">
+          <button data-density="comfortable" class="active">Standard Gallery</button>
+          <button data-density="compact">Compact Grid</button>
+        </div>
+      </div>
+
+      <div class="custom-row">
+        <span>Data Backup</span>
+        <div style="display:flex;gap:12px;">
+          <button class="text-link" id="exportBtn">Export JSON</button>
+          <button class="text-link" id="importBtn">Import JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="filter-bar">
+      <div class="filter-pills" id="statusFilters">
+        <button class="filter-chip active" data-status="all">All</button>
+        <button class="filter-chip" data-status="todo">To Watch</button>
+        <button class="filter-chip" data-status="progress">In Progress</button>
+        <button class="filter-chip" data-status="watched">Watched</button>
+      </div>
+
+      <div class="filter-inputs">
+        <select class="filter-select" id="catFilter" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+        </select>
+        <select class="filter-select" id="progFilter" aria-label="Filter by program">
+          <option value="all">All Programs</option>
+        </select>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search title, creator, series..." />
+      </div>
+    </div>
+
+    <!-- Cards Gallery -->
+    <div class="cards-grid" id="cardsGrid"></div>
+  </div>
+
+  <!-- Add / Edit Tutorial Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Add YouTube Tutorial</div>
+        <button class="btn" id="closeModalBtn">&#10005;</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="urlInput">
+          <span>YouTube Link</span>
+          <span class="fetch-hint" id="fetchHint">Paste link to auto-fill thumbnail &amp; title</span>
+        </label>
+        <input type="url" class="text-input" id="urlInput" placeholder="https://www.youtube.com/watch?v=..." />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="titleInput">Tutorial Title</label>
+        <input type="text" class="text-input" id="titleInput" placeholder="e.g., Modular Gothic Arches in Blender" />
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="creatorInput">Creator / Channel</label>
+          <input type="text" class="text-input" id="creatorInput" placeholder="e.g., Blender Guru" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="durationInput">Duration</label>
+          <input type="text" class="text-input" id="durationInput" placeholder="e.g., 24m or 1h 15m" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Category</label>
+        <div class="chip-selector" id="catChips"></div>
+        <div class="inline-add">
+          <input type="text" class="text-input" id="newCatInput" placeholder="Add custom category..." style="padding:5px 8px;font-size:0.75rem;" />
+          <button type="button" class="btn" id="addCatBtn" style="padding:4px 9px;">+ Add</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Programs Needed (Select all that apply)</label>
+        <div class="chip-selector" id="progChips"></div>
+        <div class="inline-add">
+          <input type="text" class="text-input" id="newProgInput" placeholder="Add custom program (e.g., Houdini)..." style="padding:5px 8px;font-size:0.75rem;" />
+          <button type="button" class="btn" id="addProgBtn" style="padding:4px 9px;">+ Add</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Format (Standalone or Series)</label>
+        <div class="series-box">
+          <div class="segmented" id="formatSeg" style="align-self:flex-start;">
+            <button type="button" data-fmt="standalone" class="active">Standalone Video</button>
+            <button type="button" data-fmt="series">Video Series (Part X of Y)</button>
+          </div>
+          <div id="seriesFields" style="display:none;flex-direction:column;gap:8px;">
+            <input type="text" class="text-input" id="seriesNameInput" placeholder="Series title (optional, e.g., Gothic Castle Workflow)" style="background:var(--bg-surface);" />
+            <div class="series-numbers">
+              <span>Part</span>
+              <input type="number" class="num-input" id="partNumInput" min="1" value="1" />
+              <span>of</span>
+              <input type="number" class="num-input" id="totalPartsInput" min="1" value="3" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="statusSelect">Status</label>
+          <select class="filter-select" id="statusSelect" style="width:100%;padding:7px 9px;">
+            <option value="todo">To Watch</option>
+            <option value="progress">In Progress</option>
+            <option value="watched">Watched</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="customThumbInput">Custom Preview Image (Optional)</label>
+          <input type="url" class="text-input" id="customThumbInput" placeholder="Auto-filled from YouTube" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="noteInput">Quick Takeaway / Timestamp Note (Optional)</label>
+        <input type="text" class="text-input" id="noteInput" placeholder="e.g., Array + Curve modifier trick at 08:40" />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="saveNextPartBtn" style="display:none;" title="Save this video and immediately open form for Part X+1">+ Save &amp; Add Next Part</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button type="button" class="btn" id="cancelModalBtn">Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveTutBtn">Save Tutorial</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "notion_calm_tutorial_vault_v1";
+
+    const PALETTE = [
+      { id: "lavender",  name: "Muted Lavender", hex: "#b4a7d6", soft: "rgba(180, 167, 214, 0.16)", bg: "rgba(180, 167, 214, 0.20)", fg: "#d6cdf0" },
+      { id: "mint",      name: "Pastel Mint",    hex: "#98d6c2", soft: "rgba(152, 214, 194, 0.16)", bg: "rgba(152, 214, 194, 0.20)", fg: "#bce8da" },
+      { id: "turquoise", name: "Soft Turquoise", hex: "#88ced6", soft: "rgba(136, 206, 214, 0.16)", bg: "rgba(136, 206, 214, 0.20)", fg: "#b5e3e8" },
+      { id: "sage",      name: "Soft Sage",      hex: "#9cc3a6", soft: "rgba(156, 195, 166, 0.16)", bg: "rgba(156, 195, 166, 0.20)", fg: "#bce0c5" },
+      { id: "rose",      name: "Dusty Rose",     hex: "#d8a2ad", soft: "rgba(216, 162, 173, 0.16)", bg: "rgba(216, 162, 173, 0.20)", fg: "#ecc2cb" },
+      { id: "oat",       name: "Warm Yellow",    hex: "#d6c29f", soft: "rgba(214, 194, 159, 0.16)", bg: "rgba(214, 194, 159, 0.22)", fg: "#ebdcb9" },
+      { id: "peach",     name: "Soft Peach",     hex: "#d9ad96", soft: "rgba(217, 173, 150, 0.16)", bg: "rgba(217, 173, 150, 0.20)", fg: "#ecc9b7" },
+      { id: "slate",     name: "Periwinkle",     hex: "#95b3d1", soft: "rgba(149, 179, 209, 0.16)", bg: "rgba(149, 179, 209, 0.20)", fg: "#bcd4eb" },
+      { id: "gray",      name: "Cloud Gray",     hex: "#b8bcc2", soft: "rgba(184, 188, 194, 0.16)", bg: "rgba(184, 188, 194, 0.20)", fg: "#d8dce0" }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { name: "3D Modeling", color: "lavender" },
+      { name: "Research", color: "turquoise" },
+      { name: "Prototyping", color: "mint" },
+      { name: "Texturing & Shading", color: "peach" },
+      { name: "Lighting & Render", color: "oat" },
+      { name: "Sculpting", color: "rose" }
+    ];
+
+    const DEFAULT_PROGRAMS = [
+      "Blender",
+      "ZBrush",
+      "Substance Painter",
+      "Unreal Engine",
+      "PureRef",
+      "Photoshop"
+    ];
+
+    let state = {
+      settings: {
+        accent: "lavender",
+        font: "sans",
+        density: "comfortable"
+      },
+      categories: [...DEFAULT_CATEGORIES],
+      programs: [...DEFAULT_PROGRAMS],
+      tutorials: [
+        {
+          id: "sample_1",
+          url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          videoId: "",
+          thumb: "",
+          title: "Modular Gothic Pointed Arches & Ribbed Vaults",
+          creator: "3D Architecture Lab",
+          duration: "28m",
+          category: "3D Modeling",
+          programs: ["Blender", "PureRef"],
+          isSeries: true,
+          seriesName: "Gothic Cathedral Kit",
+          partNum: 1,
+          totalParts: 4,
+          status: "todo",
+          note: "Sample card — click Edit or Delete anytime"
+        },
+        {
+          id: "sample_2",
+          url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          videoId: "",
+          thumb: "",
+          title: "Procedural Weathered Limestone & Moss Shader",
+          creator: "Nodecraft Studio",
+          duration: "42m",
+          category: "Texturing & Shading",
+          programs: ["Blender", "Substance Painter"],
+          isSeries: false,
+          seriesName: "",
+          partNum: 1,
+          totalParts: 1,
+          status: "watched",
+          note: "Ambient occlusion edge wear setup"
+        }
+      ]
+    };
+
+    let activeStatusFilter = "all";
+    let activeCatFilter = "all";
+    let activeProgFilter = "all";
+    let searchQuery = "";
+
+    let editingId = null;
+    let modalCategory = "3D Modeling";
+    let modalPrograms = [];
+    let modalIsSeries = false;
+    let lastFetchedUrl = "";
+
+    function makeId() {
+      return "tut_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            settings: { ...state.settings, ...(parsed.settings || {}) },
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_CATEGORIES],
+            programs: Array.isArray(parsed.programs) && parsed.programs.length ? parsed.programs : [...DEFAULT_PROGRAMS],
+            tutorials: Array.isArray(parsed.tutorials) ? parsed.tutorials : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return "";
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /[?&]v=([a-zA-Z0-9_-]{11})/
+      ];
+      for (const re of patterns) {
+        const match = url.match(re);
+        if (match && match[1]) return match[1];
+      }
+      return "";
+    }
+
+    function getThumbUrl(tut) {
+      if (tut.thumb && tut.thumb.trim()) return tut.thumb.trim();
+      const vid = tut.videoId || extractYouTubeId(tut.url);
+      if (vid) return `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
+      return "";
+    }
+
+    function parseMinutes(durStr) {
+      if (!durStr) return 0;
+      const s = durStr.toLowerCase().trim();
+      let mins = 0;
+      const hMatch = s.match(/(\d+(?:\.\d+)?)\s*h/);
+      const mMatch = s.match(/(\d+)\s*m/);
+      if (hMatch) mins += Math.round(parseFloat(hMatch[1]) * 60);
+      if (mMatch) mins += parseInt(mMatch[1], 10);
+      if (!hMatch && !mMatch) {
+        if (s.includes(":")) {
+          const parts = s.split(":").map(Number);
+          if (parts.length === 2 && !isNaN(parts[0])) mins += parts[0];
+          if (parts.length === 3 && !isNaN(parts[0])) mins += parts[0] * 60 + (parts[1] || 0);
+        } else if (!isNaN(Number(s))) {
+          mins += Number(s);
+        }
+      }
+      return mins;
+    }
+
+    function formatTotalDuration(totalMins) {
+      if (!totalMins) return "";
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      if (h > 0 && m > 0) return `${h}h ${m}m total`;
+      if (h > 0) return `${h}h total`;
+      return `${m}m total`;
+    }
+
+    function applyTheme() {
+      const acc = PALETTE.find(p => p.id === state.settings.accent) || PALETTE[0];
+      document.documentElement.style.setProperty("--accent", acc.hex);
+      document.documentElement.style.setProperty("--accent-soft", acc.soft);
+
+      const fontMap = {
+        sans: "var(--font-sans)",
+        serif: "var(--font-serif)",
+        mono: "var(--font-mono)",
+        round: "var(--font-round)"
+      };
+      document.documentElement.style.setProperty("--vault-font", fontMap[state.settings.font] || fontMap.sans);
+
+      document.querySelectorAll("#accentSwatches .swatch").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === acc.id);
+      });
+
+      document.querySelectorAll("#fontSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.font === state.settings.font);
+      });
+
+      document.querySelectorAll("#densitySeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.density === state.settings.density);
+      });
+
+      const grid = document.getElementById("cardsGrid");
+      grid.classList.toggle("is-compact", state.settings.density === "compact");
+    }
+
+    function populateFilterDropdowns() {
+      const catSel = document.getElementById("catFilter");
+      const usedCats = new Set(state.categories.map(c => c.name));
+      state.tutorials.forEach(t => { if (t.category) usedCats.add(t.category); });
+
+      catSel.innerHTML = `<option value="all">All Categories</option>` +
+        Array.from(usedCats).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      catSel.value = usedCats.has(activeCatFilter) ? activeCatFilter : "all";
+
+      const progSel = document.getElementById("progFilter");
+      const usedProgs = new Set(state.programs);
+      state.tutorials.forEach(t => (t.programs || []).forEach(p => usedProgs.add(p)));
+
+      progSel.innerHTML = `<option value="all">All Programs</option>` +
+        Array.from(usedProgs).map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+      progSel.value = usedProgs.has(activeProgFilter) ? activeProgFilter : "all";
+    }
+
+    function getCategoryStyle(catName) {
+      const found = state.categories.find(c => c.name.toLowerCase() === (catName || "").toLowerCase());
+      const pal = PALETTE.find(p => p.id === (found ? found.color : "lavender")) || PALETTE[0];
+      return { bg: pal.bg, fg: pal.fg };
+    }
+
+    function renderVault() {
+      populateFilterDropdowns();
+
+      const totalCount = state.tutorials.length;
+      const watchedCount = state.tutorials.filter(t => t.status === "watched").length;
+      const totalMins = state.tutorials.reduce((sum, t) => sum + parseMinutes(t.duration), 0);
+      const durText = formatTotalDuration(totalMins);
+
+      document.getElementById("vaultStats").textContent =
+        `${watchedCount}/${totalCount} watched${durText ? ` • ${durText}` : ""}`;
+
+      const filtered = state.tutorials.filter(t => {
+        if (activeStatusFilter !== "all" && t.status !== activeStatusFilter) return false;
+        if (activeCatFilter !== "all" && t.category !== activeCatFilter) return false;
+        if (activeProgFilter !== "all" && !(t.programs || []).includes(activeProgFilter)) return false;
+        if (searchQuery) {
+          const hay = [
+            t.title,
+            t.creator,
+            t.category,
+            t.seriesName,
+            t.note,
+            ...(t.programs || [])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("cardsGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div>No tutorials match this view yet.</div>
+            <button class="btn btn-primary" id="emptyAddBtn">+ Add a YouTube Tutorial</button>
+          </div>
+        `;
+        document.getElementById("emptyAddBtn").addEventListener("click", () => openModal());
+        return;
+      }
+
+      grid.innerHTML = filtered.map(tut => {
+        const thumbUrl = getThumbUrl(tut);
+        const catStyle = getCategoryStyle(tut.category);
+        const statusMap = {
+          todo: { label: "To Watch", cls: "" },
+          progress: { label: "In Progress", cls: "progress" },
+          watched: { label: "Watched ✓", cls: "watched" }
+        };
+        const st = statusMap[tut.status] || statusMap.todo;
+
+        const seriesHtml = tut.isSeries
+          ? `<span class="series-badge is-series">Part ${tut.partNum || 1} of ${tut.totalParts || "?"}</span>`
+          : `<span class="series-badge">Standalone</span>`;
+
+        const progsHtml = (tut.programs || []).map(p =>
+          `<span class="prog-tag">${escapeHtml(p)}</span>`
+        ).join("");
+
+        const videoHref = tut.url ? escapeHtml(tut.url) : "#";
+
+        return `
+          <article class="tut-card ${tut.status === "watched" ? "is-watched" : ""}" data-id="${tut.id}">
+            <div style="position:relative;">
+              <button type="button" class="status-badge ${st.cls}" data-action="cycle-status" data-id="${tut.id}" title="Click to change watch status">${st.label}</button>
+              <a class="thumb-box" href="${videoHref}" target="_blank" rel="noopener noreferrer" title="Open video on YouTube">
+                ${thumbUrl
+                  ? `<img class="thumb-img" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(tut.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                     <div class="thumb-placeholder" style="display:none;"><span>▶ YouTube Tutorial</span></div>`
+                  : `<div class="thumb-placeholder"><span>▶ YouTube Tutorial</span></div>`
+                }
+                ${tut.duration ? `<span class="duration-badge">${escapeHtml(tut.duration)}</span>` : ""}
+              </a>
+            </div>
+
+            <div class="card-body">
+              <div class="card-top-meta">
+                <span class="cat-pill" style="background:${catStyle.bg};color:${catStyle.fg};">${escapeHtml(tut.category || "General")}</span>
+                ${seriesHtml}
+              </div>
+
+              <div class="card-title" title="${escapeHtml(tut.title)}">${escapeHtml(tut.title || "Untitled Tutorial")}</div>
+
+              ${tut.creator ? `<div class="card-creator">by <strong>${escapeHtml(tut.creator)}</strong></div>` : ""}
+              ${tut.isSeries && tut.seriesName ? `<div class="series-sub">Series: ${escapeHtml(tut.seriesName)}</div>` : ""}
+              ${tut.note ? `<div class="card-note">${escapeHtml(tut.note)}</div>` : ""}
+
+              ${progsHtml ? `<div class="programs-row">${progsHtml}</div>` : ""}
+
+              <div class="card-footer">
+                <a class="watch-link" href="${videoHref}" target="_blank" rel="noopener noreferrer">Watch ↗</a>
+                <div class="card-icon-actions">
+                  <button type="button" class="mini-icon-btn" data-action="edit" data-id="${tut.id}">Edit</button>
+                  <button type="button" class="mini-icon-btn" data-action="delete" data-id="${tut.id}" title="Delete">&#10005;</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-action='cycle-status']").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const tut = state.tutorials.find(x => x.id === btn.dataset.id);
+          if (!tut) return;
+          const order = ["todo", "progress", "watched"];
+          tut.status = order[(order.indexOf(tut.status) + 1) % order.length];
+          saveState();
+          renderVault();
+        });
+      });
+
+      grid.querySelectorAll("[data-action='edit']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tut = state.tutorials.find(x => x.id === btn.dataset.id);
+          if (tut) openModal(tut);
+        });
+      });
+
+      grid.querySelectorAll("[data-action='delete']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tutorials = state.tutorials.filter(x => x.id !== btn.dataset.id);
+          saveState();
+          renderVault();
+        });
+      });
+    }
+
+    function renderModalChips() {
+      const catContainer = document.getElementById("catChips");
+      catContainer.innerHTML = state.categories.map(c =>
+        `<button type="button" class="select-chip ${c.name === modalCategory ? "selected" : ""}" data-cat="${escapeHtml(c.name)}">${escapeHtml(c.name)}</button>`
+      ).join("");
+      catContainer.querySelectorAll(".select-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          modalCategory = btn.dataset.cat;
+          renderModalChips();
+        });
+      });
+
+      const progContainer = document.getElementById("progChips");
+      progContainer.innerHTML = state.programs.map(p =>
+        `<button type="button" class="select-chip ${modalPrograms.includes(p) ? "selected" : ""}" data-prog="${escapeHtml(p)}">${escapeHtml(p)}</button>`
+      ).join("");
+      progContainer.querySelectorAll(".select-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = btn.dataset.prog;
+          if (modalPrograms.includes(p)) {
+            modalPrograms = modalPrograms.filter(x => x !== p);
+          } else {
+            modalPrograms.push(p);
+          }
+          renderModalChips();
+        });
+      });
+    }
+
+    function setFormatUI(isSeries) {
+      modalIsSeries = isSeries;
+      document.querySelectorAll("#formatSeg button").forEach(btn => {
+        btn.classList.toggle("active", (btn.dataset.fmt === "series") === isSeries);
+      });
+      document.getElementById("seriesFields").style.display = isSeries ? "flex" : "none";
+      document.getElementById("saveNextPartBtn").style.display = isSeries ? "inline-flex" : "none";
+    }
+
+    async function autoFetchYouTubeMeta(url) {
+      const vid = extractYouTubeId(url);
+      if (!vid || url === lastFetchedUrl) return;
+      lastFetchedUrl = url;
+
+      const hint = document.getElementById("fetchHint");
+      const thumbInput = document.getElementById("customThumbInput");
+      if (!thumbInput.value) {
+        thumbInput.placeholder = `Auto: i.ytimg.com/vi/${vid}/hqdefault.jpg`;
+      }
+
+      hint.textContent = "Fetching video title & creator...";
+      try {
+        const res = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${vid}`);
+        if (res.ok) {
+          const data = await res.json();
+          const titleEl = document.getElementById("titleInput");
+          const creatorEl = document.getElementById("creatorInput");
+          if (data.title && !titleEl.value.trim()) titleEl.value = data.title;
+          if (data.author_name && !creatorEl.value.trim()) creatorEl.value = data.author_name;
+          hint.textContent = "Thumbnail & info loaded ✓";
+          return;
+        }
+      } catch (e) {}
+      hint.textContent = "Thumbnail ready ✓";
+    }
+
+    function openModal(tut = null, presetSeries = null) {
+      editingId = tut ? tut.id : null;
+      lastFetchedUrl = tut ? tut.url : "";
+      document.getElementById("modalTitle").textContent = tut ? "Edit Tutorial" : "Add YouTube Tutorial";
+      document.getElementById("fetchHint").textContent = "Paste link to auto-fill thumbnail & title";
+
+      if (tut) {
+        document.getElementById("urlInput").value = tut.url || "";
+        document.getElementById("titleInput").value = tut.title || "";
+        document.getElementById("creatorInput").value = tut.creator || "";
+        document.getElementById("durationInput").value = tut.duration || "";
+        document.getElementById("customThumbInput").value = tut.thumb || "";
+        document.getElementById("statusSelect").value = tut.status || "todo";
+        document.getElementById("noteInput").value = tut.note || "";
+        modalCategory = tut.category || state.categories[0].name;
+        modalPrograms = [...(tut.programs || [])];
+        setFormatUI(Boolean(tut.isSeries));
+        document.getElementById("seriesNameInput").value = tut.seriesName || "";
+        document.getElementById("partNumInput").value = tut.partNum || 1;
+        document.getElementById("totalPartsInput").value = tut.totalParts || 2;
+      } else if (presetSeries) {
+        document.getElementById("urlInput").value = "";
+        document.getElementById("titleInput").value = "";
+        document.getElementById("creatorInput").value = presetSeries.creator || "";
+        document.getElementById("durationInput").value = "";
+        document.getElementById("customThumbInput").value = "";
+        document.getElementById("statusSelect").value = "todo";
+        document.getElementById("noteInput").value = "";
+        modalCategory = presetSeries.category || state.categories[0].name;
+        modalPrograms = [...(presetSeries.programs || [])];
+        setFormatUI(true);
+        document.getElementById("seriesNameInput").value = presetSeries.seriesName || "";
+        document.getElementById("partNumInput").value = presetSeries.nextPart || 2;
+        document.getElementById("totalPartsInput").value = presetSeries.totalParts || 3;
+      } else {
+        document.getElementById("urlInput").value = "";
+        document.getElementById("titleInput").value = "";
+        document.getElementById("creatorInput").value = "";
+        document.getElementById("durationInput").value = "";
+        document.getElementById("customThumbInput").value = "";
+        document.getElementById("statusSelect").value = "todo";
+        document.getElementById("noteInput").value = "";
+        modalCategory = state.categories[0].name;
+        modalPrograms = [];
+        setFormatUI(false);
+        document.getElementById("seriesNameInput").value = "";
+        document.getElementById("partNumInput").value = 1;
+        document.getElementById("totalPartsInput").value = 3;
+      }
+
+      renderModalChips();
+      document.getElementById("modalBackdrop").classList.add("open");
+      setTimeout(() => document.getElementById("urlInput").focus(), 40);
+    }
+
+    function saveTutorial(addNextAfter = false) {
+      const url = document.getElementById("urlInput").value.trim();
+      const title = document.getElementById("titleInput").value.trim() || "Untitled Tutorial";
+      const creator = document.getElementById("creatorInput").value.trim();
+      const duration = document.getElementById("durationInput").value.trim();
+      const thumb = document.getElementById("customThumbInput").value.trim();
+      const status = document.getElementById("statusSelect").value;
+      const note = document.getElementById("noteInput").value.trim();
+      const videoId = extractYouTubeId(url);
+
+      const partNum = Math.max(1, parseInt(document.getElementById("partNumInput").value, 10) || 1);
+      const totalParts = Math.max(partNum, parseInt(document.getElementById("totalPartsInput").value, 10) || partNum);
+      const seriesName = document.getElementById("seriesNameInput").value.trim();
+
+      const item = {
+        id: editingId || makeId(),
+        url,
+        videoId,
+        thumb,
+        title,
+        creator,
+        duration,
+        category: modalCategory,
+        programs: [...modalPrograms],
+        isSeries: modalIsSeries,
+        seriesName: modalIsSeries ? seriesName : "",
+        partNum: modalIsSeries ? partNum : 1,
+        totalParts: modalIsSeries ? totalParts : 1,
+        status,
+        note
+      };
+
+      if (editingId) {
+        const idx = state.tutorials.findIndex(t => t.id === editingId);
+        if (idx !== -1) state.tutorials[idx] = item;
+      } else {
+        state.tutorials.unshift(item);
+      }
+
+      saveState();
+      renderVault();
+
+      if (addNextAfter && modalIsSeries) {
+        openModal(null, {
+          creator,
+          category: modalCategory,
+          programs: [...modalPrograms],
+          seriesName,
+          nextPart: partNum + 1,
+          totalParts: Math.max(totalParts, partNum + 1)
+        });
+      } else {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      }
+    }
+
+    function init() {
+      // Accent swatches
+      const swatchContainer = document.getElementById("accentSwatches");
+      swatchContainer.innerHTML = PALETTE.map(p =>
+        `<div class="swatch" data-id="${p.id}" title="${p.name}" style="background:${p.hex};"></div>`
+      ).join("");
+      swatchContainer.querySelectorAll(".swatch").forEach(el => {
+        el.addEventListener("click", () => {
+          state.settings.accent = el.dataset.id;
+          saveState();
+          applyTheme();
+        });
+      });
+
+      document.getElementById("toggleStyleBtn").addEventListener("click", () => {
+        document.getElementById("stylePanel").classList.toggle("open");
+        document.getElementById("toggleStyleBtn").classList.toggle("active");
+      });
+
+      document.querySelectorAll("#fontSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.font = btn.dataset.font;
+          saveState();
+          applyTheme();
+        });
+      });
+
+      document.querySelectorAll("#densitySeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.density = btn.dataset.density;
+          saveState();
+          applyTheme();
+        });
+      });
+
+      // Filters & Search
+      document.querySelectorAll("#statusFilters .filter-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeStatusFilter = btn.dataset.status;
+          document.querySelectorAll("#statusFilters .filter-chip").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderVault();
+        });
+      });
+
+      document.getElementById("catFilter").addEventListener("change", e => {
+        activeCatFilter = e.target.value;
+        renderVault();
+      });
+
+      document.getElementById("progFilter").addEventListener("change", e => {
+        activeProgFilter = e.target.value;
+        renderVault();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderVault();
+      });
+
+      // Modal controls
+      document.getElementById("openAddBtn").addEventListener("click", () => openModal());
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      });
+      document.getElementById("cancelModalBtn").addEventListener("click", () => {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      });
+      document.getElementById("modalBackdrop").addEventListener("click", e => {
+        if (e.target.id === "modalBackdrop") {
+          document.getElementById("modalBackdrop").classList.remove("open");
+        }
+      });
+
+      document.getElementById("urlInput").addEventListener("input", e => {
+        autoFetchYouTubeMeta(e.target.value.trim());
+      });
+      document.getElementById("urlInput").addEventListener("paste", e => {
+        setTimeout(() => autoFetchYouTubeMeta(e.target.value.trim()), 20);
+      });
+
+      document.querySelectorAll("#formatSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setFormatUI(btn.dataset.fmt === "series");
+        });
+      });
+
+      document.getElementById("addCatBtn").addEventListener("click", () => {
+        const input = document.getElementById("newCatInput");
+        const val = input.value.trim();
+        if (!val) return;
+        if (!state.categories.some(c => c.name.toLowerCase() === val.toLowerCase())) {
+          const nextColor = PALETTE[state.categories.length % PALETTE.length].id;
+          state.categories.push({ name: val, color: nextColor });
+        }
+        modalCategory = val;
+        input.value = "";
+        saveState();
+        renderModalChips();
+      });
+
+      document.getElementById("addProgBtn").addEventListener("click", () => {
+        const input = document.getElementById("newProgInput");
+        const val = input.value.trim();
+        if (!val) return;
+        if (!state.programs.some(p => p.toLowerCase() === val.toLowerCase())) {
+          state.programs.push(val);
+        }
+        if (!modalPrograms.includes(val)) modalPrograms.push(val);
+        input.value = "";
+        saveState();
+        renderModalChips();
+      });
+
+      document.getElementById("saveTutBtn").addEventListener("click", () => saveTutorial(false));
+      document.getElementById("saveNextPartBtn").addEventListener("click", () => saveTutorial(true));
+
+      // Backup Export / Import
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "notion-tutorial-vault-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("importBtn").addEventListener("click", () => {
+        document.getElementById("importFile").click();
+      });
+      document.getElementById("importFile").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && Array.isArray(imported.tutorials)) {
+              state = imported;
+              saveState();
+              applyTheme();
+              renderVault();
+            }
+          } catch (err) {}
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    loadState();
+    init();
+    applyTheme();
+    renderVault();
+  </script>
+</body>
+</html>
