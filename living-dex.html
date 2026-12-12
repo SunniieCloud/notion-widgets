@@ -283,4 +283,1493 @@
     .segmented button {
       background: transparent;
       border: none;
-      color: var
+      color: var(--text-muted);
+      font-family: var(--tracker-font);
+      font-size: 0.73rem;
+      padding: 3.5px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--bg-surface);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .text-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: var(--tracker-font);
+      font-size: 0.74rem;
+    }
+
+    .text-link:hover {
+      color: var(--accent);
+    }
+
+    /* Filter & Search Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: var(--tracker-font);
+      font-size: 0.73rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .filter-chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .filter-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-select, .search-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--tracker-font);
+      font-size: 0.75rem;
+      padding: 5px 9px;
+      outline: none;
+    }
+
+    .search-input {
+      width: 195px;
+    }
+
+    .filter-select:focus, .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Main Pokédex Grid */
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .dex-grid.is-compact {
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .poke-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .poke-card:hover {
+      border-color: var(--border-strong);
+      background: #232327;
+    }
+
+    .poke-card.is-caught {
+      border-color: rgba(152, 214, 194, 0.34);
+      background: linear-gradient(180deg, rgba(152, 214, 194, 0.06) 0%, var(--bg-surface) 100%);
+    }
+
+    .poke-card.is-shiny {
+      box-shadow: inset 0 0 0 1px rgba(232, 201, 122, 0.25);
+    }
+
+    .poke-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .dex-num {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
+    .gen-badge {
+      font-size: 0.63rem;
+      font-weight: 600;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gen-badge.bank-prio {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .sprite-wrap {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .dex-grid.is-compact .sprite-wrap {
+      height: 44px;
+    }
+
+    .poke-sprite {
+      width: 54px;
+      height: 54px;
+      image-rendering: pixelated;
+      object-fit: contain;
+      filter: grayscale(0.75) opacity(0.55);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .poke-card.is-caught .poke-sprite,
+    .poke-card.is-shiny .poke-sprite {
+      filter: none;
+    }
+
+    .poke-card:hover .poke-sprite {
+      transform: scale(1.06);
+    }
+
+    .sprite-fallback {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .poke-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poke-sub {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: -4px;
+    }
+
+    .poke-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-top: auto;
+    }
+
+    .toggle-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 4px 6px;
+      font-family: var(--tracker-font);
+      font-size: 0.71rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.13s ease;
+    }
+
+    .toggle-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .toggle-pill.caught-on {
+      background: var(--caught-soft);
+      border-color: var(--caught);
+      color: var(--caught);
+      font-weight: 600;
+    }
+
+    .toggle-pill.shiny-on {
+      background: var(--shiny-soft);
+      border-color: var(--shiny);
+      color: var(--shiny);
+      font-weight: 600;
+    }
+
+    .unown-inline-bar {
+      display: flex;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .unown-inline-btn {
+      flex: 1;
+      background: var(--accent-soft);
+      border: 1px solid rgba(180, 167, 214, 0.35);
+      color: var(--accent);
+      border-radius: 5px;
+      padding: 3.5px 6px;
+      font-family: var(--tracker-font);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .unown-inline-btn:hover {
+      background: var(--accent);
+      color: #191919;
+    }
+
+    /* Inline Expanded 28-Form Drawer inside Main Grid */
+    .inline-forms-panel {
+      grid-column: 1 / -1;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inline-forms-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Dedicated Icognito (28) Workspace */
+    .icognito-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .speller-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .speller-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .speller-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      width: 250px;
+      outline: none;
+      text-transform: uppercase;
+    }
+
+    .speller-input:focus {
+      border-color: var(--accent);
+    }
+
+    .speller-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      min-height: 52px;
+    }
+
+    .speller-tile {
+      width: 46px;
+      height: 54px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+    }
+
+    .speller-tile.owned {
+      border-color: var(--caught);
+      background: var(--caught-soft);
+      color: var(--caught);
+    }
+
+    .speller-tile.missing {
+      border-color: rgba(216, 162, 173, 0.45);
+      color: #d8a2ad;
+    }
+
+    .speller-space {
+      width: 14px;
+    }
+
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 9px;
+    }
+
+    .form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .form-card:hover {
+      border-color: var(--border-strong);
+      background: #232327;
+    }
+
+    .form-card.is-caught {
+      border-color: rgba(152, 214, 194, 0.36);
+      background: linear-gradient(180deg, rgba(152, 214, 194, 0.07) 0%, var(--bg-surface) 100%);
+    }
+
+    .form-card.is-shiny {
+      box-shadow: inset 0 0 0 1px rgba(232, 201, 122, 0.28);
+    }
+
+    .form-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    .form-gen-tag {
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    .form-gen-tag.gen3 {
+      color: #9cc3a6;
+      background: rgba(156, 195, 166, 0.16);
+    }
+
+    .rune-box {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .form-card.is-caught .rune-box {
+      color: var(--text-main);
+    }
+
+    .form-card.is-shiny .rune-box {
+      color: var(--shiny);
+    }
+
+    .form-card:hover .rune-box {
+      transform: scale(1.06);
+    }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    /* Pagination & Empty */
+    .pager-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .pager-bar.visible {
+      display: flex;
+    }
+
+    .pager-info {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .search-input, .speller-input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tracker-wrap">
+    <div class="sticky-top">
+      <!-- Header -->
+      <div class="tracker-header">
+        <div class="title-group">
+          <div class="tracker-title" id="appTitle">Living Dex &amp; Icognito Tracker</div>
+          <span class="deadline-badge" id="deadlineBadge">Bank Closure: Feb 26, 2027</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn" id="langToggleBtn" title="Sprache wechseln / Switch language">DE / EN</button>
+          <button class="btn" id="toggleStyleBtn" title="Customize theme & layout">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+            </svg>
+            <span id="styleBtnLabel">Style</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Bars -->
+      <div class="summary-strip">
+        <div class="summary-card">
+          <div class="summary-top">
+            <span class="summary-label" id="bankLabel">Bank Priority (Gen 1–7)</span>
+            <span class="summary-val" id="bankVal">0 / 807</span>
+          </div>
+          <div class="summary-bar">
+            <div class="bar-fill" id="bankBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-top">
+            <span class="summary-label" id="natLabel">National Living Dex (Gen 1–9)</span>
+            <span class="summary-val" id="natVal">0 / 1025 • ★ 0</span>
+          </div>
+          <div class="summary-bar">
+            <div class="bar-fill" id="natBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="summary-card clickable" id="jumpIcognitoCard" title="Jump to all 28 Icognito forms (A–Z, !, ?)">
+          <div class="summary-top">
+            <span class="summary-label" id="unownLabel">Icognito Formen (A–Z, !, ?)</span>
+            <span class="summary-val" id="unownVal">0 / 28 • ★ 0</span>
+          </div>
+          <div class="summary-bar">
+            <div class="bar-fill" id="unownBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Style & Backup Drawer -->
+      <div class="drawer-panel" id="stylePanel">
+        <div class="custom-row">
+          <span id="accentLabel">Theme Accent</span>
+          <div class="swatch-list" id="accentSwatches"></div>
+        </div>
+
+        <div class="custom-row">
+          <span id="fontLabel">Font Style</span>
+          <div class="segmented" id="fontSeg">
+            <button data-font="sans" class="active">Sans</button>
+            <button data-font="serif">Serif</button>
+            <button data-font="mono">Mono</button>
+            <button data-font="round">Rounded</button>
+          </div>
+        </div>
+
+        <div class="custom-row">
+          <span id="densityLabel">Card Density &amp; Sprites</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div class="segmented" id="densitySeg">
+              <button data-density="normal" class="active">Standard</button>
+              <button data-density="compact">Compact</button>
+            </div>
+            <div class="segmented" id="spriteSeg">
+              <button data-sprites="true" class="active">Sprites On</button>
+              <button data-sprites="false">Minimal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-row">
+          <span id="pageLabel">Pokémon Per Page</span>
+          <div class="segmented" id="pageSizeSeg">
+            <button data-pagesize="24">24 / page</button>
+            <button data-pagesize="50" class="active">50 / page</button>
+            <button data-pagesize="100">100 / page</button>
+            <button data-pagesize="0">All (1025)</button>
+          </div>
+        </div>
+
+        <div class="custom-row">
+          <span id="backupLabel">Data Backup</span>
+          <div style="display:flex;gap:12px;">
+            <button class="text-link" id="exportBtn">Export JSON</button>
+            <button class="text-link" id="importBtn">Import JSON</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="filter-bar">
+        <div class="filter-pills" id="mainTabs">
+          <button class="filter-chip active" data-tab="all" id="tabAll">All (1,025)</button>
+          <button class="filter-chip" data-tab="icognito" id="tabIcognito">Icognito (28)</button>
+          <button class="filter-chip" data-tab="bank" id="tabBank">Bank Gen 1–7</button>
+          <button class="filter-chip" data-tab="missing" id="tabMissing">Missing</button>
+          <button class="filter-chip" data-tab="caught" id="tabCaught">Caught ✓</button>
+          <button class="filter-chip" data-tab="shiny" id="tabShiny">Shiny ★</button>
+        </div>
+
+        <div class="filter-controls-right">
+          <select class="filter-select" id="genSelect" aria-label="Generation filter">
+            <option value="0">All Generations (1–9)</option>
+            <option value="1">Gen 1 • Kanto (#0001–#0151)</option>
+            <option value="2">Gen 2 • Johto (#0152–#0251)</option>
+            <option value="3">Gen 3 • Hoenn (#0252–#0386)</option>
+            <option value="4">Gen 4 • Sinnoh (#0387–#0493)</option>
+            <option value="5">Gen 5 • Unova (#0494–#0649)</option>
+            <option value="6">Gen 6 • Kalos (#0650–#0721)</option>
+            <option value="7">Gen 7 • Alola (#0722–#0807)</option>
+            <option value="8">Gen 8 • Galar &amp; Hisui (#0808–#0905)</option>
+            <option value="9">Gen 9 • Paldea (#0906–#1025)</option>
+          </select>
+
+          <input type="text" class="search-input" id="searchInput" placeholder="Search #0201, Icognito, Name..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="trackerContent"></div>
+
+    <!-- Pagination -->
+    <div class="pager-bar" id="pagerBar">
+      <button type="button" class="btn" id="prevPageBtn">&#8249; Prev</button>
+      <span class="pager-info" id="pagerInfo">Page 1 of 1</span>
+      <button type="button" class="btn" id="nextPageBtn">Next &#8250;</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "notion_living_dex_icognito_28_v1";
+    const NAMES_CACHE_KEY = "pokemon_species_names_de_en_v1";
+
+    const PALETTE = [
+      { id: "lavender",  name: "Muted Lavender", hex: "#b4a7d6", soft: "rgba(180, 167, 214, 0.16)" },
+      { id: "mint",      name: "Pastel Mint",    hex: "#98d6c2", soft: "rgba(152, 214, 194, 0.16)" },
+      { id: "turquoise", name: "Soft Turquoise", hex: "#88ced6", soft: "rgba(136, 206, 214, 0.16)" },
+      { id: "sage",      name: "Soft Sage",      hex: "#9cc3a6", soft: "rgba(156, 195, 166, 0.16)" },
+      { id: "rose",      name: "Dusty Rose",     hex: "#d8a2ad", soft: "rgba(216, 162, 173, 0.16)" },
+      { id: "oat",       name: "Warm Yellow",    hex: "#d6c29f", soft: "rgba(214, 194, 159, 0.16)" },
+      { id: "peach",     name: "Soft Peach",     hex: "#d9ad96", soft: "rgba(217, 173, 150, 0.16)" },
+      { id: "slate",     name: "Periwinkle",     hex: "#95b3d1", soft: "rgba(149, 179, 209, 0.16)" },
+      { id: "gray",      name: "Cloud Gray",     hex: "#b8bcc2", soft: "rgba(184, 188, 194, 0.16)" }
+    ];
+
+    const GEN_RANGES = [
+      { gen: 1, start: 1,   end: 151,  name: "Kanto", bank: true },
+      { gen: 2, start: 152, end: 251,  name: "Johto", bank: true },
+      { gen: 3, start: 252, end: 386,  name: "Hoenn", bank: true },
+      { gen: 4, start: 387, end: 493,  name: "Sinnoh", bank: true },
+      { gen: 5, start: 494, end: 649,  name: "Unova", bank: true },
+      { gen: 6, start: 650, end: 721,  name: "Kalos", bank: true },
+      { gen: 7, start: 722, end: 807,  name: "Alola", bank: true },
+      { gen: 8, start: 808, end: 905,  name: "Galar / Hisui", bank: false },
+      { gen: 9, start: 906, end: 1025, name: "Paldea", bank: false }
+    ];
+
+    // All 28 Icognito / Unown Forms: A-Z (Gen 2) + ! and ? (Gen 3)
+    const UNOWN_FORMS = [
+      { id: "A", label: "A", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "B", label: "B", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "C", label: "C", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "D", label: "D", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "E", label: "E", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "F", label: "F", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "G", label: "G", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "H", label: "H", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "I", label: "I", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "J", label: "J", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "K", label: "K", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "L", label: "L", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "M", label: "M", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "N", label: "N", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "O", label: "O", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "P", label: "P", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "Q", label: "Q", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "R", label: "R", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "S", label: "S", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "T", label: "T", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "U", label: "U", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "V", label: "V", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "W", label: "W", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "X", label: "X", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "Y", label: "Y", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "Z", label: "Z", gen: 2, origin: "Gen 2 • Alph" },
+      { id: "!", label: "!", gen: 3, origin: "Gen 3 • Tanoby / Solaceon" },
+      { id: "?", label: "?", gen: 3, origin: "Gen 3 • Tanoby / Solaceon" }
+    ];
+
+    // Custom Geometric Unown / Icognito Rune SVG Paths (48x48 viewBox)
+    const UNOWN_SVG_PATHS = {
+      "A": `<path d="M24 8 L13 38 M24 8 L35 38 M17 28 H31" /><circle cx="24" cy="21" r="5.5"/><circle cx="24" cy="21" r="1.8" fill="currentColor" stroke="none"/>`,
+      "B": `<path d="M16 9 V39 M16 9 H27 C32 9 32 22 25 22 H16 M16 22 H28 C34 22 34 39 27 39 H16" /><circle cx="24" cy="15.5" r="4"/><circle cx="24" cy="15.5" r="1.4" fill="currentColor" stroke="none"/>`,
+      "C": `<path d="M33 13 C28 8 15 9 15 24 C15 39 28 40 33 35" /><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="2" fill="currentColor" stroke="none"/>`,
+      "D": `<path d="M16 9 V39 M16 9 C35 9 35 39 16 39" /><circle cx="24" cy="24" r="5.5"/><circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/>`,
+      "E": `<path d="M32 10 H16 V38 H32 M16 24 H29" /><circle cx="24" cy="24" r="5.2"/><circle cx="24" cy="24" r="1.7" fill="currentColor" stroke="none"/>`,
+      "F": `<path d="M32 10 H16 V39 M16 24 H29" /><circle cx="24" cy="17" r="5"/><circle cx="24" cy="17" r="1.7" fill="currentColor" stroke="none"/>`,
+      "G": `<path d="M33 14 C28 8 14 9 14 24 C14 39 28 40 34 33 V25 H26" /><circle cx="23" cy="24" r="5.5"/><circle cx="23" cy="24" r="1.8" fill="currentColor" stroke="none"/>`,
+      "H": `<path d="M15 9 V39 M33 9 V39 M15 24 H33" /><circle cx="24" cy="24" r="5.5"/><circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/>`,
+      "I": `<path d="M24 8 V17 M24 31 V40 M18 8 H30 M18 40 H30" /><circle cx="24" cy="24" r="6.5"/><circle cx="24" cy="24" r="2.1" fill="currentColor" stroke="none"/>`,
+      "J": `<path d="M28 9 V30 C28 38 16 39 15 31" /><circle cx="28" cy="16" r="5.2"/><circle cx="28" cy="16" r="1.7" fill="currentColor" stroke="none"/>`,
+      "K": `<path d="M16 9 V39 M33 10 L21 24 L33 38" /><circle cx="23" cy="24" r="5.2"/><circle cx="23" cy="24" r="1.7" fill="currentColor" stroke="none"/>`,
+      "L": `<path d="M17 9 V38 H33" /><circle cx="17" cy="22" r="5.5"/><circle cx="17" cy="22" r="1.8" fill="currentColor" stroke="none"/>`,
+      "M": `<path d="M12 38 V11 L24 25 L36 11 V38" /><circle cx="24" cy="16" r="5"/><circle cx="24" cy="16" r="1.7" fill="currentColor" stroke="none"/>`,
+      "N": `<path d="M14 38 V10 L34 38 V10" /><circle cx="24" cy="24" r="5.5"/><circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/>`,
+      "O": `<circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="2" fill="currentColor" stroke="none"/>`,
+      "P": `<path d="M16 39 V10 H27 C34 10 34 24 27 24 H16" /><circle cx="24" cy="17" r="5"/><circle cx="24" cy="17" r="1.7" fill="currentColor" stroke="none"/>`,
+      "Q": `<circle cx="23" cy="22" r="12"/><path d="M29 29 L36 38" /><circle cx="23" cy="22" r="5.5"/><circle cx="23" cy="22" r="1.8" fill="currentColor" stroke="none"/>`,
+      "R": `<path d="M16 39 V10 H26 C33 10 33 23 26 23 H16 M25 23 L33 39" /><circle cx="24" cy="16.5" r="4.8"/><circle cx="24" cy="16.5" r="1.6" fill="currentColor" stroke="none"/>`,
+      "S": `<path d="M32 13 C28 8 16 9 16 16 C16 23 32 24 32 32 C32 39 19 40 15 35" /><circle cx="24" cy="24" r="5.2"/><circle cx="24" cy="24" r="1.7" fill="currentColor" stroke="none"/>`,
+      "T": `<path d="M12 11 H36 M24 18 V39" /><circle cx="24" cy="12" r="5.5"/><circle cx="24" cy="12" r="1.8" fill="currentColor" stroke="none"/>`,
+      "U": `<path d="M15 10 V28 C15 39 33 39 33 28 V10" /><circle cx="24" cy="25" r="5.5"/><circle cx="24" cy="25" r="1.8" fill="currentColor" stroke="none"/>`,
+      "V": `<path d="M13 10 L24 38 L35 10" /><circle cx="24" cy="22" r="5.5"/><circle cx="24" cy="22" r="1.8" fill="currentColor" stroke="none"/>`,
+      "W": `<path d="M10 11 L17 37 L24 21 L31 37 L38 11" /><circle cx="24" cy="30" r="5"/><circle cx="24" cy="30" r="1.7" fill="currentColor" stroke="none"/>`,
+      "X": `<path d="M13 10 L35 38 M35 10 L13 38" /><circle cx="24" cy="24" r="5.5"/><circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/>`,
+      "Y": `<path d="M13 10 L24 23 L35 10 M24 23 V39" /><circle cx="24" cy="17" r="5"/><circle cx="24" cy="17" r="1.7" fill="currentColor" stroke="none"/>`,
+      "Z": `<path d="M14 11 H34 L14 37 H34" /><circle cx="24" cy="24" r="5.5"/><circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/>`,
+      "!": `<path d="M24 7 V25 M20 7 H28" /><circle cx="24" cy="34.5" r="6"/><circle cx="24" cy="34.5" r="2" fill="currentColor" stroke="none"/>`,
+      "?": `<path d="M17 15 C17 7 31 7 31 15 C31 20 24 21 24 26" /><circle cx="24" cy="35" r="6"/><circle cx="24" cy="35" r="2" fill="currentColor" stroke="none"/>`
+    };
+
+    function renderUnownSvg(char, size = 40) {
+      const inner = UNOWN_SVG_PATHS[char] || UNOWN_SVG_PATHS["?"];
+      return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+    }
+
+    // Built-in core names so #0201 Icognito / Unown & key species work offline immediately
+    const FALLBACK_NAMES = {
+      1:   { de: "Bisasam", en: "Bulbasaur" },
+      4:   { de: "Glumanda", en: "Charmander" },
+      7:   { de: "Schiggy", en: "Squirtle" },
+      25:  { de: "Pikachu", en: "Pikachu" },
+      133: { de: "Evoli", en: "Eevee" },
+      150: { de: "Mewtu", en: "Mewtwo" },
+      151: { de: "Mew", en: "Mew" },
+      201: { de: "Icognito", en: "Unown" },
+      249: { de: "Lugia", en: "Lugia" },
+      250: { de: "Ho-Oh", en: "Ho-Oh" },
+      251: { de: "Celebi", en: "Celebi" },
+      384: { de: "Rayquaza", en: "Rayquaza" },
+      386: { de: "Deoxys", en: "Deoxys" },
+      493: { de: "Arceus", en: "Arceus" },
+      649: { de: "Genesect", en: "Genesect" },
+      721: { de: "Volcanion", en: "Volcanion" },
+      807: { de: "Zeraora", en: "Zeraora" },
+      905: { de: "Cupidos", en: "Enamorus" },
+      1025:{ de: "Infamomo", en: "Pecharunt" }
+    };
+
+    let speciesNames = { ...FALLBACK_NAMES };
+
+    let state = {
+      settings: {
+        lang: "de",
+        accent: "lavender",
+        font: "sans",
+        density: "normal",
+        sprites: true,
+        pageSize: 50
+      },
+      caught: {},
+      shiny: {},
+      unownCaught: {},
+      unownShiny: {}
+    };
+
+    let activeTab = "all";
+    let genFilter = 0;
+    let searchQuery = "";
+    let currentPage = 1;
+    let unownInlineExpanded = false;
+    let unownSubFilter = "all";
+    let spellerWord = "JOHTO!?";
+
+    function loadState() {
+      try {
+        const cachedNames = localStorage.getItem(NAMES_CACHE_KEY);
+        if (cachedNames) {
+          const parsedNames = JSON.parse(cachedNames);
+          speciesNames = { ...FALLBACK_NAMES, ...parsedNames };
+        }
+      } catch (e) {}
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            settings: { ...state.settings, ...(parsed.settings || {}) },
+            caught: parsed.caught || {},
+            shiny: parsed.shiny || {},
+            unownCaught: parsed.unownCaught || {},
+            unownShiny: parsed.unownShiny || {}
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // Fetch all 1,025 official DE & EN Pokémon names once and cache in localStorage
+    async function ensureAllSpeciesNames() {
+      if (Object.keys(speciesNames).length >= 1025) return;
+      try {
+        const res = await fetch("https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv");
+        if (!res.ok) throw new Error("CSV fetch failed");
+        const csvText = await res.text();
+        const lines = csvText.split(/\r?\n/);
+        const map = {};
+        for (let i = 1; i < lines.length; i++) {
+          const line = lines[i];
+          if (!line) continue;
+          const parts = line.split(",");
+          const id = Number(parts[0]);
+          const langId = Number(parts[1]);
+          if (id >= 1 && id <= 1025 && (langId === 6 || langId === 9)) {
+            if (!map[id]) map[id] = {};
+            const cleanName = parts[2].replace(/^"|"$/g, "");
+            if (langId === 6) map[id].de = cleanName;
+            if (langId === 9) map[id].en = cleanName;
+          }
+        }
+        if (Object.keys(map).length >= 1000) {
+          speciesNames = { ...FALLBACK_NAMES, ...map };
+          try {
+            localStorage.setItem(NAMES_CACHE_KEY, JSON.stringify(speciesNames));
+          } catch (e) {}
+          render();
+        }
+      } catch (e) {
+        // Fallback to PokeAPI species endpoint if GitHub raw CSV is unreachable
+        try {
+          const res2 = await fetch("https://pokeapi.co/api/v2/pokemon-species?limit=1025");
+          const data = await res2.json();
+          if (data && Array.isArray(data.results)) {
+            data.results.forEach((item, idx) => {
+              const id = idx + 1;
+              if (!speciesNames[id]) {
+                const formatted = item.name
+                  .split("-")
+                  .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+                  .join(" ");
+                speciesNames[id] = { de: formatted, en: formatted };
+              }
+            });
+            render();
+          }
+        } catch (err) {}
+      }
+    }
+
+    function getGenInfo(id) {
+      for (const g of GEN_RANGES) {
+        if (id >= g.start && id <= g.end) return g;
+      }
+      return GEN_RANGES[0];
+    }
+
+    function formatDexId(id) {
+      return "#" + String(id).padStart(4, "0");
+    }
+
+    function getSpeciesDisplayName(id) {
+      const entry = speciesNames[id];
+      if (!entry) return `Pokémon ${formatDexId(id)}`;
+      return state.settings.lang === "de" ? (entry.de || entry.en) : (entry.en || entry.de);
+    }
+
+    function syncUnownTo201() {
+      const anyCaught = UNOWN_FORMS.some(f => !!state.unownCaught[f.id]);
+      const anyShiny = UNOWN_FORMS.some(f => !!state.unownShiny[f.id]);
+      if (anyCaught) state.caught[201] = true;
+      if (anyShiny) state.shiny[201] = true;
+    }
+
+    function applyTheme() {
+      const acc = PALETTE.find(p => p.id === state.settings.accent) || PALETTE[0];
+      document.documentElement.style.setProperty("--accent", acc.hex);
+      document.documentElement.style.setProperty("--accent-soft", acc.soft);
+
+      const fontMap = {
+        sans: "var(--font-sans)",
+        serif: "var(--font-serif)",
+        mono: "var(--font-mono)",
+        round: "var(--font-round)"
+      };
+      document.documentElement.style.setProperty("--tracker-font", fontMap[state.settings.font] || fontMap.sans);
+
+      const isDe = state.settings.lang === "de";
+      document.getElementById("langToggleBtn").textContent = isDe ? "DE • Deutsch" : "EN • English";
+      document.getElementById("appTitle").textContent = isDe ? "Living Dex & Icognito Tracker" : "Living Dex & Unown Tracker";
+      document.getElementById("deadlineBadge").textContent = isDe ? "Bank-Ende: 26. Feb. 2027" : "Bank Closure: Feb 26, 2027";
+      document.getElementById("bankLabel").textContent = isDe ? "Bank-Priorität (Gen 1–7)" : "Bank Priority (Gen 1–7)";
+      document.getElementById("natLabel").textContent = isDe ? "Nationaler Living Dex (Gen 1–9)" : "National Living Dex (Gen 1–9)";
+      document.getElementById("unownLabel").textContent = isDe ? "Icognito Formen (A–Z, !, ?)" : "Unown Forms (A–Z, !, ?)";
+      document.getElementById("tabAll").textContent = isDe ? "Alle (1.025)" : "All (1,025)";
+      document.getElementById("tabIcognito").textContent = isDe ? "Icognito (28)" : "Unown (28)";
+      document.getElementById("tabMissing").textContent = isDe ? "Fehlend" : "Missing";
+      document.getElementById("tabCaught").textContent = isDe ? "Gefangen ✓" : "Caught ✓";
+      document.getElementById("searchInput").placeholder = isDe ? "Suche #0201, Icognito, Name..." : "Search #0201, Unown, Name...";
+
+      document.querySelectorAll("#accentSwatches .swatch").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === acc.id);
+      });
+      document.querySelectorAll("#fontSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.font === state.settings.font);
+      });
+      document.querySelectorAll("#densitySeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.density === state.settings.density);
+      });
+      document.querySelectorAll("#spriteSeg button").forEach(btn => {
+        btn.classList.toggle("active", String(btn.dataset.sprites) === String(state.settings.sprites));
+      });
+      document.querySelectorAll("#pageSizeSeg button").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.pagesize) === Number(state.settings.pageSize));
+      });
+    }
+
+    function updateSummary() {
+      let bankCaught = 0;
+      let natCaught = 0;
+      let natShiny = 0;
+
+      for (let id = 1; id <= 1025; id++) {
+        if (state.caught[id]) {
+          natCaught++;
+          if (id <= 807) bankCaught++;
+        }
+        if (state.shiny[id]) natShiny++;
+      }
+
+      const unownNormalCount = UNOWN_FORMS.filter(f => !!state.unownCaught[f.id]).length;
+      const unownShinyCount = UNOWN_FORMS.filter(f => !!state.unownShiny[f.id]).length;
+
+      document.getElementById("bankVal").textContent = `${bankCaught} / 807`;
+      document.getElementById("bankBar").style.width = `${(bankCaught / 807) * 100}%`;
+
+      document.getElementById("natVal").textContent = `${natCaught} / 1025 • ★ ${natShiny}`;
+      document.getElementById("natBar").style.width = `${(natCaught / 1025) * 100}%`;
+
+      document.getElementById("unownVal").textContent = `${unownNormalCount} / 28 • ★ ${unownShinyCount}`;
+      document.getElementById("unownBar").style.width = `${(unownNormalCount / 28) * 100}%`;
+    }
+
+    function renderUnownFormCard(form) {
+      const isDe = state.settings.lang === "de";
+      const isCaught = !!state.unownCaught[form.id];
+      const isShiny = !!state.unownShiny[form.id];
+      const titlePrefix = isDe ? "Icognito" : "Unown";
+
+      return `
+        <div class="form-card ${isCaught ? "is-caught" : ""} ${isShiny ? "is-shiny" : ""}">
+          <div class="form-top">
+            <span class="form-gen-tag ${form.gen === 3 ? "gen3" : ""}">Gen ${form.gen}</span>
+            <span>#0201</span>
+          </div>
+          <div class="rune-box">${renderUnownSvg(form.id, 42)}</div>
+          <div class="form-label">${titlePrefix} ${form.label}</div>
+          <div class="form-actions">
+            <button type="button" class="toggle-pill ${isCaught ? "caught-on" : ""}" data-unown-caught="${form.id}" title="${isDe ? "Gefangen umschalten" : "Toggle Caught"}">
+              ${isCaught ? "✓" : "+"}
+            </button>
+            <button type="button" class="toggle-pill ${isShiny ? "shiny-on" : ""}" data-unown-shiny="${form.id}" title="${isDe ? "Shiny umschalten" : "Toggle Shiny"}">
+              ★
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIcognitoWorkspace() {
+      const isDe = state.settings.lang === "de";
+      const container = document.getElementById("trackerContent");
+      document.getElementById("pagerBar").classList.remove("visible");
+
+      const visibleForms = UNOWN_FORMS.filter(f => {
+        if (unownSubFilter === "gen2" && f.gen !== 2) return false;
+        if (unownSubFilter === "gen3" && f.gen !== 3) return false;
+        if (unownSubFilter === "missing" && state.unownCaught[f.id]) return false;
+        if (unownSubFilter === "caught" && !state.unownCaught[f.id]) return false;
+        if (unownSubFilter === "shiny" && !state.unownShiny[f.id]) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const label = `${isDe ? "icognito" : "unown"} ${f.id.toLowerCase()}`;
+          if (!label.includes(q) && !f.id.toLowerCase().includes(q) && !"0201".includes(q)) return false;
+        }
+        return true;
+      });
+
+      const chars = Array.from((spellerWord || "").toUpperCase());
+      const spellerHtml = chars.map(ch => {
+        if (ch === " ") return `<div class="speller-space"></div>`;
+        if (!UNOWN_SVG_PATHS[ch]) return "";
+        const owned = !!state.unownCaught[ch];
+        return `
+          <div class="speller-tile ${owned ? "owned" : "missing"}" title="${owned ? (isDe ? "Bereits gefangen" : "Already caught") : (isDe ? "Fehlt noch" : "Still missing")}">
+            ${renderUnownSvg(ch, 28)}
+            <span style="font-family:var(--font-mono);font-size:0.62rem;">${ch}</span>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="icognito-workspace">
+          <div class="speller-card">
+            <div class="speller-top">
+              <div>
+                <div style="font-size:0.84rem;font-weight:600;">${isDe ? "Icognito Wort-Check (inkl. ! und ?)" : "Unown Word Speller (incl. ! and ?)"}</div>
+                <div style="font-size:0.71rem;color:var(--text-muted);">${isDe ? "Grün = gefangen • Rosa = fehlt noch in deiner Sammlung" : "Green = caught • Rose = still missing from your collection"}</div>
+              </div>
+              <input type="text" class="speller-input" id="spellerInput" maxlength="24" value="${spellerWord.replace(/"/g, "&quot;")}" placeholder="JOHTO!?" />
+            </div>
+            <div class="speller-preview" id="spellerPreview">${spellerHtml}</div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div class="filter-pills" id="unownSubPills">
+              <button class="filter-chip ${unownSubFilter === "all" ? "active" : ""}" data-usub="all">${isDe ? "Alle (28)" : "All (28)"}</button>
+              <button class="filter-chip ${unownSubFilter === "gen2" ? "active" : ""}" data-usub="gen2">Gen 2: A–Z (26)</button>
+              <button class="filter-chip ${unownSubFilter === "gen3" ? "active" : ""}" data-usub="gen3">Gen 3: ! &amp; ? (2)</button>
+              <button class="filter-chip ${unownSubFilter === "missing" ? "active" : ""}" data-usub="missing">${isDe ? "Fehlend" : "Missing"}</button>
+              <button class="filter-chip ${unownSubFilter === "caught" ? "active" : ""}" data-usub="caught">${isDe ? "Gefangen ✓" : "Caught ✓"}</button>
+              <button class="filter-chip ${unownSubFilter === "shiny" ? "active" : ""}" data-usub="shiny">Shiny ★</button>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn" id="markAllUnownBtn">${isDe ? "Alle 28 abhaken" : "Catch All 28"}</button>
+            </div>
+          </div>
+
+          <div class="forms-grid">
+            ${visibleForms.map(renderUnownFormCard).join("")}
+          </div>
+        </div>
+      `;
+
+      const spellerInput = document.getElementById("spellerInput");
+      spellerInput.addEventListener("input", e => {
+        spellerWord = e.target.value;
+        const nextChars = Array.from((spellerWord || "").toUpperCase());
+        document.getElementById("spellerPreview").innerHTML = nextChars.map(ch => {
+          if (ch === " ") return `<div class="speller-space"></div>`;
+          if (!UNOWN_SVG_PATHS[ch]) return "";
+          const owned = !!state.unownCaught[ch];
+          return `
+            <div class="speller-tile ${owned ? "owned" : "missing"}">
+              ${renderUnownSvg(ch, 28)}
+              <span style="font-family:var(--font-mono);font-size:0.62rem;">${ch}</span>
+            </div>
+          `;
+        }).join("");
+      });
+
+      document.querySelectorAll("#unownSubPills .filter-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          unownSubFilter = btn.dataset.usub;
+          render();
+        });
+      });
+
+      document.getElementById("markAllUnownBtn").addEventListener("click", () => {
+        UNOWN_FORMS.forEach(f => { state.unownCaught[f.id] = true; });
+        syncUnownTo201();
+        saveState();
+        render();
+      });
+
+      bindUnownCardEvents(container);
+    }
+
+    function bindUnownCardEvents(root) {
+      root.querySelectorAll("[data-unown-caught]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const fid = btn.dataset.unownCaught;
+          state.unownCaught[fid] = !state.unownCaught[fid];
+          syncUnownTo201();
+          saveState();
+          render();
+        });
+      });
+
+      root.querySelectorAll("[data-unown-shiny]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const fid = btn.dataset.unownShiny;
+          state.unownShiny[fid] = !state.unownShiny[fid];
+          syncUnownTo201();
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function render() {
+      updateSummary();
+
+      if (activeTab === "icognito") {
+        renderIcognitoWorkspace();
+        return;
+      }
+
+      const isDe = state.settings.lang === "de";
+      const matchedIds = [];
+
+      for (let id = 1; id <= 1025; id++) {
+        const gInfo = getGenInfo(id);
+        if (genFilter > 0 && gInfo.gen !== genFilter) continue;
+        if (activeTab === "bank" && !gInfo.bank) continue;
+        if (activeTab === "missing" && state.caught[id]) continue;
+        if (activeTab === "caught" && !state.caught[id]) continue;
+        if (activeTab === "shiny" && !state.shiny[id]) continue;
+
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const entry = speciesNames[id] || {};
+          const numStr = formatDexId(id);
+          const rawNum = String(id);
+          const hay = `${numStr} ${rawNum} ${entry.de || ""} ${entry.en || ""}`.toLowerCase();
+          const matchesUnownSymbol = id === 201 && (q === "!" || q === "?" || q.includes("icognito") || q.includes("unown"));
+          if (!hay.includes(q) && !matchesUnownSymbol) continue;
+        }
+
+        matchedIds.push(id);
+      }
+
+      const container = document.getElementById("trackerContent");
+      const pagerBar = document.getElementById("pagerBar");
+
+      if (matchedIds.length === 0) {
+        pagerBar.classList.remove("visible");
+        container.innerHTML = `
+          <div class="dex-grid">
+            <div class="empty-state">
+              <div>${isDe ? "Keine Pokémon für diesen Filter gefunden." : "No Pokémon match this filter."}</div>
+              <button class="btn" id="resetFiltersBtn">${isDe ? "Filter zurücksetzen" : "Reset Filters"}</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+          activeTab = "all";
+          genFilter = 0;
+          searchQuery = "";
+          document.getElementById("genSelect").value = "0";
+          document.getElementById("searchInput").value = "";
+          document.querySelectorAll("#mainTabs .filter-chip").forEach(c => c.classList.toggle("active", c.dataset.tab === "all"));
+          render();
+        });
+        return;
+      }
+
+      const pageSize = Number(state.settings.pageSize || 0);
+      let pageIds = matchedIds;
+
+      if (pageSize > 0) {
+        const totalPages = Math.max(1, Math.ceil(matchedIds.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+        const start = (currentPage - 1) * pageSize;
+        pageIds = matchedIds.slice(start, start + pageSize);
+
+        if (matchedIds.length > pageSize) {
+          pagerBar.classList.add("visible");
+          document.getElementById("pagerInfo").textContent = isDe
+            ? `Seite ${currentPage} von ${totalPages} (${matchedIds.length} Pokémon)`
+            : `Page ${currentPage} of ${totalPages} (${matchedIds.length} Pokémon)`;
+          document.getElementById("prevPageBtn").disabled = currentPage <= 1;
+          document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
+        } else {
+          pagerBar.classList.remove("visible");
+        }
+      } else {
+        pagerBar.classList.remove("visible");
+      }
+
+      const unownCaughtTotal = UNOWN_FORMS.filter(f => !!state.unownCaught[f.id]).length;
+      const unownShinyTotal = UNOWN_FORMS.filter(f => !!state.unownShiny[f.id]).length;
+
+      const cardsHtml = pageIds.map(id => {
+        const gInfo = getGenInfo(id);
+        const isCaught = !!state.caught[id];
+        const isShiny = !!state.shiny[id];
+        const name = getSpeciesDisplayName(id);
+        const spriteUrl = isShiny
+          ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${id}.png`
+          : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+
+        const spriteHtml = state.settings.sprites
+          ? `<div class="sprite-wrap">
+               <img class="poke-sprite" src="${spriteUrl}" alt="${name}" loading="lazy"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+               <div class="sprite-fallback" style="display:none;">${String(id).padStart(3, "0")}</div>
+             </div>`
+          : "";
+
+        const unownControls = id === 201
+          ? `<div class="poke-sub">${unownCaughtTotal}/28 • ★ ${unownShinyTotal}/28</div>
+             <div class="unown-inline-bar">
+               <button type="button" class="unown-inline-btn" data-action="toggle-unown-inline">
+                 ${unownInlineExpanded ? (isDe ? "28 Formen ▴" : "28 Forms ▴") : (isDe ? "28 Formen ▾" : "28 Forms ▾")}
+               </button>
+               <button type="button" class="unown-inline-btn" data-action="open-unown-tab" title="${isDe ? "Wort-Checker & Alle Formen öffnen" : "Open Word Speller & Forms"}">
+                 A–Z !? →
+               </button>
+             </div>`
+          : "";
+
+        const inlineDrawerHtml = (id === 201 && unownInlineExpanded)
+          ? `<div class="inline-forms-panel">
+               <div class="inline-forms-head">
+                 <div style="font-size:0.84rem;font-weight:600;">
+                   ${isDe ? "Alle 28 Icognito-Formen (A–Z, !, ?)" : "All 28 Unown Forms (A–Z, !, ?)"}
+                   <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);margin-left:6px;">${unownCaughtTotal}/28 • ★ ${unownShinyTotal}/28</span>
+                 </div>
+                 <div style="display:flex;gap:6px;">
+                   <button type="button" class="btn" data-action="open-unown-tab">${isDe ? "Wort-Check öffnen" : "Open Word Speller"}</button>
+                   <button type="button" class="btn" data-action="toggle-unown-inline">&#10005;</button>
+                 </div>
+               </div>
+               <div class="forms-grid">
+                 ${UNOWN_FORMS.map(renderUnownFormCard).join("")}
+               </div>
+             </div>`
+          : "";
+
+        return `
+          <article class="poke-card ${isCaught ? "is-caught" : ""} ${isShiny ? "is-shiny" : ""}">
+            <div class="poke-top">
+              <span class="dex-num">${formatDexId(id)}</span>
+              <span class="gen-badge ${gInfo.bank ? "bank-prio" : ""}">Gen ${gInfo.gen}</span>
+            </div>
+            ${spriteHtml}
+            <div class="poke-name" title="${name}">${name}</div>
+            ${unownControls}
+            <div class="poke-actions">
+              <button type="button" class="toggle-pill ${isCaught ? "caught-on" : ""}" data-caught-id="${id}">
+                ${isCaught ? (isDe ? "✓ Gefangen" : "✓ Caught") : (isDe ? "+ Fangen" : "+ Catch")}
+              </button>
+              <button type="button" class="toggle-pill ${isShiny ? "shiny-on" : ""}" data-shiny-id="${id}">
+                ★ Shiny
+              </button>
+            </div>
+          </article>
+          ${inlineDrawerHtml}
+        `;
+      }).join("");
+
+      container.innerHTML = `<div class="dex-grid ${state.settings.density === "compact" ? "is-compact" : ""}">${cardsHtml}</div>`;
+
+      container.querySelectorAll("[data-caught-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.caughtId);
+          state.caught[id] = !state.caught[id];
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-shiny-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.shinyId);
+          state.shiny[id] = !state.shiny[id];
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-action='toggle-unown-inline']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          unownInlineExpanded = !unownInlineExpanded;
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-action='open-unown-tab']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTab = "icognito";
+          document.querySelectorAll("#mainTabs .filter-chip").forEach(c => {
+            c.classList.toggle("active", c.dataset.tab === "icognito");
+          });
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      bindUnownCardEvents(container);
+    }
+
+    function init() {
+      const swatchBox = document.getElementById("accentSwatches");
+      swatchBox.innerHTML = PALETTE.map(p =>
+        `<div class="swatch" data-id="${p.id}" title="${p.name}" style="background:${p.hex};"></div>`
+      ).join("");
+      swatchBox.querySelectorAll(".swatch").forEach(el => {
+        el.addEventListener("click", () => {
+          state.settings.accent = el.dataset.id;
+          saveState();
+          applyTheme();
+        });
+      });
+
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        state.settings.lang = state.settings.lang === "de" ? "en" : "de";
+        saveState();
+        applyTheme();
+        render();
+      });
+
+      document.getElementById("toggleStyleBtn").addEventListener("click", () => {
+        document.getElementById("stylePanel").classList.toggle("open");
+        document.getElementById("toggleStyleBtn").classList.toggle("active");
+      });
+
+      document.querySelectorAll("#fontSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.font = btn.dataset.font;
+          saveState();
+          applyTheme();
+        });
+      });
+
+      document.querySelectorAll("#densitySeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.density = btn.dataset.density;
+          saveState();
+          applyTheme();
+          render();
+        });
+      });
+
+      document.querySelectorAll("#spriteSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.sprites = btn.dataset.sprites === "true";
+          saveState();
+          applyTheme();
+          render();
+        });
+      });
+
+      document.querySelectorAll("#pageSizeSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.pageSize = Number(btn.dataset.pagesize);
+          currentPage = 1;
+          saveState();
+          applyTheme();
+          render();
+        });
+      });
+
+      document.querySelectorAll("#mainTabs .filter-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          currentPage = 1;
+          document.querySelectorAll("#mainTabs .filter-chip").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          render();
+        });
+      });
+
+      document.getElementById("jumpIcognitoCard").addEventListener("click", () => {
+        activeTab = "icognito";
+        document.querySelectorAll("#mainTabs .filter-chip").forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === "icognito");
+        });
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("genSelect").addEventListener("change", e => {
+        genFilter = Number(e.target.value);
+        if (activeTab === "icognito") {
+          activeTab = "all";
+          document.querySelectorAll("#mainTabs .filter-chip").forEach(b => b.classList.toggle("active", b.dataset.tab === "all"));
+        }
+        currentPage = 1;
+        render();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        searchQuery = e.target.value.trim();
+        currentPage = 1;
+        render();
+      });
+
+      document.getElementById("prevPageBtn").addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("nextPageBtn").addEventListener("click", () => {
+        currentPage++;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "living-dex-icognito-28-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("importBtn").addEventListener("click", () => {
+        document.getElementById("importFile").click();
+      });
+
+      document.getElementById("importFile").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && typeof imported === "object") {
+              state = {
+                settings: { ...state.settings, ...(imported.settings || {}) },
+                caught: imported.caught || {},
+                shiny: imported.shiny || {},
+                unownCaught: imported.unownCaught || {},
+                unownShiny: imported.unownShiny || {}
+              };
+              syncUnownTo201();
+              saveState();
+              applyTheme();
+              render();
+            }
+          } catch (err) {}
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    loadState();
+    init();
+    applyTheme();
+    render();
+    ensureAllSpeciesNames();
+  </script>
+</body>
+</html>
