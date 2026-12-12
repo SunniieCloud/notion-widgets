@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pokémon Living Dex Tracker</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=nKFflDRf1YFCBWgodDvJApGRvmiZGQR1YlI-DoaLf9W6_ZbykWxuZfHj5bvXjiicu0hvZ6fzk8xEAfWpWdEmOhfpzeARavyKI4BA_0cFOHwsQMQWwbP2S30DnkyXbqF3f24KzIF3lKalkkognMZ3skRxae3962ZYYMFq1hhKOUk6jr05os-gszdEVA-g1tZNB8giMEjcoP1x01blc4x59fKRi8G_0BCsocjpE6ufZPY5LpNwxyZKkuBKkX2zH-nkKqtG4m6JyOjxaysuK8YwJyVx7dSt1ywqVjWQXbc7DD5mE-zYknMstUrDHcErdNEJ" charset="UTF-8"></script><style>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=_CWds0l-hQ4PMflqu62sw5svECAoImiTg_0w8eUxcYZCE0fjPAFDUhGGRKeNrhyTMwnOtiAySk_PBqcfbXYX8S-rqkqDWi8LtAZ7svfat8xaKNBL57-zOc5DZNySeXRanqk7fde184x9REl5TvydUttcS-7ui4puQY3cifjjXeDy9EZJh3jozaT1eHQU3qylM5xBEAZ1cYJdPeUADDXmNhV1Z3nj3R6c6AtSRWQSaRtNZi-XE5rbNjzrwMrCIz7zOrB2SUh-lMG9-kGx3H-XCnX0hqwVedspkKk5or3bU2CGNEniKq0rVDKZJIDQ8mBn5cYd9wOOYcn6YtXdi0LoUQ" charset="UTF-8"></script><style>
     :root {
       color-scheme: dark;
       --bg-canvas: #191919;
@@ -441,26 +441,29 @@
 
     .poke-card.is-uncaught .sprite-img {
       filter: grayscale(100%) brightness(0.66) opacity(0.6);
-      transition: filter 0.25s ease, transform 0.2s ease;
+      transition: filter 0.25s ease, transform 0.2s ease, width 0.2s ease, height 0.2s ease;
     }
 
     .poke-card.is-uncaught:hover .sprite-img {
       filter: grayscale(45%) brightness(0.84) opacity(0.86);
     }
 
-    /* Caught State: Aesthetic, Vibrant & Minimal */
+    /* Caught State: Aesthetic, Vibrant & Minimal with Big Hero Sprite */
     .poke-card.is-caught {
-      border-color: rgba(255, 255, 255, 0.11);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(32, 32, 34, 1) 100%);
+      border-color: rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(32, 32, 34, 1) 100%);
       padding: 12px 13px;
-      gap: 7px;
+      gap: 8px;
     }
 
     .poke-card.is-caught .sprite-img {
       filter: none;
       opacity: 1;
+      transition: filter 0.25s ease, transform 0.2s ease, width 0.2s ease, height 0.2s ease;
+    }
+
+    .poke-card.is-caught:hover .sprite-img {
       transform: scale(1.04);
-      transition: filter 0.25s ease, transform 0.2s ease;
     }
 
     .poke-card.is-variant {
@@ -537,11 +540,13 @@
       padding: 2px 0;
       min-height: 76px;
       position: relative;
+      border-radius: var(--radius-md);
     }
 
     .poke-card.is-caught .sprite-stage {
-      min-height: 82px;
-      padding: 4px 0 2px;
+      min-height: 146px;
+      padding: 8px 0 4px;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.045) 0%, transparent 72%);
     }
 
     .sprite-img {
@@ -552,8 +557,18 @@
     }
 
     .poke-card.is-caught .sprite-img {
-      width: 80px;
-      height: 80px;
+      width: 138px;
+      height: 138px;
+    }
+
+    .dex-grid.is-compact .poke-card.is-caught .sprite-stage {
+      min-height: 122px;
+      padding: 6px 0 2px;
+    }
+
+    .dex-grid.is-compact .poke-card.is-caught .sprite-img {
+      width: 114px;
+      height: 114px;
     }
 
     .name-block {
@@ -579,13 +594,17 @@
       line-height: 1.25;
     }
 
+    .poke-card.is-caught .poke-name {
+      font-size: 1rem;
+    }
+
     .poke-card.is-uncaught .poke-name {
       color: #bdbdc4;
     }
 
     .pokeball-inline {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
@@ -847,14 +866,21 @@
       flex-wrap: wrap;
     }
 
-    .dex-grid.is-rows .sprite-stage {
+    .dex-grid.is-rows .sprite-stage,
+    .dex-grid.is-rows .poke-card.is-caught .sprite-stage {
       min-height: auto;
       padding: 0;
+      background: none;
     }
 
     .dex-grid.is-rows .sprite-img {
       width: 42px;
       height: 42px;
+    }
+
+    .dex-grid.is-rows .poke-card.is-caught .sprite-img {
+      width: 58px;
+      height: 58px;
     }
 
     .dex-grid.is-rows .row-left {
@@ -1499,7 +1525,7 @@
       { id: "var_77_galar", dexId: 77, isVariant: true, tagDe: "Galar-Form", tagEn: "Galarian Form", nameDe: "Galar-Ponita", nameEn: "Galarian Ponyta", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10162.png", gameDe: "Schwert / Schild", gameEn: "Sword / Shield", exclDe: "Nur Schild", exclEn: "Shield only", fundDe: "Wirrschein-Wald (Schild)", fundEn: "Glimwood Tangle (Shield)", evoDe: "Lv. 40 → Galar-Gallopa", evoEn: "Lv. 40 → Galarian Rapidash" },
       { id: "var_78_galar", dexId: 78, isVariant: true, tagDe: "Galar-Form", tagEn: "Galarian Form", nameDe: "Galar-Gallopa", nameEn: "Galarian Rapidash", types: ["psychic","fairy"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10163.png", gameDe: "Schwert / Schild", gameEn: "Sword / Shield", fundDe: "Galar-Ponita (Lv. 40)", fundEn: "Evolve Galarian Ponyta (Lv. 40)", evoDe: "Endstufe", evoEn: "Final stage" },
       { id: "var_58_hisui", dexId: 58, isVariant: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Fukano", nameEn: "Hisuian Growlithe", types: ["fire","rock"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10229.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Kobalt-Küstenland (Windschneisen-Kap)", fundEn: "Cobalt Coastlands (Windbreak Stand)", evoDe: "Feuerstein → Hisui-Arkani", evoEn: "Fire Stone → Hisuian Arcanine", item: "fire-stone" },
-      { id: "var_570_hisui", dexId: 570, isVariant: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Zorua", nameEn: "Hisuian Zorua", types: ["normal","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10238.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Weißes Frostland (Eishöhlen)", fundEn: "Alabaster Icelands (Ice caverns)", evoDe: "Lv. 30 → Hisui-Zoroark", evoEn: "Lv. 30 → Hisuian Zoroark" },
+      { id: "var_570_hisui", dexId: 570, isVariant: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Zorua", nameEn: "Hisuian Zorua", types: ["normal","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10238.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Weißes Frostland (Eishöhlen)", fundEn: "Alabaster Icelands (Ice caverns)", evoDe: "Lv. 30 → Hisui-Zoroark", evoEn: "Lv. 30 → Hisui-Zoroark" },
       { id: "var_194_paldea", dexId: 194, isVariant: true, tagDe: "Paldea-Form", tagEn: "Paldean Form", nameDe: "Paldea-Felino", nameEn: "Paldean Wooper", types: ["poison","ground"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10253.png", gameDe: "Karmesin / Purpur", gameEn: "Scarlet / Violet", fundDe: "Südliche Zone 1 / 4 / 5 (Sümpfe)", fundEn: "South Province Area 1 / 4 / 5", evoDe: "Lv. 20 → Suelord", evoEn: "Lv. 20 → Clodsire" },
 
       // Notable Patterns & Forms
@@ -1587,17 +1613,18 @@
     function pokeballSvg() {
       return `
         <span class="pokeball-inline" title="${state.lang === "de" ? "Gefangen" : "Caught"}">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="10" fill="#27272a" stroke="#ebebeb" stroke-width="1.8"/>
-            <path d="M2.2 12H21.8C21.8 6.6 17.4 2.2 12 2.2C6.6 2.2 2.2 6.6 2.2 12Z" fill="#d88c9a"/>
-            <line x1="2" y1="12" x2="22" y2="12" stroke="#ebebeb" stroke-width="1.8"/>
-            <circle cx="12" cy="12" r="3.2" fill="#202022" stroke="#ebebeb" stroke-width="1.8"/>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="#ffffff"/>
+            <path d="M2.2 12H21.8C21.8 6.6 17.4 2.2 12 2.2C6.6 2.2 2.2 6.6 2.2 12Z" fill="#e25563"/>
+            <circle cx="12" cy="12" r="10" stroke="#191919" stroke-width="1.8"/>
+            <line x1="2" y1="12" x2="22" y2="12" stroke="#191919" stroke-width="2"/>
+            <circle cx="12" cy="12" r="3.3" fill="#ffffff" stroke="#191919" stroke-width="1.8"/>
           </svg>
         </span>
       `;
     }
 
-    // Fun & Fitting Evolution Sparkle + Up-Arrow SVG Icon (Replaces DNA icon!)
+    // Fun & Fitting Evolution Sparkle + Up-Arrow SVG Icon
     function evolveSparkleSvg() {
       return `
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
