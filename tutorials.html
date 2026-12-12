@@ -741,6 +741,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .fetch-hint {
@@ -748,6 +749,7 @@
       text-transform: none;
       letter-spacing: 0;
       color: var(--accent);
+      text-align: right;
     }
 
     .text-input {
@@ -846,6 +848,18 @@
       padding-top: 6px;
       border-top: 1px solid var(--border-subtle);
       flex-wrap: wrap;
+    }
+
+    /* Hidden offscreen YouTube metadata probe */
+    .yt-probe-host {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      width: 220px;
+      height: 220px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
     }
 
     @media (max-width: 520px) {
@@ -977,7 +991,7 @@
       <div class="field-group">
         <label class="field-label" for="urlInput">
           <span>YouTube Link</span>
-          <span class="fetch-hint" id="fetchHint">Paste link to auto-fill thumbnail &amp; title</span>
+          <span class="fetch-hint" id="fetchHint">Paste link to auto-fill info &amp; duration</span>
         </label>
         <input type="url" class="text-input" id="urlInput" placeholder="https://www.youtube.com/watch?v=..." />
       </div>
@@ -994,7 +1008,7 @@
         </div>
         <div class="field-group">
           <label class="field-label" for="durationInput">Duration</label>
-          <input type="text" class="text-input" id="durationInput" placeholder="e.g., 24m or 1h 15m" />
+          <input type="text" class="text-input" id="durationInput" placeholder="Auto-detected or e.g. 24m 30s" />
         </div>
       </div>
 
@@ -1065,6 +1079,8 @@
     </div>
   </div>
 
+  <div class="yt-probe-host" id="ytProbeHost" aria-hidden="true"></div>
+
   <script>
     const STORAGE_KEY = "notion_calm_tutorial_vault_v1";
 
@@ -1115,7 +1131,7 @@
           thumb: "",
           title: "Modular Gothic Pointed Arches & Ribbed Vaults",
           creator: "3D Architecture Lab",
-          duration: "28m",
+          duration: "28m 15s",
           category: "3D Modeling",
           programs: ["Blender", "PureRef"],
           isSeries: true,
@@ -1155,7 +1171,11 @@
     let modalCategory = "3D Modeling";
     let modalPrograms = [];
     let modalIsSeries = false;
-    let lastFetchedUrl = "";
+    let lastFetchedVideoId = "";
+    let autoFilledTitle = "";
+    let autoFilledCreator = "";
+    let autoFilledDuration = "";
+    let ytApiPromise = null;
 
     function makeId() {
       return "tut_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -1208,28 +1228,48 @@
       return "";
     }
 
-    function parseMinutes(durStr) {
-      if (!durStr) return 0;
-      const s = durStr.toLowerCase().trim();
-      let mins = 0;
-      const hMatch = s.match(/(\d+(?:\.\d+)?)\s*h/);
-      const mMatch = s.match(/(\d+)\s*m/);
-      if (hMatch) mins += Math.round(parseFloat(hMatch[1]) * 60);
-      if (mMatch) mins += parseInt(mMatch[1], 10);
-      if (!hMatch && !mMatch) {
-        if (s.includes(":")) {
-          const parts = s.split(":").map(Number);
-          if (parts.length === 2 && !isNaN(parts[0])) mins += parts[0];
-          if (parts.length === 3 && !isNaN(parts[0])) mins += parts[0] * 60 + (parts[1] || 0);
-        } else if (!isNaN(Number(s))) {
-          mins += Number(s);
-        }
-      }
-      return mins;
+    function formatSecondsToDuration(totalSeconds) {
+      const sec = Math.round(Number(totalSeconds) || 0);
+      if (sec <= 0) return "";
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      const parts = [];
+      if (h > 0) parts.push(`${h}h`);
+      if (m > 0) parts.push(`${m}m`);
+      if (s > 0) parts.push(`${s}s`);
+      return parts.join(" ");
     }
 
-    function formatTotalDuration(totalMins) {
-      if (!totalMins) return "";
+    function parseSeconds(durStr) {
+      if (!durStr) return 0;
+      const str = durStr.toLowerCase().trim();
+      let secs = 0;
+      const hMatch = str.match(/(\d+(?:\.\d+)?)\s*h/);
+      const mMatch = str.match(/(\d+(?:\.\d+)?)\s*m(?!s)/);
+      const sMatch = str.match(/(\d+)\s*s/);
+
+      if (hMatch || mMatch || sMatch) {
+        if (hMatch) secs += Math.round(parseFloat(hMatch[1]) * 3600);
+        if (mMatch) secs += Math.round(parseFloat(mMatch[1]) * 60);
+        if (sMatch) secs += parseInt(sMatch[1], 10);
+        return secs;
+      }
+
+      if (str.includes(":")) {
+        const parts = str.split(":").map(Number);
+        if (parts.length === 2 && !isNaN(parts[0])) return parts[0] * 60 + (parts[1] || 0);
+        if (parts.length === 3 && !isNaN(parts[0])) return parts[0] * 3600 + (parts[1] || 0) * 60 + (parts[2] || 0);
+      } else if (!isNaN(Number(str))) {
+        return Math.round(Number(str) * 60);
+      }
+      return 0;
+    }
+
+    function formatTotalDuration(totalSecs) {
+      if (!totalSecs) return "";
+      const totalMins = Math.round(totalSecs / 60);
+      if (totalMins < 1) return `${totalSecs}s total`;
       const h = Math.floor(totalMins / 60);
       const m = totalMins % 60;
       if (h > 0 && m > 0) return `${h}h ${m}m total`;
@@ -1301,8 +1341,8 @@
 
       const totalCount = state.tutorials.length;
       const watchedCount = state.tutorials.filter(t => t.status === "watched").length;
-      const totalMins = state.tutorials.reduce((sum, t) => sum + parseMinutes(t.duration), 0);
-      const durText = formatTotalDuration(totalMins);
+      const totalSecs = state.tutorials.reduce((sum, t) => sum + parseSeconds(t.duration), 0);
+      const durText = formatTotalDuration(totalSecs);
 
       document.getElementById("vaultStats").textContent =
         `${watchedCount}/${totalCount} watched${durText ? ` • ${durText}` : ""}`;
@@ -1488,10 +1528,120 @@
       document.getElementById("saveNextPartBtn").style.display = isSeries ? "inline-flex" : "none";
     }
 
+    function loadYouTubeIframeAPI() {
+      if (window.YT && typeof window.YT.Player === "function") {
+        return Promise.resolve(window.YT);
+      }
+      if (ytApiPromise) return ytApiPromise;
+
+      ytApiPromise = new Promise((resolve, reject) => {
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prevReady === "function") prevReady();
+          resolve(window.YT);
+        };
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        tag.onerror = () => reject(new Error("YT API blocked"));
+        document.head.appendChild(tag);
+
+        setTimeout(() => {
+          if (window.YT && typeof window.YT.Player === "function") {
+            resolve(window.YT);
+          } else {
+            reject(new Error("YT API timeout"));
+          }
+        }, 7000);
+      });
+
+      return ytApiPromise;
+    }
+
+    async function fetchYouTubeDuration(vid) {
+      try {
+        const YT = await loadYouTubeIframeAPI();
+        return await new Promise(resolve => {
+          const host = document.getElementById("ytProbeHost");
+          const probeId = "yt_probe_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+          const el = document.createElement("div");
+          el.id = probeId;
+          host.appendChild(el);
+
+          let settled = false;
+          let player = null;
+          let pollTimer = null;
+
+          const cleanup = (seconds) => {
+            if (settled) return;
+            settled = true;
+            if (pollTimer) clearInterval(pollTimer);
+            try { if (player && player.stopVideo) player.stopVideo(); } catch (e) {}
+            try { if (player && player.destroy) player.destroy(); } catch (e) {}
+            if (el.parentNode) el.parentNode.removeChild(el);
+            resolve(seconds || 0);
+          };
+
+          const safetyTimer = setTimeout(() => cleanup(0), 6500);
+
+          player = new YT.Player(probeId, {
+            width: "220",
+            height: "220",
+            videoId: vid,
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              rel: 0,
+              playsinline: 1
+            },
+            events: {
+              onReady: (e) => {
+                const dur = Number(e.target.getDuration() || 0);
+                if (dur > 0) {
+                  clearTimeout(safetyTimer);
+                  cleanup(dur);
+                  return;
+                }
+                // Briefly cue/play muted if duration isn't exposed until metadata loads
+                try {
+                  e.target.mute();
+                  e.target.playVideo();
+                } catch (err) {}
+
+                pollTimer = setInterval(() => {
+                  try {
+                    const polled = Number(e.target.getDuration() || 0);
+                    if (polled > 0) {
+                      clearTimeout(safetyTimer);
+                      cleanup(polled);
+                    }
+                  } catch (err) {}
+                }, 140);
+              },
+              onStateChange: (e) => {
+                try {
+                  const d = Number(e.target.getDuration() || 0);
+                  if (d > 0) {
+                    clearTimeout(safetyTimer);
+                    cleanup(d);
+                  }
+                } catch (err) {}
+              },
+              onError: () => {
+                clearTimeout(safetyTimer);
+                cleanup(0);
+              }
+            }
+          });
+        });
+      } catch (e) {
+        return 0;
+      }
+    }
+
     async function autoFetchYouTubeMeta(url) {
       const vid = extractYouTubeId(url);
-      if (!vid || url === lastFetchedUrl) return;
-      lastFetchedUrl = url;
+      if (!vid || vid === lastFetchedVideoId) return;
+      lastFetchedVideoId = vid;
 
       const hint = document.getElementById("fetchHint");
       const thumbInput = document.getElementById("customThumbInput");
@@ -1499,27 +1649,56 @@
         thumbInput.placeholder = `Auto: i.ytimg.com/vi/${vid}/hqdefault.jpg`;
       }
 
-      hint.textContent = "Fetching video title & creator...";
-      try {
-        const res = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${vid}`);
-        if (res.ok) {
-          const data = await res.json();
-          const titleEl = document.getElementById("titleInput");
-          const creatorEl = document.getElementById("creatorInput");
-          if (data.title && !titleEl.value.trim()) titleEl.value = data.title;
-          if (data.author_name && !creatorEl.value.trim()) creatorEl.value = data.author_name;
-          hint.textContent = "Thumbnail & info loaded ✓";
-          return;
+      hint.textContent = "Loading title, creator & duration...";
+
+      const titleEl = document.getElementById("titleInput");
+      const creatorEl = document.getElementById("creatorInput");
+      const durEl = document.getElementById("durationInput");
+
+      // Fetch title & creator + duration in parallel
+      const metaPromise = fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${vid}`)
+        .then(res => (res.ok ? res.json() : null))
+        .catch(() => null);
+
+      const durPromise = fetchYouTubeDuration(vid);
+
+      const [data, durationSecs] = await Promise.all([metaPromise, durPromise]);
+
+      if (data) {
+        if (data.title && (!titleEl.value.trim() || titleEl.value.trim() === autoFilledTitle)) {
+          titleEl.value = data.title;
+          autoFilledTitle = data.title;
         }
-      } catch (e) {}
-      hint.textContent = "Thumbnail ready ✓";
+        if (data.author_name && (!creatorEl.value.trim() || creatorEl.value.trim() === autoFilledCreator)) {
+          creatorEl.value = data.author_name;
+          autoFilledCreator = data.author_name;
+        }
+      }
+
+      const formattedDur = formatSecondsToDuration(durationSecs);
+      if (formattedDur && (!durEl.value.trim() || durEl.value.trim() === autoFilledDuration)) {
+        durEl.value = formattedDur;
+        autoFilledDuration = formattedDur;
+      }
+
+      if (formattedDur) {
+        hint.textContent = `Loaded info & duration (${formattedDur}) ✓`;
+      } else if (data && data.title) {
+        hint.textContent = "Title & thumbnail loaded (enter duration manually)";
+      } else {
+        hint.textContent = "Thumbnail ready ✓";
+      }
     }
 
     function openModal(tut = null, presetSeries = null) {
       editingId = tut ? tut.id : null;
-      lastFetchedUrl = tut ? tut.url : "";
+      lastFetchedVideoId = tut ? extractYouTubeId(tut.url) : "";
+      autoFilledTitle = "";
+      autoFilledCreator = "";
+      autoFilledDuration = "";
+
       document.getElementById("modalTitle").textContent = tut ? "Edit Tutorial" : "Add YouTube Tutorial";
-      document.getElementById("fetchHint").textContent = "Paste link to auto-fill thumbnail & title";
+      document.getElementById("fetchHint").textContent = "Paste link to auto-fill info & duration";
 
       if (tut) {
         document.getElementById("urlInput").value = tut.url || "";
