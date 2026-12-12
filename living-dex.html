@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Living Dex & Icognito (28) Tracker</title>
+  <title>Pokémon Living Dex, Formen &amp; Bank Hub</title>
   <style>
     :root {
       color-scheme: dark;
@@ -18,10 +18,10 @@
       --text-faint: #606066;
       --accent: #b4a7d6;
       --accent-soft: rgba(180, 167, 214, 0.16);
-      --shiny: #e8c97a;
-      --shiny-soft: rgba(232, 201, 122, 0.16);
       --caught: #98d6c2;
       --caught-soft: rgba(152, 214, 194, 0.16);
+      --shiny: #e8c97a;
+      --shiny-soft: rgba(232, 201, 122, 0.16);
       --radius-lg: 14px;
       --radius-md: 10px;
       --radius-sm: 6px;
@@ -43,23 +43,10 @@
       scrollbar-color: rgba(255, 255, 255, 0.16) #191919;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #191919;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #191919; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
 
     html, body {
       background-color: var(--bg-canvas);
@@ -73,21 +60,21 @@
 
     .tracker-wrap {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 0 clamp(10px, 2.2vw, 20px) 22px;
+      padding: 0 clamp(10px, 2vw, 18px) 24px;
     }
 
-    /* Sticky Header */
+    /* Sticky Top */
     .sticky-top {
       position: sticky;
       top: 0;
       z-index: 25;
-      background: rgba(25, 25, 25, 0.95);
+      background: rgba(25, 25, 25, 0.96);
       backdrop-filter: blur(8px);
-      padding-top: clamp(10px, 2vw, 15px);
+      padding-top: clamp(10px, 1.8vw, 14px);
       padding-bottom: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
@@ -95,38 +82,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 9px;
       flex-wrap: wrap;
     }
 
     .title-group {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .tracker-title {
-      font-size: clamp(1rem, 2.3vw, 1.22rem);
+      font-size: clamp(0.98rem, 2.2vw, 1.2rem);
       font-weight: 600;
       letter-spacing: -0.01em;
     }
 
-    .deadline-badge {
-      font-size: 0.71rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 2.5px 9px;
+    .badge-pill {
+      font-size: 0.7rem;
+      padding: 2.5px 8px;
       border-radius: 999px;
       font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .badge-deadline {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .badge-home {
+      color: #bce8da;
+      background: rgba(152, 214, 194, 0.16);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -135,9 +130,9 @@
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       border-radius: var(--radius-sm);
-      padding: 5px 10px;
+      padding: 5px 9px;
       font-family: var(--tracker-font);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -152,10 +147,7 @@
       border-color: var(--border-strong);
     }
 
-    .btn:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
+    .btn:disabled { opacity: 0.38; cursor: default; }
 
     .btn.active {
       background: var(--accent-soft);
@@ -163,12 +155,25 @@
       border-color: var(--accent);
     }
 
-    /* Progress Strip */
+    .btn-primary {
+      background: var(--accent);
+      color: #191919;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent);
+      color: #191919;
+      opacity: 0.9;
+    }
+
+    /* Progress Bars */
     .summary-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .summary-card {
@@ -178,7 +183,7 @@
       padding: 7px 11px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .summary-card.clickable {
@@ -196,19 +201,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 0.73rem;
-    }
-
-    .summary-label {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .summary-val {
-      font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--text-main);
     }
+
+    .summary-label { color: var(--text-muted); font-weight: 500; }
+    .summary-val { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-main); }
 
     .summary-bar {
       width: 100%;
@@ -219,57 +216,117 @@
       display: flex;
     }
 
-    .bar-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.22s ease;
-    }
+    .bar-home { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+    .bar-caught { height: 100%; background: rgba(152, 214, 194, 0.55); transition: width 0.25s ease; }
 
-    /* Style Drawer */
+    /* Drawers */
     .drawer-panel {
       display: none;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 12px;
-      margin-bottom: 10px;
-      gap: 9px;
+      margin-bottom: 9px;
+      gap: 10px;
       flex-direction: column;
     }
 
-    .drawer-panel.open {
-      display: flex;
+    .drawer-panel.open { display: flex; }
+
+    .ot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 7px;
     }
+
+    .ot-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ot-box-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ot-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      color: var(--text-main);
+      font-family: var(--tracker-font);
+      font-size: 0.75rem;
+      padding: 4px 7px;
+      outline: none;
+      width: 100%;
+    }
+
+    .ot-input:focus { border-color: var(--accent); }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      font-size: 0.73rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .check-item.checked { opacity: 0.58; text-decoration: line-through; color: var(--text-muted); }
+
+    .check-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 0.62rem;
+      color: #191919;
+    }
+
+    .check-item.checked .check-box { background: var(--accent); }
 
     .custom-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.77rem;
+      gap: 8px;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
-    .swatch-list {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .swatch-list { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     .swatch {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.15);
       cursor: pointer;
     }
 
-    .swatch.selected {
-      border-color: #ffffff;
-      box-shadow: 0 0 0 2px var(--bg-surface);
-    }
+    .swatch.selected { border-color: #ffffff; box-shadow: 0 0 0 2px var(--bg-surface); }
 
     .segmented {
       display: inline-flex;
@@ -285,8 +342,8 @@
       border: none;
       color: var(--text-muted);
       font-family: var(--tracker-font);
-      font-size: 0.73rem;
-      padding: 3.5px 8px;
+      font-size: 0.72rem;
+      padding: 3.5px 7px;
       border-radius: 4px;
       cursor: pointer;
     }
@@ -304,19 +361,58 @@
       text-decoration: underline;
       cursor: pointer;
       font-family: var(--tracker-font);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
     }
 
-    .text-link:hover {
+    .text-link:hover { color: var(--accent); }
+
+    /* Generation Tabs */
+    .gen-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+    }
+
+    .gen-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      font-family: var(--tracker-font);
+      font-size: 0.73rem;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .gen-tab:hover { color: var(--text-main); border-color: var(--border-strong); }
+
+    .gen-tab.active {
+      background: var(--accent-soft);
       color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
     }
 
-    /* Filter & Search Bar */
+    .gen-tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      opacity: 0.8;
+    }
+
+    /* Filter Bar */
     .filter-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -332,17 +428,16 @@
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 3.5px 9px;
       font-family: var(--tracker-font);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       cursor: pointer;
-      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .filter-chip:hover {
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
+    .filter-chip:hover { color: var(--text-main); border-color: var(--border-strong); }
 
     .filter-chip.active {
       background: var(--accent-soft);
@@ -351,261 +446,56 @@
       font-weight: 600;
     }
 
-    .filter-controls-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .filter-select, .search-input {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      color: var(--text-main);
-      font-family: var(--tracker-font);
-      font-size: 0.75rem;
-      padding: 5px 9px;
-      outline: none;
+    .filter-chip.forms-toggle.active {
+      background: var(--caught-soft);
+      color: var(--caught);
+      border-color: var(--caught);
     }
 
     .search-input {
-      width: 195px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--tracker-font);
+      font-size: 0.74rem;
+      padding: 5px 9px;
+      outline: none;
+      width: 215px;
     }
 
-    .filter-select:focus, .search-input:focus {
-      border-color: var(--accent);
-    }
+    .search-input:focus { border-color: var(--accent); }
 
-    /* Main Pokédex Grid */
-    .dex-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 10px;
-    }
-
-    .dex-grid.is-compact {
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 8px;
-    }
-
-    .poke-card {
+    /* Gen Context Banner */
+    .gen-banner {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      transition: border-color 0.14s ease, background 0.14s ease;
-    }
-
-    .poke-card:hover {
-      border-color: var(--border-strong);
-      background: #232327;
-    }
-
-    .poke-card.is-caught {
-      border-color: rgba(152, 214, 194, 0.34);
-      background: linear-gradient(180deg, rgba(152, 214, 194, 0.06) 0%, var(--bg-surface) 100%);
-    }
-
-    .poke-card.is-shiny {
-      box-shadow: inset 0 0 0 1px rgba(232, 201, 122, 0.25);
-    }
-
-    .poke-top {
+      padding: 8px 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
     }
 
-    .dex-num {
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      color: var(--text-muted);
-    }
-
-    .gen-badge {
-      font-size: 0.63rem;
-      font-weight: 600;
-      padding: 1.5px 6px;
-      border-radius: 4px;
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .gen-badge.bank-prio {
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .sprite-wrap {
-      height: 54px;
+    .gen-banner-info {
       display: flex;
       align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .dex-grid.is-compact .sprite-wrap {
-      height: 44px;
-    }
-
-    .poke-sprite {
-      width: 54px;
-      height: 54px;
-      image-rendering: pixelated;
-      object-fit: contain;
-      filter: grayscale(0.75) opacity(0.55);
-      transition: filter 0.15s ease, transform 0.15s ease;
-    }
-
-    .poke-card.is-caught .poke-sprite,
-    .poke-card.is-shiny .poke-sprite {
-      filter: none;
-    }
-
-    .poke-card:hover .poke-sprite {
-      transform: scale(1.06);
-    }
-
-    .sprite-fallback {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      gap: 8px;
+      flex-wrap: wrap;
       color: var(--text-muted);
     }
 
-    .poke-name {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-main);
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .poke-sub {
-      font-size: 0.67rem;
-      color: var(--text-muted);
-      text-align: center;
-      margin-top: -4px;
-    }
-
-    .poke-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-      margin-top: auto;
-    }
-
-    .toggle-pill {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      border-radius: var(--radius-sm);
-      padding: 4px 6px;
-      font-family: var(--tracker-font);
-      font-size: 0.71rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      transition: all 0.13s ease;
-    }
-
-    .toggle-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text-main);
-    }
-
-    .toggle-pill.caught-on {
-      background: var(--caught-soft);
-      border-color: var(--caught);
-      color: var(--caught);
-      font-weight: 600;
-    }
-
-    .toggle-pill.shiny-on {
-      background: var(--shiny-soft);
-      border-color: var(--shiny);
-      color: var(--shiny);
-      font-weight: 600;
-    }
-
-    .unown-inline-bar {
-      display: flex;
-      gap: 4px;
-      margin-top: 2px;
-    }
-
-    .unown-inline-btn {
-      flex: 1;
-      background: var(--accent-soft);
-      border: 1px solid rgba(180, 167, 214, 0.35);
-      color: var(--accent);
-      border-radius: 5px;
-      padding: 3.5px 6px;
-      font-family: var(--tracker-font);
-      font-size: 0.68rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .unown-inline-btn:hover {
-      background: var(--accent);
-      color: #191919;
-    }
-
-    /* Inline Expanded 28-Form Drawer inside Main Grid */
-    .inline-forms-panel {
-      grid-column: 1 / -1;
+    /* Icognito Word Speller Drawer */
+    .speller-card {
       background: var(--bg-surface);
       border: 1px solid var(--accent);
       border-radius: var(--radius-lg);
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .inline-forms-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    /* Dedicated Icognito (28) Workspace */
-    .icognito-workspace {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .speller-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
       padding: 12px 14px;
+      margin-bottom: 11px;
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -626,27 +516,24 @@
       color: var(--text-main);
       font-family: var(--font-mono);
       font-size: 0.82rem;
-      padding: 6px 10px;
-      width: 250px;
+      padding: 5px 9px;
+      width: 220px;
       outline: none;
       text-transform: uppercase;
     }
 
-    .speller-input:focus {
-      border-color: var(--accent);
-    }
+    .speller-input:focus { border-color: var(--accent); }
 
     .speller-preview {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       align-items: center;
-      min-height: 52px;
     }
 
     .speller-tile {
-      width: 46px;
-      height: 54px;
+      width: 44px;
+      height: 52px;
       border-radius: var(--radius-sm);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
@@ -669,209 +556,690 @@
       color: #d8a2ad;
     }
 
-    .speller-space {
-      width: 14px;
-    }
-
-    .forms-grid {
+    /* Pokémon Grid */
+    .poke-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 11px;
     }
 
-    .form-card {
+    .poke-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 9px;
+      border-radius: var(--radius-lg);
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.14s ease, background 0.14s ease;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
-    .form-card:hover {
+    .poke-card:hover {
       border-color: var(--border-strong);
-      background: #232327;
+      background: #232326;
+      transform: translateY(-1px);
     }
 
-    .form-card.is-caught {
-      border-color: rgba(152, 214, 194, 0.36);
-      background: linear-gradient(180deg, rgba(152, 214, 194, 0.07) 0%, var(--bg-surface) 100%);
+    .poke-card.is-caught {
+      border-color: rgba(152, 214, 194, 0.34);
+      background: linear-gradient(180deg, rgba(152, 214, 194, 0.05) 0%, var(--bg-surface) 100%);
     }
 
-    .form-card.is-shiny {
-      box-shadow: inset 0 0 0 1px rgba(232, 201, 122, 0.28);
+    .poke-card.is-home {
+      border-color: rgba(180, 167, 214, 0.36);
     }
 
-    .form-top {
-      width: 100%;
+    .poke-card.is-variant {
+      border-style: dashed;
+      border-color: rgba(180, 167, 214, 0.34);
+      background: linear-gradient(180deg, rgba(180, 167, 214, 0.04) 0%, var(--bg-surface) 100%);
+    }
+
+    .poke-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.65rem;
-      color: var(--text-muted);
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
-    .form-gen-tag {
-      font-family: var(--font-mono);
-      font-size: 0.61rem;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-    }
-
-    .form-gen-tag.gen3 {
-      color: #9cc3a6;
-      background: rgba(156, 195, 166, 0.16);
-    }
-
-    .rune-box {
-      width: 48px;
-      height: 48px;
+    .top-left-badges {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .dex-num {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
       color: var(--text-muted);
-      transition: color 0.15s ease, transform 0.15s ease;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 1.5px 6px;
+      border-radius: 4px;
     }
 
-    .form-card.is-caught .rune-box {
-      color: var(--text-main);
+    .home-slot-badge {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      padding: 1.5px 5px;
+      border-radius: 4px;
     }
 
-    .form-card.is-shiny .rune-box {
-      color: var(--shiny);
-    }
-
-    .form-card:hover .rune-box {
-      transform: scale(1.06);
-    }
-
-    .form-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .form-actions {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .top-actions {
+      display: flex;
+      align-items: center;
       gap: 4px;
     }
 
-    /* Pagination & Empty */
-    .pager-bar {
-      display: none;
+    /* Dedicated Gefangen Button */
+    .caught-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 2.5px 8px;
+      font-family: var(--tracker-font);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
+      gap: 4px;
+      transition: all 0.14s ease;
     }
 
-    .pager-bar.visible {
+    .caught-btn:hover {
+      border-color: var(--caught);
+      color: var(--text-main);
+    }
+
+    .caught-btn.is-on {
+      background: var(--caught-soft);
+      border-color: var(--caught);
+      color: #bce8da;
+    }
+
+    .status-pill {
+      font-family: var(--tracker-font);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .status-pill:hover { filter: brightness(1.1); }
+
+    .poke-identity {
       display: flex;
-    }
-
-    .pager-info {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 36px 16px;
-      background: var(--bg-surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      display: flex;
-      flex-direction: column;
       align-items: center;
       gap: 10px;
     }
 
-    @media (max-width: 560px) {
-      .search-input, .speller-input {
-        width: 100%;
-      }
+    .sprite-box {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      color: var(--text-main);
+    }
+
+    .sprite-box img {
+      width: 54px;
+      height: 54px;
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+
+    .sprite-pokeball-corner {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #191919;
+      border: 1px solid var(--caught);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .poke-names {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .poke-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .poke-name-main {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .poke-name-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .type-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .type-badge {
+      font-size: 0.63rem;
+      font-weight: 600;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Origin & Exclusivity Strip */
+    .origin-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-size: 0.68rem;
+    }
+
+    .tag-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .tag-excl {
+      background: rgba(216, 162, 173, 0.16);
+      border-color: rgba(216, 162, 173, 0.32);
+      color: #ecc2cb;
+      font-weight: 500;
+    }
+
+    .tag-xgen {
+      background: rgba(214, 194, 159, 0.18);
+      border-color: rgba(214, 194, 159, 0.35);
+      color: #ebdcb9;
+      font-weight: 500;
+    }
+
+    .tag-dupe-marker {
+      background: rgba(180, 167, 214, 0.18);
+      border-color: rgba(180, 167, 214, 0.38);
+      color: #dfd6f5;
+      font-weight: 600;
+    }
+
+    .tag-variant {
+      background: rgba(136, 206, 214, 0.16);
+      border-color: rgba(136, 206, 214, 0.34);
+      color: #b5e3e8;
+      font-weight: 600;
+    }
+
+    /* Evolution Pills & Item Icons Box */
+    .evo-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.7rem;
+    }
+
+    .evo-pills-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .evo-pills-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .evo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 500;
+    }
+
+    .evo-item-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(214, 194, 159, 0.14);
+      border: 1px solid rgba(214, 194, 159, 0.34);
+      color: #f0e3c4;
+      padding: 1.5px 7px 1.5px 4px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 600;
+    }
+
+    .item-sprite-icon {
+      width: 18px;
+      height: 18px;
+      image-rendering: pixelated;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .item-check-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-family: var(--tracker-font);
+      font-size: 0.66rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .item-check-btn.ready {
+      background: rgba(152, 214, 194, 0.18);
+      border-color: rgba(152, 214, 194, 0.4);
+      color: #bce8da;
+      font-weight: 600;
+    }
+
+    .item-loc-line {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .xgen-note {
+      font-size: 0.67rem;
+      color: #ebdcb9;
+      line-height: 1.3;
+    }
+
+    /* Fundort Box with Edition */
+    .route-box {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 2px solid var(--accent);
+      padding: 4px 7px;
+      border-radius: 0 4px 4px 0;
+      line-height: 1.35;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .fundort-ed-tag {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .route-fetch-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: var(--tracker-font);
+      font-size: 0.66rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Footer: OT + Dupe für Entwicklung + Variant + Edit */
+    .poke-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: auto;
+      font-size: 0.68rem;
+      flex-wrap: wrap;
+    }
+
+    .ot-pill {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+
+    .ot-pill strong { color: var(--text-main); font-weight: 600; }
+
+    .footer-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .dupe-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .dupe-group.has-dupes {
+      background: rgba(180, 167, 214, 0.16);
+      border-color: rgba(180, 167, 214, 0.36);
+    }
+
+    .dupe-step-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 2px 5px;
+      cursor: pointer;
+    }
+
+    .dupe-step-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    .dupe-count-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-main);
+      padding: 0 4px;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: var(--tracker-font);
+      font-size: 0.67rem;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    /* Compact Rows View */
+    .poke-grid.is-rows {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .poke-grid.is-rows .poke-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 11px;
+      border-radius: var(--radius-md);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 220px;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .row-left img {
+      width: 34px;
+      height: 34px;
+      image-rendering: pixelated;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* Pagination */
+    .pager-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .pager-info { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 500px;
+      padding: 16px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-head { display: flex; align-items: center; justify-content: space-between; }
+    .modal-title { font-size: 0.98rem; font-weight: 600; }
+
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    .field-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .text-input, .filter-select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      color: var(--text-main);
+      font-family: var(--tracker-font);
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .text-input:focus, .filter-select:focus { border-color: var(--accent); }
+
+    .chip-selector { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .select-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-family: var(--tracker-font);
+      font-size: 0.71rem;
+      cursor: pointer;
+    }
+
+    .select-chip.selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 540px) {
+      .field-row-2 { grid-template-columns: 1fr; }
+      .search-input, .speller-input { width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="tracker-wrap">
     <div class="sticky-top">
-      <!-- Header -->
+      <!-- Top Header -->
       <div class="tracker-header">
         <div class="title-group">
-          <div class="tracker-title" id="appTitle">Living Dex &amp; Icognito Tracker</div>
-          <span class="deadline-badge" id="deadlineBadge">Bank Closure: Feb 26, 2027</span>
+          <div class="tracker-title" id="widgetTitle">Living Dex, Formen &amp; Bank Hub</div>
+          <span class="badge-pill badge-deadline" id="deadlineBadge">Bank Closure: 26. Feb 2027</span>
+          <span class="badge-pill badge-home" id="homePassBadge">HOME Premium ✓</span>
         </div>
 
         <div class="header-actions">
-          <button class="btn" id="langToggleBtn" title="Sprache wechseln / Switch language">DE / EN</button>
-          <button class="btn" id="toggleStyleBtn" title="Customize theme & layout">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
-              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
-              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
-              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
-              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
-            </svg>
-            <span id="styleBtnLabel">Style</span>
-          </button>
+          <button class="btn" id="langToggleBtn" title="Sprache wechseln / Switch language">Sprache: DE</button>
+          <button class="btn" id="syncAllBtn" title="PokéAPI Daten (Namen, Typen, Entwicklungen) für aktive Gen laden">↻ Sync Gen</button>
+          <button class="btn" id="toggleOtBtn">Trainer OTs</button>
+          <button class="btn" id="toggleChecklistBtn">Bank Check</button>
+          <button class="btn" id="toggleStyleBtn">Style</button>
         </div>
       </div>
 
-      <!-- Summary Bars -->
+      <!-- Progress Summary -->
       <div class="summary-strip">
         <div class="summary-card">
           <div class="summary-top">
-            <span class="summary-label" id="bankLabel">Bank Priority (Gen 1–7)</span>
-            <span class="summary-val" id="bankVal">0 / 807</span>
+            <span class="summary-label" id="bankLabel">Bank-Priorität (Ursprung Gen 1–7 → HOME)</span>
+            <span class="summary-val" id="bankStats">0 gefangen • 0 / 807 in HOME</span>
           </div>
           <div class="summary-bar">
-            <div class="bar-fill" id="bankBar" style="width:0%"></div>
+            <div class="bar-home" id="bankHomeBar" style="width:0%"></div>
+            <div class="bar-caught" id="bankCaughtBar" style="width:0%"></div>
           </div>
         </div>
 
         <div class="summary-card">
           <div class="summary-top">
-            <span class="summary-label" id="natLabel">National Living Dex (Gen 1–9)</span>
-            <span class="summary-val" id="natVal">0 / 1025 • ★ 0</span>
+            <span class="summary-label" id="natLabel">Nationaler Living Dex (Gen 1–9)</span>
+            <span class="summary-val" id="natStats">0 gefangen • 0 / 1025 in HOME</span>
           </div>
           <div class="summary-bar">
-            <div class="bar-fill" id="natBar" style="width:0%"></div>
+            <div class="bar-home" id="natHomeBar" style="width:0%"></div>
+            <div class="bar-caught" id="natCaughtBar" style="width:0%"></div>
           </div>
         </div>
 
-        <div class="summary-card clickable" id="jumpIcognitoCard" title="Jump to all 28 Icognito forms (A–Z, !, ?)">
+        <div class="summary-card clickable" id="jumpIcognitoCard" title="Zu #0201 Icognito & allen 28 Formen (A–Z, !, ?) springen">
           <div class="summary-top">
-            <span class="summary-label" id="unownLabel">Icognito Formen (A–Z, !, ?)</span>
-            <span class="summary-val" id="unownVal">0 / 28 • ★ 0</span>
+            <span class="summary-label" id="unownSummaryLabel">Icognito Formen (A–Z, !, ?)</span>
+            <span class="summary-val" id="unownSummaryStats">0 / 28 gefangen</span>
           </div>
           <div class="summary-bar">
-            <div class="bar-fill" id="unownBar" style="width:0%"></div>
+            <div class="bar-caught" id="unownSummaryBar" style="width:0%"></div>
           </div>
         </div>
       </div>
 
-      <!-- Style & Backup Drawer -->
+      <!-- Trainer OT Drawer -->
+      <div class="drawer-panel" id="otPanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <span style="font-size:0.76rem;font-weight:600;" id="otDrawerTitle">Trainer OT Namen pro Generation (wird beim Fangen automatisch gesetzt)</span>
+          <button class="btn btn-primary" id="applyOtsBtn" style="padding:3.5px 9px;font-size:0.71rem;">Auf gefangene Pokémon anwenden</button>
+        </div>
+        <div class="ot-grid" id="otGrid"></div>
+      </div>
+
+      <!-- Bank Checklist Drawer -->
+      <div class="drawer-panel" id="checklistPanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <span style="font-size:0.76rem;font-weight:600;" id="chkDrawerTitle">Pre-Feb 2027 Bank &amp; PokéMover Checkliste</span>
+          <span style="font-size:0.7rem;color:var(--text-muted);" id="chkCount">0 / 5 bereit</span>
+        </div>
+        <div class="checklist-grid" id="checklistGrid"></div>
+      </div>
+
+      <!-- Style Drawer -->
       <div class="drawer-panel" id="stylePanel">
         <div class="custom-row">
-          <span id="accentLabel">Theme Accent</span>
+          <span>Theme Accent</span>
           <div class="swatch-list" id="accentSwatches"></div>
         </div>
-
         <div class="custom-row">
-          <span id="fontLabel">Font Style</span>
+          <span>Font Style</span>
           <div class="segmented" id="fontSeg">
             <button data-font="sans" class="active">Sans</button>
             <button data-font="serif">Serif</button>
@@ -879,34 +1247,25 @@
             <button data-font="round">Rounded</button>
           </div>
         </div>
-
         <div class="custom-row">
-          <span id="densityLabel">Card Density &amp; Sprites</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <div class="segmented" id="densitySeg">
-              <button data-density="normal" class="active">Standard</button>
-              <button data-density="compact">Compact</button>
-            </div>
-            <div class="segmented" id="spriteSeg">
-              <button data-sprites="true" class="active">Sprites On</button>
-              <button data-sprites="false">Minimal</button>
-            </div>
+          <span>Layout View</span>
+          <div class="segmented" id="viewSeg">
+            <button data-view="cards" class="active">Pokédex Cards</button>
+            <button data-view="rows">Compact Rows</button>
           </div>
         </div>
-
         <div class="custom-row">
-          <span id="pageLabel">Pokémon Per Page</span>
+          <span>Cards Per Page</span>
           <div class="segmented" id="pageSizeSeg">
+            <button data-pagesize="12" class="active">12 / page</button>
             <button data-pagesize="24">24 / page</button>
-            <button data-pagesize="50" class="active">50 / page</button>
-            <button data-pagesize="100">100 / page</button>
-            <button data-pagesize="0">All (1025)</button>
+            <button data-pagesize="50">50 / page</button>
           </div>
         </div>
-
         <div class="custom-row">
-          <span id="backupLabel">Data Backup</span>
-          <div style="display:flex;gap:12px;">
+          <span>Data &amp; Offline Sync</span>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="text-link" id="syncFullBtn">Alle 1025 Pokémon offline speichern</button>
             <button class="text-link" id="exportBtn">Export JSON</button>
             <button class="text-link" id="importBtn">Import JSON</button>
             <input type="file" id="importFile" accept=".json" style="display:none" />
@@ -914,50 +1273,163 @@
         </div>
       </div>
 
-      <!-- Filter & Search Bar -->
+      <!-- Generation Tabs -->
+      <div class="gen-tabs" id="genTabs"></div>
+
+      <!-- Filter & Search -->
       <div class="filter-bar">
-        <div class="filter-pills" id="mainTabs">
-          <button class="filter-chip active" data-tab="all" id="tabAll">All (1,025)</button>
-          <button class="filter-chip" data-tab="icognito" id="tabIcognito">Icognito (28)</button>
-          <button class="filter-chip" data-tab="bank" id="tabBank">Bank Gen 1–7</button>
-          <button class="filter-chip" data-tab="missing" id="tabMissing">Missing</button>
-          <button class="filter-chip" data-tab="caught" id="tabCaught">Caught ✓</button>
-          <button class="filter-chip" data-tab="shiny" id="tabShiny">Shiny ★</button>
+        <div class="filter-pills" id="statusFilters">
+          <button class="filter-chip forms-toggle active" id="toggleFormsBtn" title="Regionale Formen, Muster, Kostüme & Geschlechtsunterschiede direkt im Pokédex anzeigen">
+            Formen &amp; ♀/♂: AN
+          </button>
+          <button class="filter-chip active" data-filter="all">Alle</button>
+          <button class="filter-chip" data-filter="needed">Fehlt</button>
+          <button class="filter-chip" data-filter="caught">Gefangen</button>
+          <button class="filter-chip" data-filter="dupe">🧬 Dupe (Entw.)</button>
+          <button class="filter-chip" data-filter="item">Item nötig</button>
+          <button class="filter-chip" data-filter="xgen">⚡ Cross-Gen</button>
+          <button class="filter-chip" data-filter="excl">Exklusiv</button>
+          <button class="filter-chip" data-filter="home">In HOME ✓</button>
         </div>
 
-        <div class="filter-controls-right">
-          <select class="filter-select" id="genSelect" aria-label="Generation filter">
-            <option value="0">All Generations (1–9)</option>
-            <option value="1">Gen 1 • Kanto (#0001–#0151)</option>
-            <option value="2">Gen 2 • Johto (#0152–#0251)</option>
-            <option value="3">Gen 3 • Hoenn (#0252–#0386)</option>
-            <option value="4">Gen 4 • Sinnoh (#0387–#0493)</option>
-            <option value="5">Gen 5 • Unova (#0494–#0649)</option>
-            <option value="6">Gen 6 • Kalos (#0650–#0721)</option>
-            <option value="7">Gen 7 • Alola (#0722–#0807)</option>
-            <option value="8">Gen 8 • Galar &amp; Hisui (#0808–#0905)</option>
-            <option value="9">Gen 9 • Paldea (#0906–#1025)</option>
-          </select>
-
-          <input type="text" class="search-input" id="searchInput" placeholder="Search #0201, Icognito, Name..." />
-        </div>
+        <input type="text" class="search-input" id="searchInput" placeholder="Name, #Nr, Icognito, Route, Item..." />
       </div>
     </div>
 
-    <!-- Main Content -->
+    <!-- Active Generation Info Banner -->
+    <div class="gen-banner" id="genBanner"></div>
+
+    <!-- Optional Icognito 28 Word-Speller Drawer -->
+    <div id="icognitoSpellerMount"></div>
+
+    <!-- Main Pokémon Grid -->
     <div id="trackerContent"></div>
 
     <!-- Pagination -->
     <div class="pager-bar" id="pagerBar">
       <button type="button" class="btn" id="prevPageBtn">&#8249; Prev</button>
-      <span class="pager-info" id="pagerInfo">Page 1 of 1</span>
+      <span class="pager-info" id="pagerInfo">Page 1</span>
       <button type="button" class="btn" id="nextPageBtn">Next &#8250;</button>
     </div>
   </div>
 
+  <!-- Edit Pokémon Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Pokémon bearbeiten</div>
+        <button class="btn" id="closeModalBtn">&#10005;</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Status</label>
+        <div class="chip-selector" id="modalStatusChips"></div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="modalOtInput">Original Trainer (OT)</label>
+          <input type="text" class="text-input" id="modalOtInput" placeholder="z.B. Dein Gen-OT" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="modalDupesInput">Dupes für Entwicklung</label>
+          <input type="number" class="text-input" id="modalDupesInput" min="0" max="20" />
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="modalExclInput">Edition / Exklusivität</label>
+          <input type="text" class="text-input" id="modalExclInput" placeholder="z.B. Nur Rot, Nur Silber, Alle" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="modalOriginGenSelect">Ursprungs-Generation (Fang-Gen)</label>
+          <select class="filter-select" id="modalOriginGenSelect">
+            <option value="1">Gen 1 (Rot/Blau/Gelb)</option>
+            <option value="2">Gen 2 (Gold/Silber/Kristall)</option>
+            <option value="3">Gen 3 (Rubin/Saphir/Smaragd)</option>
+            <option value="4">Gen 4 (Diamant/Perl/Platin)</option>
+            <option value="5">Gen 5 (Schwarz/Weiß/S2/W2)</option>
+            <option value="6">Gen 6 (X/Y)</option>
+            <option value="7">Gen 7 (Sonne/Mond/US/UM)</option>
+            <option value="8">Gen 8 (Schwert/Schild/Arceus)</option>
+            <option value="9">Gen 9 (Karmesin/Purpur)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="modalEvoInput">Entwicklungs-Methode</label>
+          <input type="text" class="text-input" id="modalEvoInput" placeholder="z.B. Lv. 16, Tausch, Feuerstein" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="modalItemInput">Benötigtes Item (optional)</label>
+          <input type="text" class="text-input" id="modalItemInput" placeholder="z.B. Wasserstein, Metallmantel" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modalItemLocInput">Item-Fundort &amp; Spiel-Edition (optional)</label>
+        <input type="text" class="text-input" id="modalItemLocInput" placeholder="z.B. Prismania City Kaufhaus (Rot/Blau/Gelb)" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modalXgenInput">Cross-Gen Entwicklungs-Hinweis (optional)</label>
+        <input type="text" class="text-input" id="modalXgenInput" placeholder="z.B. Extra Dupe in Gen 1 fangen → Gen 2 entwickeln" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modalRouteInput">Fundort / Route &amp; Spiel-Edition</label>
+        <input type="text" class="text-input" id="modalRouteInput" placeholder="z.B. Vertania-Wald (Rot/Blau/Gelb)" />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelModalBtn">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="savePokeBtn">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Variant Modal -->
+  <div class="modal-backdrop" id="variantModalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title" id="variantModalTitle">+ Form / Variante hinzufügen</div>
+        <button class="btn" id="closeVariantModalBtn">&#10005;</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="varNameInput">Form- / Varianten-Name</label>
+        <input type="text" class="text-input" id="varNameInput" placeholder="z.B. Alola-Form, Weiblich ♀, Schillernd, Pokéball-Muster" />
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="varTagSelect">Kategorie</label>
+          <select class="filter-select" id="varTagSelect">
+            <option value="Regional">Regionalform</option>
+            <option value="Geschlecht ♀/♂">Geschlecht ♀/♂</option>
+            <option value="Muster / Form">Muster / Form</option>
+            <option value="Kostüm / Event">Kostüm / Event</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="varGameInput">Edition / Fundort</label>
+          <input type="text" class="text-input" id="varGameInput" placeholder="z.B. Sonne / Mond, Karmesin / Purpur" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelVariantModalBtn">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="saveVariantBtn">Variante hinzufügen</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = "notion_living_dex_icognito_28_v1";
-    const NAMES_CACHE_KEY = "pokemon_species_names_de_en_v1";
+    const STORAGE_KEY = "notion_pokemon_living_dex_de_v2";
+    const CACHE_KEY = "notion_pokemon_pokeapi_cache_v2";
 
     const PALETTE = [
       { id: "lavender",  name: "Muted Lavender", hex: "#b4a7d6", soft: "rgba(180, 167, 214, 0.16)" },
@@ -971,51 +1443,159 @@
       { id: "gray",      name: "Cloud Gray",     hex: "#b8bcc2", soft: "rgba(184, 188, 194, 0.16)" }
     ];
 
-    const GEN_RANGES = [
-      { gen: 1, start: 1,   end: 151,  name: "Kanto", bank: true },
-      { gen: 2, start: 152, end: 251,  name: "Johto", bank: true },
-      { gen: 3, start: 252, end: 386,  name: "Hoenn", bank: true },
-      { gen: 4, start: 387, end: 493,  name: "Sinnoh", bank: true },
-      { gen: 5, start: 494, end: 649,  name: "Unova", bank: true },
-      { gen: 6, start: 650, end: 721,  name: "Kalos", bank: true },
-      { gen: 7, start: 722, end: 807,  name: "Alola", bank: true },
-      { gen: 8, start: 808, end: 905,  name: "Galar / Hisui", bank: false },
-      { gen: 9, start: 906, end: 1025, name: "Paldea", bank: false }
+    const GENERATIONS = [
+      { gen: 1, start: 1, end: 151,   de: "Gen 1 • Kanto",        en: "Gen 1 • Kanto",         gamesDe: "Rot / Blau / Gelb (3DS VC)",         gamesEn: "Red / Blue / Yellow (3DS VC)",        route: "Box 1 → PokéMover → Bank → HOME", bank: true },
+      { gen: 2, start: 152, end: 251, de: "Gen 2 • Johto",        en: "Gen 2 • Johto",         gamesDe: "Gold / Silber / Kristall (3DS VC)",   gamesEn: "Gold / Silver / Crystal (3DS VC)",    route: "Box 1 (ohne Items) → PokéMover → Bank → HOME", bank: true },
+      { gen: 3, start: 252, end: 386, de: "Gen 3 • Hoenn",        en: "Gen 3 • Hoenn",         gamesDe: "Rubin / Saphir / Smaragd (+FR/BG)",   gamesEn: "Ruby / Sapphire / Emerald (+FR/LG)",  route: "Gen 3 → Gen 4 → Gen 5 → PokéMover → Bank", bank: true },
+      { gen: 4, start: 387, end: 493, de: "Gen 4 • Sinnoh",       en: "Gen 4 • Sinnoh",        gamesDe: "Diamant / Perl / Platin (+HG/SS)",    gamesEn: "Diamond / Pearl / Platinum (+HG/SS)", route: "Gen 4 → Gen 5 Poképorter → PokéMover → Bank", bank: true },
+      { gen: 5, start: 494, end: 649, de: "Gen 5 • Einall",       en: "Gen 5 • Unova",         gamesDe: "Schwarz / Weiß / Schwarz 2 / Weiß 2", gamesEn: "Black / White / Black 2 / White 2",   route: "Box 1 → PokéMover → Bank → HOME", bank: true },
+      { gen: 6, start: 650, end: 721, de: "Gen 6 • Kalos",        en: "Gen 6 • Kalos",         gamesDe: "X / Y (+Omega Rubin / Alpha Saphir)", gamesEn: "X / Y (+Omega Ruby / Alpha Sapphire)",route: "Direkt in Pokémon Bank → HOME", bank: true },
+      { gen: 7, start: 722, end: 807, de: "Gen 7 • Alola",        en: "Gen 7 • Alola",         gamesDe: "Sonne / Mond / Ultrasonne / Ultramond",gamesEn: "Sun / Moon / Ultra Sun / Ultra Moon", route: "Direkt in Pokémon Bank → HOME", bank: true },
+      { gen: 8, start: 808, end: 905, de: "Gen 8 • Galar & Hisui",en: "Gen 8 • Galar & Hisui", gamesDe: "Schwert / Schild + Legenden: Arceus", gamesEn: "Sword / Shield + Legends: Arceus",    route: "Switch → HOME (Kein Bank-Limit)", bank: false },
+      { gen: 9, start: 906, end: 1025,de: "Gen 9 • Paldea",       en: "Gen 9 • Paldea",        gamesDe: "Karmesin / Purpur + DLC",             gamesEn: "Scarlet / Violet + DLC",              route: "Switch → HOME (Kein Bank-Limit)", bank: false }
     ];
+
+    const STATUSES = [
+      { id: "needed", de: "Fehlt",            en: "Needed",          bg: "rgba(146, 146, 152, 0.16)", fg: "#b8bcc2" },
+      { id: "caught", de: "Gefangen (Origin)",en: "Caught (Origin)", bg: "rgba(152, 214, 194, 0.20)", fg: "#bce8da" },
+      { id: "dupe",   de: "Dupe (Entwickeln)",en: "Dupe (To Evolve)",bg: "rgba(214, 194, 159, 0.22)", fg: "#ebdcb9" },
+      { id: "bank",   de: "In Bank",          en: "In Bank",         bg: "rgba(136, 206, 214, 0.20)", fg: "#b5e3e8" },
+      { id: "home",   de: "In HOME ✓",        en: "Safe in HOME ✓",  bg: "rgba(180, 167, 214, 0.22)", fg: "#dfd6f5" }
+    ];
+
+    const TYPE_MAP = {
+      normal:   { de: "Normal",  en: "Normal",   bg: "rgba(184,188,194,0.18)", fg: "#d8dce0" },
+      fire:     { de: "Feuer",   en: "Fire",     bg: "rgba(217,173,150,0.22)", fg: "#ecc9b7" },
+      water:    { de: "Wasser",  en: "Water",    bg: "rgba(149,179,209,0.22)", fg: "#bcd4eb" },
+      electric: { de: "Elektro", en: "Electric", bg: "rgba(214,194,159,0.24)", fg: "#ebdcb9" },
+      grass:    { de: "Pflanze", en: "Grass",    bg: "rgba(156,195,166,0.22)", fg: "#bce0c5" },
+      ice:      { de: "Eis",     en: "Ice",      bg: "rgba(136,206,214,0.22)", fg: "#b5e3e8" },
+      fighting: { de: "Kampf",   en: "Fighting", bg: "rgba(216,162,173,0.22)", fg: "#ecc2cb" },
+      poison:   { de: "Gift",    en: "Poison",   bg: "rgba(180,167,214,0.22)", fg: "#d6cdf0" },
+      ground:   { de: "Boden",   en: "Ground",   bg: "rgba(214,194,159,0.20)", fg: "#e0cca6" },
+      flying:   { de: "Flug",    en: "Flying",   bg: "rgba(149,179,209,0.18)", fg: "#c7dcf0" },
+      psychic:  { de: "Psycho",  en: "Psychic",  bg: "rgba(216,162,173,0.20)", fg: "#f0c8d1" },
+      bug:      { de: "Käfer",   en: "Bug",      bg: "rgba(156,195,166,0.18)", fg: "#c5e3cc" },
+      rock:     { de: "Gestein", en: "Rock",     bg: "rgba(184,188,194,0.20)", fg: "#cfd3d8" },
+      ghost:    { de: "Geist",   en: "Ghost",    bg: "rgba(180,167,214,0.24)", fg: "#dfd6f5" },
+      dragon:   { de: "Drache",  en: "Dragon",   bg: "rgba(136,206,214,0.20)", fg: "#bfe7eb" },
+      dark:     { de: "Unlicht", en: "Dark",     bg: "rgba(146,146,152,0.22)", fg: "#c8c8ce" },
+      steel:    { de: "Stahl",   en: "Steel",    bg: "rgba(184,188,194,0.22)", fg: "#e1e4e8" },
+      fairy:    { de: "Fee",     en: "Fairy",    bg: "rgba(216,162,173,0.24)", fg: "#f5ced6" }
+    };
+
+    // Evolution Item Sprite Slugs + Exact In-Game Locations & Editions
+    const ITEM_DB = {
+      "fire-stone":      { slug: "fire-stone",      de: "Feuerstein",      en: "Fire Stone",      locDe: "Prismania City Kaufhaus (4. Stock) — Rot / Blau / Gelb", locEn: "Celadon Dept. Store (4F) — Red / Blue / Yellow" },
+      "water-stone":     { slug: "water-stone",     de: "Wasserstein",     en: "Water Stone",     locDe: "Prismania City Kaufhaus (4. Stock) — Rot / Blau / Gelb", locEn: "Celadon Dept. Store (4F) — Red / Blue / Yellow" },
+      "thunder-stone":   { slug: "thunder-stone",   de: "Donnerstein",     en: "Thunder Stone",   locDe: "Prismania City Kaufhaus (4. Stock) — Rot / Blau / Gelb", locEn: "Celadon Dept. Store (4F) — Red / Blue / Yellow" },
+      "leaf-stone":      { slug: "leaf-stone",      de: "Blattstein",      en: "Leaf Stone",      locDe: "Prismania City Kaufhaus (4. Stock) — Rot / Blau / Gelb", locEn: "Celadon Dept. Store (4F) — Red / Blue / Yellow" },
+      "moon-stone":      { slug: "moon-stone",      de: "Mondstein",       en: "Moon Stone",      locDe: "Mondberg / Prismania-Spielhalle — Rot / Blau / Gelb", locEn: "Mt. Moon / Rocket Hideout — Red / Blue / Yellow" },
+      "sun-stone":       { slug: "sun-stone",       de: "Sonnenstein",     en: "Sun Stone",       locDe: "Käferturnier (1. Platz, Nationalpark) — Gold / Silber / Kristall", locEn: "Bug-Catching Contest 1st Prize — Gold / Silver / Crystal" },
+      "shiny-stone":     { slug: "shiny-stone",     de: "Leuchtstein",     en: "Shiny Stone",     locDe: "Eiseninsel / Route 228 — Diamant / Perl / Platin", locEn: "Iron Island / Route 228 — Diamond / Pearl / Platinum" },
+      "dusk-stone":      { slug: "dusk-stone",      de: "Finsterstein",    en: "Dusk Stone",      locDe: "Galaktik-Lagerhaus (Schleiede) / Siegesstraße — D/P/Pt", locEn: "Galactic Warehouse / Victory Road — D/P/Pt" },
+      "dawn-stone":      { slug: "dawn-stone",      de: "Funkelstein",     en: "Dawn Stone",      locDe: "Kraterberg / Route 225 — Diamant / Perl / Platin", locEn: "Mt. Coronet / Route 225 — Diamond / Pearl / Platinum" },
+      "ice-stone":       { slug: "ice-stone",       de: "Eisstein",        en: "Ice Stone",       locDe: "Po'u (Team Skull-Versteck) — Sonne / Mond / US / UM", locEn: "Po Town (Shady House) — Sun / Moon / US / UM" },
+      "kings-rock":      { slug: "kings-rock",      de: "King-Stein",      en: "King's Rock",     locDe: "Flegmon-Brunnen (Untergeschoss) — Gold / Silber / Kristall", locEn: "Slowpoke Well (B2F) — Gold / Silver / Crystal" },
+      "metal-coat":      { slug: "metal-coat",      de: "Metallmantel",    en: "Metal Coat",      locDe: "M.S. Aqua (Kanto-Fähre) — Gold / Silber / Kristall", locEn: "S.S. Aqua — Gold / Silver / Crystal" },
+      "dragon-scale":    { slug: "dragon-scale",    de: "Drachenhaut",     en: "Dragon Scale",    locDe: "Kesselberg / Wilde Seeper (2%) — Gold / Silber / Kristall", locEn: "Mt. Mortar / Wild Horsea — Gold / Silver / Crystal" },
+      "up-grade":        { slug: "up-grade",        de: "Up-Grade",        en: "Up-Grade",        locDe: "Silph Co. (Saffronia City) — Gold / Silber / Kristall", locEn: "Silph Co. (Saffron City) — Gold / Silver / Crystal" },
+      "dubious-disc":    { slug: "dubious-disc",    de: "Dubiosdisc",      en: "Dubious Disc",    locDe: "Route 225 / Galaktik-Zentrale (Platin) — D/P/Pt", locEn: "Route 225 / Galactic HQ (Pt) — D/P/Pt" },
+      "protector":       { slug: "protector",       de: "Schützer",        en: "Protector",       locDe: "Route 228 / Eiseninsel (Platin) — D/P/Pt", locEn: "Route 228 / Iron Island (Pt) — D/P/Pt" },
+      "electirizer":     { slug: "electirizer",     de: "Stromisierer",    en: "Electirizer",     locDe: "Windkraftwerk (Wilde Elekid, Feuerrot im Slot) — D/P/Pt", locEn: "Valley Windworks (Wild Elekid) — D/P/Pt" },
+      "magmarizer":      { slug: "magmarizer",      de: "Magmaisierer",    en: "Magmarizer",      locDe: "Feuriohütte (Wilde Magby, Blattgrün im Slot) — D/P/Pt", locEn: "Fuego Ironworks (Wild Magby) — D/P/Pt" },
+      "razor-claw":      { slug: "razor-claw",      de: "Scharfklaue",     en: "Razor Claw",      locDe: "Siegesstraße / Route 224 — Diamant / Perl / Platin", locEn: "Victory Road / Route 224 — Diamond / Pearl / Platinum" },
+      "razor-fang":      { slug: "razor-fang",      de: "Scharfzahn",      en: "Razor Fang",      locDe: "Duellpark (48 GP) / Route 214 (Platin) — D/P/Pt", locEn: "Battle Park (48 BP) / Route 214 (Pt) — D/P/Pt" },
+      "reaper-cloth":    { slug: "reaper-cloth",    de: "Düsterumhang",    en: "Reaper Cloth",    locDe: "Route 229 / Scheidequelle (Platin) — D/P/Pt", locEn: "Route 229 / Turnback Cave (Pt) — D/P/Pt" },
+      "deep-sea-tooth":  { slug: "deep-sea-tooth",  de: "Abysszahn",       en: "Deep Sea Tooth",  locDe: "Kapitän Brigg (Scanner-Tausch in Graphitport) — R/S/Sm", locEn: "Capt. Stern (Scanner trade, Slateport) — R/S/E" },
+      "deep-sea-scale":  { slug: "deep-sea-scale",  de: "Abyssplatte",     en: "Deep Sea Scale",  locDe: "Kapitän Brigg (Scanner-Tausch in Graphitport) — R/S/Sm", locEn: "Capt. Stern (Scanner trade, Slateport) — R/S/E" },
+      "prism-scale":     { slug: "prism-scale",     de: "Schönschuppe",    en: "Prism Scale",     locDe: "Route 13 / Ondula — Schwarz / Weiß / S2 / W2", locEn: "Route 13 / Undella Town — Black / White / B2 / W2" },
+      "sea-incense":     { slug: "sea-incense",     de: "Seerauch",        en: "Sea Incense",     locDe: "Pyroberg (Innenbereich) — Rubin / Saphir / Smaragd", locEn: "Mt. Pyre (Interior) — Ruby / Sapphire / Emerald" },
+      "sachet":          { slug: "sachet",          de: "Duftbeutel",      en: "Sachet",          locDe: "Relievera City / Kampfhaus (32 GP) — X / Y", locEn: "Cyllage City / Battle Maison (32 BP) — X / Y" },
+      "whipped-dream":   { slug: "whipped-dream",   de: "Sahnehäubchen",   en: "Whipped Dream",   locDe: "Relievera City / Kampfhaus (32 GP) — X / Y", locEn: "Cyllage City / Battle Maison (32 BP) — X / Y" },
+      "oval-stone":      { slug: "oval-stone",      de: "Ovaler Stein",    en: "Oval Stone",      locDe: "Turm der Ruhenden / Wilde Wonneira — D/P/Pt", locEn: "Lost Tower / Wild Happiny — D/P/Pt" },
+      "sweet-apple":     { slug: "sweet-apple",     de: "Süßer Apfel",     en: "Sweet Apple",     locDe: "Claw City (Junge links) — Pokémon Schild", locEn: "Hammerlocke — Pokémon Shield" },
+      "tart-apple":      { slug: "tart-apple",      de: "Saurer Apfel",    en: "Tart Apple",      locDe: "Claw City (Junge links) — Pokémon Schwert", locEn: "Hammerlocke — Pokémon Sword" },
+      "syrupy-apple":    { slug: "syrupy-apple",    de: "Sirupapfel",      en: "Syrupy Apple",    locDe: "Apfelhügel (Stand) — Karmesin / Purpur (Türkisgrüne Maske)", locEn: "Mossfell Confluence — Scarlet / Violet (Teal Mask)" },
+      "cracked-pot":     { slug: "cracked-pot",     de: "Rissige Kanne",   en: "Cracked Pot",     locDe: "Passbeck (Dachboden / Händler) — Schwert / Schild", locEn: "Stow-on-Side — Sword / Shield" },
+      "chipped-pot":     { slug: "chipped-pot",     de: "Löchrige Kanne",  en: "Chipped Pot",     locDe: "Passbeck (Händler) — Schwert / Schild", locEn: "Stow-on-Side — Sword / Shield" },
+      "galarica-cuff":   { slug: "galarica-cuff",   de: "Galar-Reif",      en: "Galarica Cuff",   locDe: "Rüstungsinsel (8 Galarnuss-Zweige) — Schwert / Schild DLC", locEn: "Isle of Armor (8 Galarica Twigs) — SwSh DLC" },
+      "galarica-wreath": { slug: "galarica-wreath", de: "Galar-Kranz",     en: "Galarica Wreath", locDe: "Kronen-Schneelande (15 Galarnuss-Zweige) — Schwert / Schild DLC", locEn: "Crown Tundra (15 Galarica Twigs) — SwSh DLC" },
+      "black-augurite":  { slug: "black-augurite",  de: "Schwarzaugit",    en: "Black Augurite",  locDe: "Wilde Georok / Ursaluna-Schatzsuche — Legenden: Arceus", locEn: "Wild Graveler / Ursaluna Digging — Legends: Arceus" },
+      "peat-block":      { slug: "peat-block",      de: "Torfblock",       en: "Peat Block",      locDe: "Rotes Sumpfland (Ursaluna-Schatzsuche) — Legenden: Arceus", locEn: "Crimson Mirelands (Ursaluna Digging) — Legends: Arceus" },
+      "auspicious-armor":{ slug: "auspicious-armor",de: "Glorienrüstung",  en: "Auspicious Armor",locDe: "Pinchores (10 Bronzel-Splitter tauschen) — Pokémon Karmesin", locEn: "Zapapico (10 Bronzor Fragments) — Pokémon Scarlet" },
+      "malicious-armor": { slug: "malicious-armor", de: "Fluchrüstung",    en: "Malicious Armor", locDe: "Pinchores (10 Fatalitee-Splitter tauschen) — Pokémon Purpur", locEn: "Zapapico (10 Sinistea Chips) — Pokémon Violet" },
+      "metal-alloy":     { slug: "metal-alloy",     de: "Metalllegierung", en: "Metal Alloy",     locDe: "Blaubeer-Akademie (Schulkiosk, 300 BP) — Karmesin / Purpur DLC", locEn: "Blueberry Academy (School Store) — Scarlet / Violet DLC" }
+    };
+
+    function resolveItemObjects(itemStr) {
+      if (!itemStr) return [];
+      const parts = itemStr.split(/[\/,+]/).map(s => s.trim()).filter(Boolean);
+      const results = [];
+      for (const rawPart of parts) {
+        const clean = rawPart.replace(/\(.*?\)/g, "").trim().toLowerCase();
+        if (!clean) continue;
+        let matched = ITEM_DB[clean];
+        if (!matched) {
+          matched = Object.values(ITEM_DB).find(
+            it => it.de.toLowerCase() === clean || it.en.toLowerCase() === clean || clean.includes(it.de.toLowerCase()) || clean.includes(it.en.toLowerCase())
+          );
+        }
+        if (matched) {
+          results.push({ ...matched, label: rawPart });
+        } else {
+          const guessedSlug = clean.replace(/\s+/g, "-");
+          results.push({ slug: guessedSlug, de: rawPart, en: rawPart, label: rawPart, locDe: "", locEn: "" });
+        }
+      }
+      return results;
+    }
+
+    // SVG Pokéball Helper
+    function renderPokeballSvg(size = 13, active = true) {
+      const topFill = active ? "#e06c75" : "none";
+      const strokeCol = active ? "#ebebeb" : "#787880";
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${strokeCol}" stroke-width="2" aria-hidden="true">
+        <path d="M3 12a9 9 0 0 1 18 0H3z" fill="${topFill}" stroke="none"/>
+        <circle cx="12" cy="12" r="9"/>
+        <line x1="3" y1="12" x2="9" y2="12"/>
+        <line x1="15" y1="12" x2="21" y2="12"/>
+        <circle cx="12" cy="12" r="3" fill="#202022"/>
+      </svg>`;
+    }
 
     // All 28 Icognito / Unown Forms: A-Z (Gen 2) + ! and ? (Gen 3)
     const UNOWN_FORMS = [
-      { id: "A", label: "A", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "B", label: "B", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "C", label: "C", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "D", label: "D", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "E", label: "E", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "F", label: "F", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "G", label: "G", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "H", label: "H", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "I", label: "I", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "J", label: "J", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "K", label: "K", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "L", label: "L", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "M", label: "M", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "N", label: "N", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "O", label: "O", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "P", label: "P", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "Q", label: "Q", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "R", label: "R", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "S", label: "S", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "T", label: "T", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "U", label: "U", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "V", label: "V", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "W", label: "W", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "X", label: "X", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "Y", label: "Y", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "Z", label: "Z", gen: 2, origin: "Gen 2 • Alph" },
-      { id: "!", label: "!", gen: 3, origin: "Gen 3 • Tanoby / Solaceon" },
-      { id: "?", label: "?", gen: 3, origin: "Gen 3 • Tanoby / Solaceon" }
+      { id: "A", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "B", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "C", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "D", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "E", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "F", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "G", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "H", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "I", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "J", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "K", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "L", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "M", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "N", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "O", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "P", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "Q", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "R", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "S", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "T", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "U", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "V", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "W", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "X", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "Y", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "Z", gen: 2, gameDe: "Gold / Silber / Kristall (Alph-Ruinen)", gameEn: "Gold / Silver / Crystal (Ruins of Alph)" },
+      { id: "!", gen: 3, gameDe: "Gen 3: Feuerrot / Blattgrün (Tanoby-Kammern)", gameEn: "Gen 3: FireRed / LeafGreen (Tanoby Chambers)" },
+      { id: "?", gen: 3, gameDe: "Gen 3: Feuerrot / Blattgrün (Tanoby-Kammern)", gameEn: "Gen 3: FireRed / LeafGreen (Tanoby Chambers)" }
     ];
 
-    // Custom Geometric Unown / Icognito Rune SVG Paths (48x48 viewBox)
     const UNOWN_SVG_PATHS = {
       "A": `<path d="M24 8 L13 38 M24 8 L35 38 M17 28 H31" /><circle cx="24" cy="21" r="5.5"/><circle cx="24" cy="21" r="1.8" fill="currentColor" stroke="none"/>`,
       "B": `<path d="M16 9 V39 M16 9 H27 C32 9 32 22 25 22 H16 M16 22 H28 C34 22 34 39 27 39 H16" /><circle cx="24" cy="15.5" r="4"/><circle cx="24" cy="15.5" r="1.4" fill="currentColor" stroke="none"/>`,
@@ -1047,162 +1627,384 @@
       "?": `<path d="M17 15 C17 7 31 7 31 15 C31 20 24 21 24 26" /><circle cx="24" cy="35" r="6"/><circle cx="24" cy="35" r="2" fill="currentColor" stroke="none"/>`
     };
 
-    function renderUnownSvg(char, size = 40) {
+    function renderUnownSvg(char, size = 38) {
       const inner = UNOWN_SVG_PATHS[char] || UNOWN_SVG_PATHS["?"];
       return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
     }
 
-    // Built-in core names so #0201 Icognito / Unown & key species work offline immediately
-    const FALLBACK_NAMES = {
-      1:   { de: "Bisasam", en: "Bulbasaur" },
-      4:   { de: "Glumanda", en: "Charmander" },
-      7:   { de: "Schiggy", en: "Squirtle" },
-      25:  { de: "Pikachu", en: "Pikachu" },
-      133: { de: "Evoli", en: "Eevee" },
-      150: { de: "Mewtu", en: "Mewtwo" },
-      151: { de: "Mew", en: "Mew" },
-      201: { de: "Icognito", en: "Unown" },
-      249: { de: "Lugia", en: "Lugia" },
-      250: { de: "Ho-Oh", en: "Ho-Oh" },
-      251: { de: "Celebi", en: "Celebi" },
-      384: { de: "Rayquaza", en: "Rayquaza" },
-      386: { de: "Deoxys", en: "Deoxys" },
-      493: { de: "Arceus", en: "Arceus" },
-      649: { de: "Genesect", en: "Genesect" },
-      721: { de: "Volcanion", en: "Volcanion" },
-      807: { de: "Zeraora", en: "Zeraora" },
-      905: { de: "Cupidos", en: "Enamorus" },
-      1025:{ de: "Infamomo", en: "Pecharunt" }
+    // Built-in Forms, Regional Variants, Gender Differences, Patterns & Costumes (displayed next to base Pokémon when toggle is ON)
+    const BUILTIN_VARIANTS = {
+      3:   [{ key: "3-f", de: "Bisaflor ♀ (Weiblich)", en: "Venusaur ♀ (Female)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/3.png", game: "Ab Gen 4 (Samen aus der Blüte)" }],
+      19:  [{ key: "19-alola", de: "Alola-Rattfratz", en: "Alolan Rattata", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10091.png", game: "Sonne / Mond / US / UM (Nacht)" }],
+      20:  [{ key: "20-alola", de: "Alola-Rattikarl", en: "Alolan Raticate", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10092.png", game: "Sonne / Mond / US / UM (Lv. 20 Nacht)" }],
+      25:  [
+        { key: "25-f", de: "Pikachu ♀ (Herzschweif)", en: "Pikachu ♀ (Heart Tail)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/25.png", game: "Ab Gen 4 (Gekerbte Schwanzspitze)" },
+        { key: "25-cap-orig", de: "Pikachu (Original-Kappe)", en: "Pikachu (Original Cap)", tag: "Kostüm / Kappe", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10094.png", game: "US/UM QR-Code / Schwert & Schild" },
+        { key: "25-cap-world", de: "Pikachu (Weltreise-Kappe)", en: "Pikachu (World Cap)", tag: "Kostüm / Kappe", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10160.png", game: "Schwert / Schild Seriencode" }
+      ],
+      26:  [
+        { key: "26-f", de: "Raichu ♀ (Weiblich)", en: "Raichu ♀ (Female)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/26.png", game: "Ab Gen 4 (Abgeflachte Schwanzspitze)" },
+        { key: "26-alola", de: "Alola-Raichu", en: "Alolan Raichu", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10100.png", game: "Sonne / Mond / US / UM (Donnerstein in Alola)" }
+      ],
+      27:  [{ key: "27-alola", de: "Alola-Sandan", en: "Alolan Sandshrew", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10101.png", game: "Mond / Ultramond (Mount Lanakila)" }],
+      28:  [{ key: "28-alola", de: "Alola-Sandamer", en: "Alolan Sandslash", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10102.png", game: "Mond / Ultramond (Eisstein)" }],
+      37:  [{ key: "37-alola", de: "Alola-Vulpix", en: "Alolan Vulpix", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10103.png", game: "Sonne / Ultrasonne (Mount Lanakila)" }],
+      38:  [{ key: "38-alola", de: "Alola-Vulnona", en: "Alolan Ninetales", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10104.png", game: "Sonne / Ultrasonne (Eisstein)" }],
+      50:  [{ key: "50-alola", de: "Alola-Digda", en: "Alolan Diglett", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10105.png", game: "Sonne / Mond / US / UM" }],
+      51:  [{ key: "51-alola", de: "Alola-Digdri", en: "Alolan Dugtrio", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10106.png", game: "Sonne / Mond / US / UM (Lv. 26)" }],
+      52:  [
+        { key: "52-alola", de: "Alola-Mauzi", en: "Alolan Meowth", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10107.png", game: "Sonne / Mond / US / UM" },
+        { key: "52-galar", de: "Galar-Mauzi", en: "Galarian Meowth", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10161.png", game: "Schwert / Schild (Route 4)" }
+      ],
+      53:  [{ key: "53-alola", de: "Alola-Snobilikat", en: "Alolan Persian", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10108.png", game: "Sonne / Mond (Freundschaft)" }],
+      58:  [{ key: "58-hisui", de: "Hisui-Fukano", en: "Hisuian Growlithe", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10229.png", game: "Pokémon-Legenden: Arceus (Kobalt-Küstenland)" }],
+      59:  [{ key: "59-hisui", de: "Hisui-Arkani", en: "Hisuian Arcanine", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10230.png", game: "Pokémon-Legenden: Arceus (Feuerstein)" }],
+      77:  [{ key: "77-galar", de: "Galar-Ponita", en: "Galarian Ponyta", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10162.png", game: "Pokémon Schild (Wirrschein-Wald)" }],
+      78:  [{ key: "78-galar", de: "Galar-Gallopa", en: "Galarian Rapidash", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10163.png", game: "Pokémon Schild (Lv. 40)" }],
+      79:  [{ key: "79-galar", de: "Galar-Flegmon", en: "Galarian Slowpoke", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png", game: "Schwert / Schild (Brassbury-Bahnhof)" }],
+      80:  [{ key: "80-galar", de: "Galar-Lahmus", en: "Galarian Slowbro", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10165.png", game: "Rüstungsinsel (Galar-Reif)" }],
+      83:  [{ key: "83-galar", de: "Galar-Porenta", en: "Galarian Farfetch'd", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10166.png", game: "Pokémon Schwert (Route 5)" }],
+      88:  [{ key: "88-alola", de: "Alola-Sleima", en: "Alolan Grimer", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10112.png", game: "Sonne / Mond / US / UM" }],
+      89:  [{ key: "89-alola", de: "Alola-Sleimok", en: "Alolan Muk", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10113.png", game: "Sonne / Mond / US / UM (Lv. 38)" }],
+      100: [{ key: "100-hisui", de: "Hisui-Voltobal", en: "Hisuian Voltorb", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10231.png", game: "Pokémon-Legenden: Arceus (Kraterberg-Hochland)" }],
+      101: [{ key: "101-hisui", de: "Hisui-Lektrobal", en: "Hisuian Electrode", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10232.png", game: "Pokémon-Legenden: Arceus (Blattstein)" }],
+      103: [{ key: "103-alola", de: "Alola-Kokowei", en: "Alolan Exeggutor", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10114.png", game: "Sonne / Mond / US / UM (Blattstein in Alola)" }],
+      105: [{ key: "105-alola", de: "Alola-Knogga", en: "Alolan Marowak", tag: "Regional (Alola)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10115.png", game: "Sonne / Mond / US / UM (Lv. 28 Nacht)" }],
+      110: [{ key: "110-galar", de: "Galar-Smogmog", en: "Galarian Weezing", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10167.png", game: "Schwert / Schild (Lv. 35 in Galar)" }],
+      122: [{ key: "122-galar", de: "Galar-Pantimos", en: "Galarian Mr. Mime", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10168.png", game: "Schwert / Schild (Route 10)" }],
+      123: [{ key: "123-f", de: "Sichlor ♀ (Weiblich)", en: "Scyther ♀ (Female)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/123.png", game: "Ab Gen 4 (Größerer Hinterleib)" }],
+      128: [
+        { key: "128-paldea", de: "Paldea-Tauros (Gefecht)", en: "Paldean Tauros (Combat)", tag: "Regional (Paldea)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10250.png", game: "Karmesin / Purpur (Östliche Zone 2)" },
+        { key: "128-blaze", de: "Paldea-Tauros (Flammen)", en: "Paldean Tauros (Blaze)", tag: "Regional (Paldea)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10251.png", game: "Nur Pokémon Karmesin" },
+        { key: "128-aqua", de: "Paldea-Tauros (Fluten)", en: "Paldean Tauros (Aqua)", tag: "Regional (Paldea)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10252.png", game: "Nur Pokémon Purpur" }
+      ],
+      130: [{ key: "130-f", de: "Garados ♀ (Weiße Barteln)", en: "Gyarados ♀ (White Whiskers)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/130.png", game: "Ab Gen 4" }],
+      133: [{ key: "133-f", de: "Evoli ♀ (Herzschweif)", en: "Eevee ♀ (Heart Tail)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/133.png", game: "Ab LGPE / Gen 8" }],
+      144: [{ key: "144-galar", de: "Galar-Arktos", en: "Galarian Articuno", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10169.png", game: "Kronen-Schneelande (Schwert / Schild DLC)" }],
+      145: [{ key: "145-galar", de: "Galar-Zapdos", en: "Galarian Zapdos", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10170.png", game: "Naturzone (Schwert / Schild DLC)" }],
+      146: [{ key: "146-galar", de: "Galar-Lavados", en: "Galarian Moltres", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10171.png", game: "Rüstungsinsel (Schwert / Schild DLC)" }],
+      157: [{ key: "157-hisui", de: "Hisui-Tornupto", en: "Hisuian Typhlosion", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10233.png", game: "Pokémon-Legenden: Arceus (Lv. 36)" }],
+      194: [{ key: "194-paldea", de: "Paldea-Felino", en: "Paldean Wooper", tag: "Regional (Paldea)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10253.png", game: "Karmesin / Purpur (Südliche Zone 1)" }],
+      199: [{ key: "199-galar", de: "Galar-Laschoking", en: "Galarian Slowking", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10172.png", game: "Kronen-Schneelande (Galar-Kranz)" }],
+      201: UNOWN_FORMS.map(u => ({
+        key: `201-${u.id}`,
+        de: `Icognito (${u.id})`,
+        en: `Unown (${u.id})`,
+        tag: u.gen === 3 ? "Form (Gen 3 !/?)" : "Form (Gen 2 A–Z)",
+        unownChar: u.id,
+        game: u.gameDe
+      })),
+      202: [{ key: "202-f", de: "Woingenau ♀ (Lippenstift)", en: "Wobbuffet ♀ (Lipstick)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/202.png", game: "Ab Gen 4" }],
+      211: [{ key: "211-hisui", de: "Hisui-Baldorfish", en: "Hisuian Qwilfish", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10234.png", game: "Pokémon-Legenden: Arceus (Kobalt-Küstenland)" }],
+      214: [{ key: "214-f", de: "Skaraborn ♀ (Herzhorn)", en: "Heracross ♀ (Heart Horn)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/214.png", game: "Ab Gen 4" }],
+      215: [{ key: "215-hisui", de: "Hisui-Sniebel", en: "Hisuian Sneasel", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10235.png", game: "Pokémon-Legenden: Arceus (Kraterberg-Hochland)" }],
+      222: [{ key: "222-galar", de: "Galar-Corasonn", en: "Galarian Corsola", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10173.png", game: "Pokémon Schild (Riesenspiegel)" }],
+      263: [{ key: "263-galar", de: "Galar-Zigzachs", en: "Galarian Zigzagoon", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10174.png", game: "Schwert / Schild (Route 2 / Route 3)" }],
+      264: [{ key: "264-galar", de: "Galar-Geradaks", en: "Galarian Linoone", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10175.png", game: "Schwert / Schild (Lv. 20)" }],
+      351: [
+        { key: "351-sunny", de: "Formeo (Sonnenform)", en: "Castform (Sunny)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10013.png", game: "Wetter-Institut (Sonne)" },
+        { key: "351-rainy", de: "Formeo (Regenform)", en: "Castform (Rainy)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10014.png", game: "Wetter-Institut (Regen)" },
+        { key: "351-snowy", de: "Formeo (Schneeform)", en: "Castform (Snowy)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10015.png", game: "Wetter-Institut (Hagel / Schnee)" }
+      ],
+      386: [
+        { key: "386-atk", de: "Deoxys (Angriffsform)", en: "Deoxys (Attack)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10001.png", game: "OR/AS (Meteoriten in Laubwechselfeld)" },
+        { key: "386-def", de: "Deoxys (Verteidigungsform)", en: "Deoxys (Defense)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10002.png", game: "OR/AS (Meteoriten in Laubwechselfeld)" },
+        { key: "386-spd", de: "Deoxys (Initiativeform)", en: "Deoxys (Speed)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10003.png", game: "OR/AS (Meteoriten in Laubwechselfeld)" }
+      ],
+      412: [
+        { key: "412-sandy", de: "Burmy (Sandumhang)", en: "Burmy (Sandy Cloak)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/412-sandy.png", game: "D/P/Pt (Kampf in Höhle / Strand)" },
+        { key: "412-trash", de: "Burmy (Lumpenumhang)", en: "Burmy (Trash Cloak)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/412-trash.png", game: "D/P/Pt (Kampf in Gebäude)" }
+      ],
+      413: [
+        { key: "413-sandy", de: "Burmadame (Sandumhang)", en: "Wormadam (Sandy Cloak)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10004.png", game: "D/P/Pt (Weibliches Burmy Sandumhang Lv. 20)" },
+        { key: "413-trash", de: "Burmadame (Lumpenumhang)", en: "Wormadam (Trash Cloak)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10005.png", game: "D/P/Pt (Weibliches Burmy Lumpenumhang Lv. 20)" }
+      ],
+      422: [{ key: "422-east", de: "Schalellos (Östliches Meer)", en: "Shellos (East Sea)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/422-east.png", game: "D/P/Pt (Östlich vom Kraterberg)" }],
+      423: [{ key: "423-east", de: "Gastrodon (Östliches Meer)", en: "Gastrodon (East Sea)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/423-east.png", game: "D/P/Pt (Östlich vom Kraterberg)" }],
+      449: [{ key: "449-f", de: "Hippopotas ♀ (Weiblich)", en: "Hippopotas ♀ (Female)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/449.png", game: "D/P/Pt (Maniac-Tunnel — inverses Muster)" }],
+      450: [{ key: "450-f", de: "Hippoterus ♀ (Dunkelgrau)", en: "Hippowdon ♀ (Dark Gray)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/450.png", game: "D/P/Pt (Route 228)" }],
+      479: [
+        { key: "479-heat", de: "Hitze-Rotom", en: "Heat Rotom", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10008.png", game: "Ab Platin (Mikrowelle)" },
+        { key: "479-wash", de: "Wasch-Rotom", en: "Wash Rotom", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10009.png", game: "Ab Platin (Waschmaschine)" },
+        { key: "479-frost", de: "Frost-Rotom", en: "Frost Rotom", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10010.png", game: "Ab Platin (Kühlschrank)" },
+        { key: "479-fan", de: "Wirbel-Rotom", en: "Fan Rotom", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10011.png", game: "Ab Platin (Ventilator)" },
+        { key: "479-mow", de: "Schneid-Rotom", en: "Mow Rotom", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10012.png", game: "Ab Platin (Rasenmäher)" }
+      ],
+      503: [{ key: "503-hisui", de: "Hisui-Admurai", en: "Hisuian Samurott", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10236.png", game: "Pokémon-Legenden: Arceus (Lv. 36)" }],
+      521: [{ key: "521-f", de: "Fasasnob ♀ (Braun)", en: "Unfezant ♀ (Brown)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/521.png", game: "Schwarz / Weiß (Ohne rosa Maske)" }],
+      549: [{ key: "549-hisui", de: "Hisui-Dressella", en: "Hisuian Lilligant", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10237.png", game: "Pokémon-Legenden: Arceus (Sonnenstein)" }],
+      550: [
+        { key: "550-blue", de: "Barschuft (Blaulinig)", en: "Basculin (Blue-Striped)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10016.png", game: "Weiß / Weiß 2" },
+        { key: "550-white", de: "Barschuft (Weißlinig)", en: "Basculin (White-Striped)", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10247.png", game: "Legenden: Arceus (Kobalt-Küstenland)" }
+      ],
+      554: [{ key: "554-galar", de: "Galar-Flampion", en: "Galarian Darumaka", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10176.png", game: "Pokémon Schwert (Route 8 / Route 10)" }],
+      555: [{ key: "555-galar", de: "Galar-Flampivian", en: "Galarian Darmanitan", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10177.png", game: "Pokémon Schwert (Eisstein)" }],
+      562: [{ key: "562-galar", de: "Galar-Makabaja", en: "Galarian Yamask", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10179.png", game: "Schwert / Schild (Route 6)" }],
+      570: [{ key: "570-hisui", de: "Hisui-Zorua", en: "Hisuian Zorua", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10238.png", game: "Pokémon-Legenden: Arceus (Weißes Frostland)" }],
+      571: [{ key: "571-hisui", de: "Hisui-Zoroark", en: "Hisuian Zoroark", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10239.png", game: "Pokémon-Legenden: Arceus (Lv. 30)" }],
+      585: [
+        { key: "585-summer", de: "Sesokitz (Sommerform)", en: "Deerling (Summer)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/585-summer.png", game: "S/W (Sommer) / Karmesin & Purpur (Süd/Ost)" },
+        { key: "585-autumn", de: "Sesokitz (Herbstform)", en: "Deerling (Autumn)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/585-autumn.png", game: "S/W (Herbst) / Karmesin & Purpur (West)" },
+        { key: "585-winter", de: "Sesokitz (Winterform)", en: "Deerling (Winter)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/585-winter.png", game: "S/W (Winter) / Karmesin & Purpur (Nord)" }
+      ],
+      586: [
+        { key: "586-summer", de: "Kronjuwild (Sommerform)", en: "Sawsbuck (Summer)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/586-summer.png", game: "S/W (Sommer) / Karmesin & Purpur" },
+        { key: "586-autumn", de: "Kronjuwild (Herbstform)", en: "Sawsbuck (Autumn)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/586-autumn.png", game: "S/W (Herbst) / Karmesin & Purpur" },
+        { key: "586-winter", de: "Kronjuwild (Winterform)", en: "Sawsbuck (Winter)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/586-winter.png", game: "S/W (Winter) / Karmesin & Purpur" }
+      ],
+      592: [{ key: "592-f", de: "Quabbel ♀ (Rosa)", en: "Frillish ♀ (Pink)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/592.png", game: "Schwarz / Weiß (Surfer)" }],
+      593: [{ key: "593-f", de: "Apoquallyp ♀ (Rosa)", en: "Jellicent ♀ (Pink)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/593.png", game: "Schwarz / Weiß (Lv. 40)" }],
+      618: [{ key: "618-galar", de: "Galar-Flunschlik", en: "Galarian Stunfisk", tag: "Regional (Galar)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10180.png", game: "Schwert / Schild (Galar-Mine 2)" }],
+      628: [{ key: "628-hisui", de: "Hisui-Washakwil", en: "Hisuian Braviary", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10240.png", game: "Pokémon-Legenden: Arceus (Lv. 54)" }],
+      666: [
+        { key: "666-icy", de: "Vivillon (Frostmuster)", en: "Vivillon (Icy Snow)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/666-icy-snow.png", game: "X/Y (Region) / Karmesin & Purpur (Postkarte)" },
+        { key: "666-polar", de: "Vivillon (Schneefeldmuster)", en: "Vivillon (Polar)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/666-polar.png", game: "X/Y / Karmesin & Purpur (Postkarte)" },
+        { key: "666-continental", de: "Vivillon (Kontinentalmuster)", en: "Vivillon (Continental)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/666-continental.png", game: "X/Y (DE/Mitteleuropa)" },
+        { key: "666-marine", de: "Vivillon (Aquamarinmuster)", en: "Vivillon (Marine)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/666-marine.png", game: "X/Y / Karmesin & Purpur (Postkarte)" },
+        { key: "666-fancy", de: "Vivillon (Fantasie-Muster)", en: "Vivillon (Fancy)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/666-fancy.png", game: "Karmesin / Purpur (Standard in Paldea)" },
+        { key: "666-pokeball", de: "Vivillon (Pokéball-Muster)", en: "Vivillon (Poké Ball)", tag: "Kostüm / Event", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/666-poke-ball.png", game: "Event-Verteilung (Gen 6)" }
+      ],
+      668: [{ key: "668-f", de: "Pyroleo ♀ (Weiblich)", en: "Pyroar ♀ (Female)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/668.png", game: "X / Y (Leufeo Lv. 35)" }],
+      678: [{ key: "678-f", de: "Psiaugon ♀ (Weiß)", en: "Meowstic ♀ (Female)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10025.png", game: "X / Y (Weibliches Psiau Lv. 25)" }],
+      705: [{ key: "705-hisui", de: "Hisui-Viscargot", en: "Hisuian Sliggoo", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10241.png", game: "Pokémon-Legenden: Arceus (Lv. 40)" }],
+      706: [{ key: "706-hisui", de: "Hisui-Viscogon", en: "Hisuian Goodra", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10242.png", game: "Pokémon-Legenden: Arceus (Lv. 50 im Regen)" }],
+      713: [{ key: "713-hisui", de: "Hisui-Arktilas", en: "Hisuian Avalugg", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10243.png", game: "Pokémon-Legenden: Arceus (Lv. 37)" }],
+      724: [{ key: "724-hisui", de: "Hisui-Silvarro", en: "Hisuian Decidueye", tag: "Regional (Hisui)", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10244.png", game: "Pokémon-Legenden: Arceus (Lv. 36)" }],
+      741: [
+        { key: "741-pom", de: "Choreogel (Cheerleading)", en: "Oricorio (Pom-Pom)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10123.png", game: "Mele-Mele-Blumenmeer (Gelber Nektar)" },
+        { key: "741-pau", de: "Choreogel (Hula)", en: "Oricorio (Pa'u)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10124.png", game: "Royal Avenue (Rosa Nektar)" },
+        { key: "741-sensu", de: "Choreogel (Buyo)", en: "Oricorio (Sensu)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10125.png", game: "Poni-Blumenmeer (Violetter Nektar)" }
+      ],
+      745: [
+        { key: "745-night", de: "Wolwerock (Nachtform)", en: "Lycanroc (Midnight)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10126.png", game: "Mond / Ultramond (Nacht Lv. 25)" },
+        { key: "745-dusk", de: "Wolwerock (Zwielichtform)", en: "Lycanroc (Dusk)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10152.png", game: "US/UM / Karmesin & Purpur (Tempomacher-Wuffels)" }
+      ],
+      849: [{ key: "849-low", de: "Riffex (Tiefform)", en: "Toxtricity (Low Key)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10184.png", game: "Schwert / Schild (Ruhige Wesen Lv. 30)" }],
+      876: [{ key: "876-f", de: "Servol ♀ (Weiblich)", en: "Indeedee ♀ (Female)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10186.png", game: "Pokémon Schild (Wirrschein-Wald)" }],
+      902: [{ key: "902-f", de: "Salmagnis ♀ (Weiß)", en: "Basculegion ♀ (Female)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10248.png", game: "Legenden: Arceus (Weibliches Barschuft)" }],
+      916: [{ key: "916-f", de: "Fragrunz ♀ (Weiblich)", en: "Oinkologne ♀ (Female)", tag: "Geschlecht ♀/♂", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10254.png", game: "Karmesin / Purpur (Weibliches Ferkuli Lv. 18)" }],
+      925: [{ key: "925-three", de: "Famieps (Dreierfamilie)", en: "Maushold (Family of Three)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10257.png", game: "Karmesin / Purpur (1% seltene Entwicklung / Tera-Raid)" }],
+      931: [
+        { key: "931-blue", de: "Krawalloro (Blaues Gefieder)", en: "Squawkabilly (Blue)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10260.png", game: "Karmesin / Purpur (Mesalona City)" },
+        { key: "931-yellow", de: "Krawalloro (Gelbes Gefieder)", en: "Squawkabilly (Yellow)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10261.png", game: "Karmesin / Purpur (Fermanca City)" },
+        { key: "931-white", de: "Krawalloro (Weißes Gefieder)", en: "Squawkabilly (White)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10262.png", game: "Karmesin / Purpur (Moldrid)" }
+      ],
+      978: [
+        { key: "978-droopy", de: "Nigiragi (Hängende Form)", en: "Tatsugiri (Droopy)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10258.png", game: "Karmesin / Purpur (Casseroya-See)" },
+        { key: "978-stretchy", de: "Nigiragi (Gestreckte Form)", en: "Tatsugiri (Stretchy)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10259.png", game: "Karmesin / Purpur (Casseroya-See)" }
+      ],
+      982: [{ key: "982-three", de: "Dummimisel (Dreisegmentform)", en: "Dudunsparce (Three-Segment)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10255.png", game: "Karmesin / Purpur (1% seltene Entwicklung)" }],
+      1017: [
+        { key: "1017-wellspring", de: "Ogerpon (Brunnenmaske)", en: "Ogerpon (Wellspring Mask)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10273.png", game: "Karmesin / Purpur DLC (Kitakami)" },
+        { key: "1017-hearthflame", de: "Ogerpon (Ofenmaske)", en: "Ogerpon (Hearthflame Mask)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10274.png", game: "Karmesin / Purpur DLC (Kitakami)" },
+        { key: "1017-cornerstone", de: "Ogerpon (Fundamentmaske)", en: "Ogerpon (Cornerstone Mask)", tag: "Muster / Form", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10275.png", game: "Karmesin / Purpur DLC (Kitakami)" }
+      ]
     };
 
-    let speciesNames = { ...FALLBACK_NAMES };
+    // Curated Cross-Gen Evolution Lines & Special Notes
+    const CURATED_SPECIALS = {
+      1:   { de: "Bisasam", en: "Bulbasaur", t: ["grass","poison"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Bisaknosp", route: "Rot / Blau / Gelb: Alabastia (Prof. Eich) / Azuria City (Gelb)" },
+      4:   { de: "Glumanda", en: "Charmander", t: ["fire"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Glutexo", route: "Rot / Blau / Gelb: Alabastia (Prof. Eich) / Route 24 (Gelb)" },
+      7:   { de: "Schiggy", en: "Squirtle", t: ["water"], excl: "Starter (Rot/Blau/Gelb)", evo: "Lv. 16 → Schillok", route: "Rot / Blau / Gelb: Alabastia (Prof. Eich) / Orania City (Gelb)" },
+      25:  { de: "Pikachu", en: "Pikachu", t: ["electric"], excl: "Alle Editionen", evo: "Donnerstein → Raichu", item: "Donnerstein", xgen: "In Gen 2 paaren für Pichu (#172)", route: "Rot / Blau / Gelb: Vertania-Wald, Kraftwerk (Starter in Gelb)" },
+      37:  { de: "Vulpix", en: "Vulpix", t: ["fire"], excl: "Nur Blau (Gen 1)", evo: "Feuerstein → Vulnona", item: "Feuerstein", route: "Nur Blau: Route 7, Route 8, Pokémon-Haus" },
+      41:  { de: "Zubat", en: "Zubat", t: ["poison","flying"], excl: "Alle Editionen", evo: "Lv. 22 → Golbat", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 zu Iksbat (#169) entwickeln!", route: "Rot / Blau / Gelb: Mondberg, Felstunnel, Seeschauminseln" },
+      42:  { de: "Golbat", en: "Golbat", t: ["poison","flying"], excl: "Alle Editionen", evo: "Freundschaft (ab Gen 2) → Iksbat", xgen: "⚡ Extra Dupe in Gen 1 fangen & in Gen 2 per Freundschaft entwickeln!", route: "Rot / Blau / Gelb: Seeschauminseln, Azuria-Höhle, Siegesstraße" },
+      43:  { de: "Myrapla", en: "Oddish", t: ["grass","poison"], excl: "Nur Rot (Gen 1)", evo: "Lv. 21 → Duflor", xgen: "⚡ 2 extra Dupes in Rot fangen (für Giflor + Blubella in Gen 2!)", route: "Nur Rot: Route 5, 6, 7, 12, 13, 14, 15, 24, 25" },
+      44:  { de: "Duflor", en: "Gloom", t: ["grass","poison"], excl: "Nur Rot (Gen 1)", evo: "Blattstein → Giflor / Sonnenstein (Gen 2) → Blubella", item: "Blattstein / Sonnenstein", xgen: "⚡ Extra Dupe aus Rot in Gen 2 mit Sonnenstein zu Blubella (#182) entwickeln!", route: "Nur Rot: Route 12, 13, 14, 15" },
+      56:  { de: "Menki", en: "Mankey", t: ["fighting"], excl: "Nur Rot (Gen 1)", evo: "Lv. 28 → Rasaff", xgen: "⚡ Extra Dupe in Rot fangen → bis Gen 9 zu Epitaff (#979) entwickeln!", route: "Nur Rot: Route 5, 6, 7, 8 (Gelb: Route 3, 4, 22)" },
+      57:  { de: "Rasaff", en: "Primeape", t: ["fighting"], excl: "Nur Rot (Gen 1)", evo: "20x Zornesfaust (Gen 9) → Epitaff", xgen: "⚡ Extra Dupe aus Rot in Karmesin/Purpur zu Epitaff (#979) entwickeln!", route: "Nur Rot: Azuria-Höhle" },
+      58:  { de: "Fukano", en: "Growlithe", t: ["fire"], excl: "Nur Rot (Gen 1)", evo: "Feuerstein → Arkani", item: "Feuerstein", route: "Nur Rot: Route 7, 8, Pokémon-Haus" },
+      60:  { de: "Quapsel", en: "Poliwag", t: ["water"], excl: "Alle Editionen", evo: "Lv. 25 → Quaputzi", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit King-Stein zu Quaxo (#186)!", route: "Rot / Blau / Gelb: Angeln (Superangel) Route 6, 10, 22, Azuria City" },
+      61:  { de: "Quaputzi", en: "Poliwhirl", t: ["water"], excl: "Alle Editionen", evo: "Wasserstein → Quappo / Tausch + King-Stein (Gen 2) → Quaxo", item: "Wasserstein / King-Stein", xgen: "⚡ Extra Dupe aus Gen 1 in Gen 2 per Tausch + King-Stein zu Quaxo (#186)!", route: "Rot / Blau / Gelb: Route 10, Azuria-Höhle (Superangel)" },
+      79:  { de: "Flegmon", en: "Slowpoke", t: ["water","psychic"], excl: "Alle Editionen", evo: "Lv. 37 → Lahmus / Tausch + King-Stein (Gen 2) → Laschoking", item: "King-Stein", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit King-Stein zu Laschoking (#199)!", route: "Rot / Blau / Gelb: Route 10, Seeschauminseln, Azuria-Höhle" },
+      82:  { de: "Magneton", en: "Magneton", t: ["electric","steel"], excl: "Alle Editionen", evo: "Donnerstein / Magnetfeld (ab Gen 4) → Magnezone", item: "Donnerstein", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 (Kraterberg) zu Magnezone (#462)!", route: "Rot / Blau / Gelb: Kraftwerk, Azuria-Höhle" },
+      95:  { de: "Onix", en: "Onix", t: ["rock","ground"], excl: "Alle Editionen", evo: "Tausch + Metallmantel (ab Gen 2) → Stahlos", item: "Metallmantel", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit Metallmantel zu Stahlos (#208)!", route: "Rot / Blau / Gelb: Felstunnel, Siegesstraße" },
+      108: { de: "Schlurp", en: "Lickitung", t: ["normal"], excl: "Alle Editionen", evo: "Lv.-Up mit Walzer (ab Gen 4) → Schlurplek", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Walzer zu Schlurplek (#463)!", route: "Rot / Blau / Gelb: Route 18 (Ingame-Tausch gegen Enton / Flegmon)" },
+      112: { de: "Rizeros", en: "Rhydon", t: ["ground","rock"], excl: "Alle Editionen", evo: "Tausch + Schützer (ab Gen 4) → Rihornior", item: "Schützer", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Schützer zu Rihornior (#464)!", route: "Rot / Blau / Gelb: Azuria-Höhle" },
+      113: { de: "Chaneira", en: "Chansey", t: ["normal"], excl: "Alle Editionen", evo: "Freundschaft (ab Gen 2) → Heiteira", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 per Freundschaft zu Heiteira (#242)!", route: "Rot / Blau / Gelb: Safari-Zone (Selten), Azuria-Höhle" },
+      114: { de: "Tangela", en: "Tangela", t: ["grass"], excl: "Alle Editionen", evo: "Lv.-Up mit Antik-Kraft (ab Gen 4) → Tangoloss", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 4 mit Antik-Kraft zu Tangoloss (#465)!", route: "Rot / Blau / Gelb: Route 21 (Gras südlich von Alabastia)" },
+      117: { de: "Seemon", en: "Seadra", t: ["water"], excl: "Alle Editionen", evo: "Tausch + Drachenhaut (ab Gen 2) → Seedraking", item: "Drachenhaut", xgen: "⚡ Extra Dupe in Gen 1 fangen → in Gen 2 mit Drachenhaut zu Seedraking (#230)!", route: "Rot / Blau / Gelb: Route 20, Seeschauminseln (Superangel)" },
+      123: { de: "Sichlor", en: "Scyther", t: ["bug","flying"], excl: "Nur Rot (Gen 1)", evo: "Metallmantel → Scherox (Gen 2) / Schwarzaugit → Axantor (Gen 8)", item: "Metallmantel / Schwarzaugit", xgen: "⚡ 2 extra Dupes in Rot fangen → Scherox (#212, Gen 2) & Axantor (#900, PLA)!", route: "Nur Rot: Safari-Zone, Spielhalle Prismania City" },
+      125: { de: "Elektek", en: "Electabuzz", t: ["electric"], excl: "Nur Rot (Gen 1)", evo: "Tausch + Stromisierer (ab Gen 4) → Elevoltek", item: "Stromisierer", xgen: "⚡ Extra Dupe in Rot fangen → in Gen 4 mit Stromisierer zu Elevoltek (#466)!", route: "Nur Rot: Kraftwerk" },
+      126: { de: "Magmar", en: "Magmar", t: ["fire"], excl: "Nur Blau (Gen 1)", evo: "Tausch + Magmaisierer (ab Gen 4) → Magbrant", item: "Magmaisierer", xgen: "⚡ Extra Dupe in Blau fangen → in Gen 4 mit Magmaisierer zu Magbrant (#467)!", route: "Nur Blau: Pokémon-Haus (Zinnoberinsel)" },
+      133: { de: "Evoli", en: "Eevee", t: ["normal"], excl: "Geschenk (Prismania City)", evo: "Wasser-/Donner-/Feuerstein + 5 Cross-Gen Evos", item: "Wasserstein / Donnerstein / Feuerstein", xgen: "⚡ Für Psiana/Nachtara (Gen 2), Folipurba/Glaziola (Gen 4), Feelinara (Gen 6)!", route: "Rot / Blau / Gelb: Prismania City (Dachgeschoss) — in Gen 2 nachzüchten" },
+      137: { de: "Porygon", en: "Porygon", t: ["normal"], excl: "Spielhalle Prismania", evo: "Tausch + Up-Grade (Gen 2) → Porygon2 → Dubiosdisc (Gen 4)", item: "Up-Grade / Dubiosdisc", xgen: "⚡ 2 extra Dupes in Gen 1 holen → Porygon2 (#233) & Porygon-Z (#474)!", route: "Rot / Blau / Gelb: Spielhalle Prismania City (9.999 / 6.500 Münzen)" },
+      169: { de: "Iksbat", en: "Crobat", t: ["poison","flying"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Zubat) → in Gen 2 per Freundschaft entwickeln", route: "Gold / Silber / Kristall: Gen 1 Zubat/Golbat übertragen & Freundschaft maximieren" },
+      182: { de: "Blubella", en: "Bellossom", t: ["grass"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1 Rot)", evo: "Sonnenstein (Gen 2)", item: "Sonnenstein", xgen: "⬆ Ursprung Gen 1 Rot (Myrapla/Duflor) → Sonnenstein in Gen 2", route: "Gold / Silber / Kristall: Gen 1 Rot Duflor übertragen + Sonnenstein einsetzen" },
+      183: { de: "Marill", en: "Marill", t: ["water","fairy"], eg: 2, excl: "Alle Editionen (Gen 2)", evo: "Lv. 18 → Azumarill", xgen: "⚡ In Gen 3 mit Seerauch paaren für Azurill (#298)!", route: "Gold / Silber / Kristall: Kesselberg (Mt. Mortar) — 1% oder Schwarm-Anruf" },
+      186: { de: "Quaxo", en: "Politoed", t: ["water"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + King-Stein (Gen 2)", item: "King-Stein", xgen: "⬆ Ursprung Gen 1 (Quapsel/Quaputzi) → Tausch + King-Stein in Gen 2", route: "Gold / Silber / Kristall: Gen 1 Quaputzi mit King-Stein tauschen" },
+      196: { de: "Psiana", en: "Espeon", t: ["psychic"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft am Tag (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Evoli) → tagsüber in Gen 2 per Freundschaft entwickeln", route: "Gold / Silber / Kristall: Gen 1 Evoli am Tag auf Lv.-Up bringen" },
+      197: { de: "Nachtara", en: "Umbreon", t: ["dark"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft bei Nacht (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Evoli) → nachts in Gen 2 per Freundschaft entwickeln", route: "Gold / Silber / Kristall: Gen 1 Evoli bei Nacht auf Lv.-Up bringen" },
+      199: { de: "Laschoking", en: "Slowking", t: ["water","psychic"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + King-Stein (Gen 2)", item: "King-Stein", xgen: "⬆ Ursprung Gen 1 (Flegmon) → Tausch + King-Stein in Gen 2", route: "Gold / Silber / Kristall: Gen 1 Flegmon mit King-Stein tauschen" },
+      201: { de: "Icognito", en: "Unown", t: ["psychic"], eg: 2, excl: "28 Formen (A–Z, !, ?)", evo: "Keine Entwicklung", route: "Gold / Silber / Kristall: Alph-Ruinen (A–Z) • Feuerrot / Blattgrün: Tanoby-Kammern (! & ?)" },
+      208: { de: "Stahlos", en: "Steelix", t: ["steel","ground"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Metallmantel (Gen 2)", item: "Metallmantel", xgen: "⬆ Ursprung Gen 1 (Onix) → Tausch + Metallmantel in Gen 2", route: "Gold / Silber / Kristall: Gen 1 Onix mit Metallmantel tauschen" },
+      212: { de: "Scherox", en: "Scizor", t: ["bug","steel"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1 Rot)", evo: "Tausch + Metallmantel (Gen 2)", item: "Metallmantel", xgen: "⬆ Ursprung Gen 1 Rot (Sichlor) → Tausch + Metallmantel in Gen 2", route: "Gold / Silber / Kristall: Gen 1 Rot Sichlor mit Metallmantel tauschen" },
+      230: { de: "Seedraking", en: "Kingdra", t: ["water","dragon"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Drachenhaut (Gen 2)", item: "Drachenhaut", xgen: "⬆ Ursprung Gen 1 (Seeper/Seemon) → Tausch + Drachenhaut in Gen 2", route: "Gold / Silber / Kristall: Gen 1 Seemon mit Drachenhaut tauschen" },
+      233: { de: "Porygon2", en: "Porygon2", t: ["normal"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Tausch + Up-Grade (Gen 2)", item: "Up-Grade", xgen: "⬆ Ursprung Gen 1 (Porygon) → Tausch + Up-Grade in Gen 2", route: "Gold / Silber / Kristall: Gen 1 Porygon mit Up-Grade tauschen" },
+      242: { de: "Heiteira", en: "Blissey", t: ["normal"], eg: 1, excl: "Cross-Gen Evo (aus Gen 1)", evo: "Freundschaft (Gen 2)", xgen: "⬆ Ursprung Gen 1 (Chaneira) → in Gen 2 per Freundschaft entwickeln", route: "Gold / Silber / Kristall: Gen 1 Chaneira per Freundschaft auf Lv.-Up bringen" },
+      251: { de: "Celebi", en: "Celebi", t: ["psychic","grass"], eg: 2, excl: "Nur Kristall (3DS VC)", evo: "Keine Entwicklung", route: "Kristall (3DS VC): Steineichenwald (GS-Ball nach Top Vier)" },
+      298: { de: "Azurill", en: "Azurill", t: ["normal","fairy"], eg: 3, excl: "Zucht (ab Gen 3)", evo: "Freundschaft → Marill", item: "Seerauch", xgen: "⬆ Ursprung Gen 2 Marill mit Seerauch in Gen 3 paaren!", route: "Rubin / Saphir / Smaragd: Marill/Azumarill mit Seerauch in Pension" }
+    };
+
+    const DEFAULT_OTS = {
+      1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: ""
+    };
+
+    const DEFAULT_CHECKLIST = [
+      { id: "chk_1", text: "Pokémon Bank & PokéMover auf dem 3DS starten und Verbindung testen", done: false },
+      { id: "chk_2", text: "3DS-Empfängerspiel (XY / ORAS / S / M / US / UM) hat Pokédex freigeschaltet", done: false },
+      { id: "chk_3", text: "Alle getragenen Items aus Gen 2 VC Box 1 vor dem PokéMover entfernen", done: false },
+      { id: "chk_4", text: "Cross-Gen Dupes (Zubat, Chaneira, Evoli, Menki, Sichlor...) rechtzeitig hochtauschen", done: false },
+      { id: "chk_5", text: "Alle Bank-Boxen vor dem 26. Feb 2027 leer auf HOME Premium übertragen", done: false }
+    ];
 
     let state = {
       settings: {
-        lang: "de",
         accent: "lavender",
         font: "sans",
-        density: "normal",
-        sprites: true,
-        pageSize: 50
+        view: "cards",
+        pageSize: 12,
+        lang: "de",
+        activeGen: 1,
+        showForms: true
       },
-      caught: {},
-      shiny: {},
-      unownCaught: {},
-      unownShiny: {}
+      ots: { ...DEFAULT_OTS },
+      checklist: [...DEFAULT_CHECKLIST],
+      pokemon: {},      // keyed by id: { status, ot, dupes, excl, originGen, evo, item, itemLoc, itemReady, xgen, route }
+      variants: {},     // keyed by variantKey: { status, ot }
+      customVariants: {} // keyed by parentId: [ { key, de, en, tag, game, sprite } ]
     };
 
-    let activeTab = "all";
-    let genFilter = 0;
+    let apiCache = {}; // keyed by id: { de, en, t, evo, item, route }
+    let activeFilter = "all";
     let searchQuery = "";
     let currentPage = 1;
-    let unownInlineExpanded = false;
-    let unownSubFilter = "all";
+    let editingId = null;
+    let modalStatus = "needed";
+    let addingVariantParentId = null;
+    let isSyncing = false;
+    let showIcognitoSpeller = false;
     let spellerWord = "JOHTO!?";
 
-    function loadState() {
-      try {
-        const cachedNames = localStorage.getItem(NAMES_CACHE_KEY);
-        if (cachedNames) {
-          const parsedNames = JSON.parse(cachedNames);
-          speciesNames = { ...FALLBACK_NAMES, ...parsedNames };
-        }
-      } catch (e) {}
-
+    function loadStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           state = {
             settings: { ...state.settings, ...(parsed.settings || {}) },
-            caught: parsed.caught || {},
-            shiny: parsed.shiny || {},
-            unownCaught: parsed.unownCaught || {},
-            unownShiny: parsed.unownShiny || {}
+            ots: { ...DEFAULT_OTS, ...(parsed.ots || {}) },
+            checklist: Array.isArray(parsed.checklist) && parsed.checklist.length ? parsed.checklist : [...DEFAULT_CHECKLIST],
+            pokemon: parsed.pokemon || {},
+            variants: parsed.variants || {},
+            customVariants: parsed.customVariants || {}
           };
         }
       } catch (e) {}
-    }
 
-    function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const rawCache = localStorage.getItem(CACHE_KEY);
+        if (rawCache) apiCache = JSON.parse(rawCache) || {};
       } catch (e) {}
     }
 
-    // Fetch all 1,025 official DE & EN Pokémon names once and cache in localStorage
-    async function ensureAllSpeciesNames() {
-      if (Object.keys(speciesNames).length >= 1025) return;
-      try {
-        const res = await fetch("https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv");
-        if (!res.ok) throw new Error("CSV fetch failed");
-        const csvText = await res.text();
-        const lines = csvText.split(/\r?\n/);
-        const map = {};
-        for (let i = 1; i < lines.length; i++) {
-          const line = lines[i];
-          if (!line) continue;
-          const parts = line.split(",");
-          const id = Number(parts[0]);
-          const langId = Number(parts[1]);
-          if (id >= 1 && id <= 1025 && (langId === 6 || langId === 9)) {
-            if (!map[id]) map[id] = {};
-            const cleanName = parts[2].replace(/^"|"$/g, "");
-            if (langId === 6) map[id].de = cleanName;
-            if (langId === 9) map[id].en = cleanName;
-          }
-        }
-        if (Object.keys(map).length >= 1000) {
-          speciesNames = { ...FALLBACK_NAMES, ...map };
-          try {
-            localStorage.setItem(NAMES_CACHE_KEY, JSON.stringify(speciesNames));
-          } catch (e) {}
-          render();
-        }
-      } catch (e) {
-        // Fallback to PokeAPI species endpoint if GitHub raw CSV is unreachable
-        try {
-          const res2 = await fetch("https://pokeapi.co/api/v2/pokemon-species?limit=1025");
-          const data = await res2.json();
-          if (data && Array.isArray(data.results)) {
-            data.results.forEach((item, idx) => {
-              const id = idx + 1;
-              if (!speciesNames[id]) {
-                const formatted = item.name
-                  .split("-")
-                  .map(w => w.charAt(0).toUpperCase() + w.slice(1))
-                  .join(" ");
-                speciesNames[id] = { de: formatted, en: formatted };
-              }
-            });
-            render();
-          }
-        } catch (err) {}
+    function saveStorage() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function saveCache() {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(apiCache)); } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function getGenObj(genNum) {
+      return GENERATIONS.find(g => g.gen === genNum) || GENERATIONS[0];
+    }
+
+    function getDexGenForId(id) {
+      for (const g of GENERATIONS) {
+        if (id >= g.start && id <= g.end) return g.gen;
       }
+      return 1;
     }
 
-    function getGenInfo(id) {
-      for (const g of GEN_RANGES) {
-        if (id >= g.start && id <= g.end) return g;
+    function getHomeBoxSlot(id) {
+      const box = Math.ceil(id / 30);
+      const slot = ((id - 1) % 30) + 1;
+      return `Box ${box} • Slot ${slot}`;
+    }
+
+    function getVariantsForId(id) {
+      const base = BUILTIN_VARIANTS[id] || [];
+      const custom = state.customVariants[id] || [];
+      return [...base, ...custom];
+    }
+
+    function getPokemonRecord(id) {
+      const dexGen = getDexGenForId(id);
+      const genObj = getGenObj(dexGen);
+      const spec = CURATED_SPECIALS[id] || {};
+      const cached = apiCache[id] || {};
+      const user = state.pokemon[id] || {};
+
+      const originGen = user.originGen || spec.eg || dexGen;
+      const status = user.status || "needed";
+      const dupes = Number(user.dupes || 0);
+      const excl = user.excl !== undefined ? user.excl : (spec.excl || "Alle Editionen");
+      const evo = user.evo !== undefined ? user.evo : (spec.evo || cached.evo || "");
+      const item = user.item !== undefined ? user.item : (spec.item || cached.item || "");
+      const itemLoc = user.itemLoc !== undefined ? user.itemLoc : "";
+      const itemReady = Boolean(user.itemReady);
+      const xgen = user.xgen !== undefined ? user.xgen : (spec.xgen || "");
+
+      let rawRoute = user.route !== undefined ? user.route : (spec.route || cached.route || "");
+      const editionPrefix = state.settings.lang === "de" ? genObj.gamesDe : genObj.gamesEn;
+
+      const ot = user.ot !== undefined ? user.ot : (status !== "needed" ? (state.ots[originGen] || "") : "");
+      const nameDe = cached.de || spec.de || `Pokémon #${String(id).padStart(4, "0")}`;
+      const nameEn = cached.en || spec.en || `Pokémon #${String(id).padStart(4, "0")}`;
+      const types = (cached.t && cached.t.length) ? cached.t : (spec.t || []);
+
+      return {
+        id, dexGen, originGen, status, dupes, excl, evo, item, itemLoc, itemReady, xgen,
+        route: rawRoute, editionPrefix, ot, nameDe, nameEn, types
+      };
+    }
+
+    function updatePokemonField(id, patch) {
+      const current = state.pokemon[id] || {};
+      const next = { ...current, ...patch };
+      if (patch.status && patch.status !== "needed" && !next.ot) {
+        const rec = getPokemonRecord(id);
+        const genOt = state.ots[rec.originGen];
+        if (genOt) next.ot = genOt;
       }
-      return GEN_RANGES[0];
+      state.pokemon[id] = next;
+      saveStorage();
     }
 
-    function formatDexId(id) {
-      return "#" + String(id).padStart(4, "0");
-    }
-
-    function getSpeciesDisplayName(id) {
-      const entry = speciesNames[id];
-      if (!entry) return `Pokémon ${formatDexId(id)}`;
-      return state.settings.lang === "de" ? (entry.de || entry.en) : (entry.en || entry.de);
-    }
-
-    function syncUnownTo201() {
-      const anyCaught = UNOWN_FORMS.some(f => !!state.unownCaught[f.id]);
-      const anyShiny = UNOWN_FORMS.some(f => !!state.unownShiny[f.id]);
-      if (anyCaught) state.caught[201] = true;
-      if (anyShiny) state.shiny[201] = true;
+    function updateVariantField(vKey, parentId, patch) {
+      const current = state.variants[vKey] || { status: "needed", ot: "" };
+      const next = { ...current, ...patch };
+      if (patch.status && patch.status !== "needed" && !next.ot) {
+        const rec = getPokemonRecord(parentId);
+        const genOt = state.ots[rec.originGen];
+        if (genOt) next.ot = genOt;
+      }
+      state.variants[vKey] = next;
+      if (vKey.startsWith("201-")) {
+        const anyUnownCaught = UNOWN_FORMS.some(u => (state.variants[`201-${u.id}`]?.status || "needed") !== "needed");
+        if (anyUnownCaught && (state.pokemon[201]?.status || "needed") === "needed") {
+          updatePokemonField(201, { status: "caught" });
+        }
+      }
+      saveStorage();
     }
 
     function applyTheme() {
@@ -1218,421 +2020,938 @@
       };
       document.documentElement.style.setProperty("--tracker-font", fontMap[state.settings.font] || fontMap.sans);
 
-      const isDe = state.settings.lang === "de";
-      document.getElementById("langToggleBtn").textContent = isDe ? "DE • Deutsch" : "EN • English";
-      document.getElementById("appTitle").textContent = isDe ? "Living Dex & Icognito Tracker" : "Living Dex & Unown Tracker";
-      document.getElementById("deadlineBadge").textContent = isDe ? "Bank-Ende: 26. Feb. 2027" : "Bank Closure: Feb 26, 2027";
-      document.getElementById("bankLabel").textContent = isDe ? "Bank-Priorität (Gen 1–7)" : "Bank Priority (Gen 1–7)";
-      document.getElementById("natLabel").textContent = isDe ? "Nationaler Living Dex (Gen 1–9)" : "National Living Dex (Gen 1–9)";
-      document.getElementById("unownLabel").textContent = isDe ? "Icognito Formen (A–Z, !, ?)" : "Unown Forms (A–Z, !, ?)";
-      document.getElementById("tabAll").textContent = isDe ? "Alle (1.025)" : "All (1,025)";
-      document.getElementById("tabIcognito").textContent = isDe ? "Icognito (28)" : "Unown (28)";
-      document.getElementById("tabMissing").textContent = isDe ? "Fehlend" : "Missing";
-      document.getElementById("tabCaught").textContent = isDe ? "Gefangen ✓" : "Caught ✓";
-      document.getElementById("searchInput").placeholder = isDe ? "Suche #0201, Icognito, Name..." : "Search #0201, Unown, Name...";
-
       document.querySelectorAll("#accentSwatches .swatch").forEach(el => {
         el.classList.toggle("selected", el.dataset.id === acc.id);
       });
       document.querySelectorAll("#fontSeg button").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.font === state.settings.font);
       });
-      document.querySelectorAll("#densitySeg button").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.density === state.settings.density);
-      });
-      document.querySelectorAll("#spriteSeg button").forEach(btn => {
-        btn.classList.toggle("active", String(btn.dataset.sprites) === String(state.settings.sprites));
+      document.querySelectorAll("#viewSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === state.settings.view);
       });
       document.querySelectorAll("#pageSizeSeg button").forEach(btn => {
-        btn.classList.toggle("active", Number(btn.dataset.pagesize) === Number(state.settings.pageSize));
+        btn.classList.toggle("active", Number(btn.dataset.pagesize) === Number(state.settings.pageSize || 12));
       });
+
+      const formsBtn = document.getElementById("toggleFormsBtn");
+      const isDe = state.settings.lang === "de";
+      formsBtn.classList.toggle("active", Boolean(state.settings.showForms));
+      formsBtn.textContent = state.settings.showForms
+        ? (isDe ? "Formen & ♀/♂: AN" : "Forms & ♀/♂: ON")
+        : (isDe ? "Formen & ♀/♂: AUS" : "Forms & ♀/♂: OFF");
     }
 
-    function updateSummary() {
-      let bankCaught = 0;
-      let natCaught = 0;
-      let natShiny = 0;
+    function updateSummaryBars() {
+      let bankTotal = 0, bankCaught = 0, bankHome = 0;
+      let natTotal = 1025, natCaught = 0, natHome = 0;
 
       for (let id = 1; id <= 1025; id++) {
-        if (state.caught[id]) {
+        const dexGen = getDexGenForId(id);
+        const spec = CURATED_SPECIALS[id] || {};
+        const user = state.pokemon[id] || {};
+        const originGen = user.originGen || spec.eg || dexGen;
+        const st = user.status || "needed";
+
+        const isBank = originGen <= 7;
+        if (isBank) bankTotal++;
+
+        if (st === "home") {
+          natHome++;
           natCaught++;
-          if (id <= 807) bankCaught++;
+          if (isBank) { bankHome++; bankCaught++; }
+        } else if (st === "caught" || st === "dupe" || st === "bank") {
+          natCaught++;
+          if (isBank) bankCaught++;
         }
-        if (state.shiny[id]) natShiny++;
       }
 
-      const unownNormalCount = UNOWN_FORMS.filter(f => !!state.unownCaught[f.id]).length;
-      const unownShinyCount = UNOWN_FORMS.filter(f => !!state.unownShiny[f.id]).length;
+      const unownCaught = UNOWN_FORMS.filter(u => (state.variants[`201-${u.id}`]?.status || "needed") !== "needed").length;
+      const unownHome = UNOWN_FORMS.filter(u => (state.variants[`201-${u.id}`]?.status || "needed") === "home").length;
 
-      document.getElementById("bankVal").textContent = `${bankCaught} / 807`;
-      document.getElementById("bankBar").style.width = `${(bankCaught / 807) * 100}%`;
+      const isDe = state.settings.lang === "de";
+      document.getElementById("bankLabel").textContent = isDe
+        ? "Bank-Priorität (Ursprung Gen 1–7 → HOME)"
+        : "Bank Priority (Origin Gen 1–7 → HOME)";
+      document.getElementById("natLabel").textContent = isDe
+        ? "Nationaler Living Dex (Gen 1–9)"
+        : "National Living Dex (Gen 1–9)";
+      document.getElementById("unownSummaryLabel").textContent = isDe
+        ? "Icognito Formen (A–Z, !, ?)"
+        : "Unown Forms (A–Z, !, ?)";
 
-      document.getElementById("natVal").textContent = `${natCaught} / 1025 • ★ ${natShiny}`;
-      document.getElementById("natBar").style.width = `${(natCaught / 1025) * 100}%`;
+      document.getElementById("bankStats").textContent = isDe
+        ? `${bankCaught} gefangen • ${bankHome} / ${bankTotal} in HOME`
+        : `${bankCaught} caught • ${bankHome} / ${bankTotal} in HOME`;
+      document.getElementById("bankHomeBar").style.width = `${(bankHome / Math.max(1, bankTotal)) * 100}%`;
+      document.getElementById("bankCaughtBar").style.width = `${(Math.max(0, bankCaught - bankHome) / Math.max(1, bankTotal)) * 100}%`;
 
-      document.getElementById("unownVal").textContent = `${unownNormalCount} / 28 • ★ ${unownShinyCount}`;
-      document.getElementById("unownBar").style.width = `${(unownNormalCount / 28) * 100}%`;
+      document.getElementById("natStats").textContent = isDe
+        ? `${natCaught} gefangen • ${natHome} / ${natTotal} in HOME`
+        : `${natCaught} caught • ${natHome} / ${natTotal} in HOME`;
+      document.getElementById("natHomeBar").style.width = `${(natHome / natTotal) * 100}%`;
+      document.getElementById("natCaughtBar").style.width = `${(Math.max(0, natCaught - natHome) / natTotal) * 100}%`;
+
+      document.getElementById("unownSummaryStats").textContent = isDe
+        ? `${unownCaught} / 28 gefangen • ${unownHome} in HOME`
+        : `${unownCaught} / 28 caught • ${unownHome} in HOME`;
+      document.getElementById("unownSummaryBar").style.width = `${(unownCaught / 28) * 100}%`;
     }
 
-    function renderUnownFormCard(form) {
+    function renderGenTabs() {
       const isDe = state.settings.lang === "de";
-      const isCaught = !!state.unownCaught[form.id];
-      const isShiny = !!state.unownShiny[form.id];
-      const titlePrefix = isDe ? "Icognito" : "Unown";
-
-      return `
-        <div class="form-card ${isCaught ? "is-caught" : ""} ${isShiny ? "is-shiny" : ""}">
-          <div class="form-top">
-            <span class="form-gen-tag ${form.gen === 3 ? "gen3" : ""}">Gen ${form.gen}</span>
-            <span>#0201</span>
-          </div>
-          <div class="rune-box">${renderUnownSvg(form.id, 42)}</div>
-          <div class="form-label">${titlePrefix} ${form.label}</div>
-          <div class="form-actions">
-            <button type="button" class="toggle-pill ${isCaught ? "caught-on" : ""}" data-unown-caught="${form.id}" title="${isDe ? "Gefangen umschalten" : "Toggle Caught"}">
-              ${isCaught ? "✓" : "+"}
-            </button>
-            <button type="button" class="toggle-pill ${isShiny ? "shiny-on" : ""}" data-unown-shiny="${form.id}" title="${isDe ? "Shiny umschalten" : "Toggle Shiny"}">
-              ★
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderIcognitoWorkspace() {
-      const isDe = state.settings.lang === "de";
-      const container = document.getElementById("trackerContent");
-      document.getElementById("pagerBar").classList.remove("visible");
-
-      const visibleForms = UNOWN_FORMS.filter(f => {
-        if (unownSubFilter === "gen2" && f.gen !== 2) return false;
-        if (unownSubFilter === "gen3" && f.gen !== 3) return false;
-        if (unownSubFilter === "missing" && state.unownCaught[f.id]) return false;
-        if (unownSubFilter === "caught" && !state.unownCaught[f.id]) return false;
-        if (unownSubFilter === "shiny" && !state.unownShiny[f.id]) return false;
-        if (searchQuery) {
-          const q = searchQuery.toLowerCase();
-          const label = `${isDe ? "icognito" : "unown"} ${f.id.toLowerCase()}`;
-          if (!label.includes(q) && !f.id.toLowerCase().includes(q) && !"0201".includes(q)) return false;
+      const tabs = document.getElementById("genTabs");
+      tabs.innerHTML = GENERATIONS.map(g => {
+        let caughtCount = 0;
+        const total = g.end - g.start + 1;
+        for (let id = g.start; id <= g.end; id++) {
+          if ((state.pokemon[id]?.status || "needed") !== "needed") caughtCount++;
         }
-        return true;
-      });
-
-      const chars = Array.from((spellerWord || "").toUpperCase());
-      const spellerHtml = chars.map(ch => {
-        if (ch === " ") return `<div class="speller-space"></div>`;
-        if (!UNOWN_SVG_PATHS[ch]) return "";
-        const owned = !!state.unownCaught[ch];
         return `
-          <div class="speller-tile ${owned ? "owned" : "missing"}" title="${owned ? (isDe ? "Bereits gefangen" : "Already caught") : (isDe ? "Fehlt noch" : "Still missing")}">
-            ${renderUnownSvg(ch, 28)}
+          <button type="button" class="gen-tab ${state.settings.activeGen === g.gen ? "active" : ""}" data-gen="${g.gen}">
+            <span>${isDe ? g.de : g.en}</span>
+            <span class="gen-tab-count">${caughtCount}/${total}</span>
+          </button>
+        `;
+      }).join("");
+
+      tabs.querySelectorAll(".gen-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings.activeGen = Number(btn.dataset.gen);
+          currentPage = 1;
+          saveStorage();
+          renderAll();
+          hydrateGenerationRange(state.settings.activeGen);
+        });
+      });
+    }
+
+    function renderOtDrawer() {
+      const isDe = state.settings.lang === "de";
+      const grid = document.getElementById("otGrid");
+      grid.innerHTML = GENERATIONS.map(g => `
+        <div class="ot-box">
+          <div class="ot-box-label">${isDe ? g.de : g.en}</div>
+          <input type="text" class="ot-input" data-ot-gen="${g.gen}" value="${escapeHtml(state.ots[g.gen] || "")}" placeholder="${isDe ? "OT Name..." : "OT Name..."}" />
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".ot-input").forEach(inp => {
+        inp.addEventListener("input", e => {
+          state.ots[Number(inp.dataset.otGen)] = e.target.value;
+          saveStorage();
+        });
+      });
+    }
+
+    function renderChecklist() {
+      const done = state.checklist.filter(c => c.done).length;
+      document.getElementById("chkCount").textContent = `${done} / ${state.checklist.length} bereit`;
+      const grid = document.getElementById("checklistGrid");
+      grid.innerHTML = state.checklist.map(item => `
+        <div class="check-item ${item.done ? "checked" : ""}" data-chk="${item.id}">
+          <span class="check-box">${item.done ? "✓" : ""}</span>
+          <span>${escapeHtml(item.text)}</span>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".check-item").forEach(el => {
+        el.addEventListener("click", () => {
+          const found = state.checklist.find(c => c.id === el.dataset.chk);
+          if (found) {
+            found.done = !found.done;
+            saveStorage();
+            renderChecklist();
+          }
+        });
+      });
+    }
+
+    function renderIcognitoSpeller() {
+      const mount = document.getElementById("icognitoSpellerMount");
+      if (!showIcognitoSpeller) {
+        mount.innerHTML = "";
+        return;
+      }
+      const isDe = state.settings.lang === "de";
+      const chars = Array.from((spellerWord || "").toUpperCase());
+      const tilesHtml = chars.map(ch => {
+        if (ch === " ") return `<div style="width:12px;"></div>`;
+        if (!UNOWN_SVG_PATHS[ch]) return "";
+        const owned = (state.variants[`201-${ch}`]?.status || "needed") !== "needed";
+        return `
+          <div class="speller-tile ${owned ? "owned" : "missing"}" title="${owned ? (isDe ? "Gefangen ✓" : "Caught ✓") : (isDe ? "Fehlt noch" : "Missing")}">
+            ${renderUnownSvg(ch, 26)}
             <span style="font-family:var(--font-mono);font-size:0.62rem;">${ch}</span>
           </div>
         `;
       }).join("");
 
-      container.innerHTML = `
-        <div class="icognito-workspace">
-          <div class="speller-card">
-            <div class="speller-top">
-              <div>
-                <div style="font-size:0.84rem;font-weight:600;">${isDe ? "Icognito Wort-Check (inkl. ! und ?)" : "Unown Word Speller (incl. ! and ?)"}</div>
-                <div style="font-size:0.71rem;color:var(--text-muted);">${isDe ? "Grün = gefangen • Rosa = fehlt noch in deiner Sammlung" : "Green = caught • Rose = still missing from your collection"}</div>
-              </div>
-              <input type="text" class="speller-input" id="spellerInput" maxlength="24" value="${spellerWord.replace(/"/g, "&quot;")}" placeholder="JOHTO!?" />
+      mount.innerHTML = `
+        <div class="speller-card">
+          <div class="speller-top">
+            <div>
+              <div style="font-size:0.84rem;font-weight:600;">${isDe ? "🔤 Icognito Wort-Check (alle 28 Formen inkl. ! & ?)" : "🔤 Unown Word Speller (all 28 forms incl. ! & ?)"}</div>
+              <div style="font-size:0.71rem;color:var(--text-muted);">${isDe ? "Grün = gefangen • Rosa = fehlt noch" : "Green = caught • Rose = still missing"}</div>
             </div>
-            <div class="speller-preview" id="spellerPreview">${spellerHtml}</div>
-          </div>
-
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <div class="filter-pills" id="unownSubPills">
-              <button class="filter-chip ${unownSubFilter === "all" ? "active" : ""}" data-usub="all">${isDe ? "Alle (28)" : "All (28)"}</button>
-              <button class="filter-chip ${unownSubFilter === "gen2" ? "active" : ""}" data-usub="gen2">Gen 2: A–Z (26)</button>
-              <button class="filter-chip ${unownSubFilter === "gen3" ? "active" : ""}" data-usub="gen3">Gen 3: ! &amp; ? (2)</button>
-              <button class="filter-chip ${unownSubFilter === "missing" ? "active" : ""}" data-usub="missing">${isDe ? "Fehlend" : "Missing"}</button>
-              <button class="filter-chip ${unownSubFilter === "caught" ? "active" : ""}" data-usub="caught">${isDe ? "Gefangen ✓" : "Caught ✓"}</button>
-              <button class="filter-chip ${unownSubFilter === "shiny" ? "active" : ""}" data-usub="shiny">Shiny ★</button>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn" id="markAllUnownBtn">${isDe ? "Alle 28 abhaken" : "Catch All 28"}</button>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <input type="text" class="speller-input" id="spellerInput" maxlength="24" value="${escapeHtml(spellerWord)}" placeholder="JOHTO!?" />
+              <button type="button" class="btn" id="catchAll28Btn">${isDe ? "Alle 28 abhaken" : "Catch All 28"}</button>
+              <button type="button" class="btn" id="closeSpellerBtn">&#10005;</button>
             </div>
           </div>
-
-          <div class="forms-grid">
-            ${visibleForms.map(renderUnownFormCard).join("")}
-          </div>
+          <div class="speller-preview" id="spellerPreview">${tilesHtml}</div>
         </div>
       `;
 
-      const spellerInput = document.getElementById("spellerInput");
-      spellerInput.addEventListener("input", e => {
+      document.getElementById("spellerInput").addEventListener("input", e => {
         spellerWord = e.target.value;
-        const nextChars = Array.from((spellerWord || "").toUpperCase());
-        document.getElementById("spellerPreview").innerHTML = nextChars.map(ch => {
-          if (ch === " ") return `<div class="speller-space"></div>`;
-          if (!UNOWN_SVG_PATHS[ch]) return "";
-          const owned = !!state.unownCaught[ch];
-          return `
-            <div class="speller-tile ${owned ? "owned" : "missing"}">
-              ${renderUnownSvg(ch, 28)}
-              <span style="font-family:var(--font-mono);font-size:0.62rem;">${ch}</span>
-            </div>
-          `;
-        }).join("");
+        renderIcognitoSpeller();
       });
 
-      document.querySelectorAll("#unownSubPills .filter-chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          unownSubFilter = btn.dataset.usub;
-          render();
+      document.getElementById("catchAll28Btn").addEventListener("click", () => {
+        UNOWN_FORMS.forEach(u => {
+          updateVariantField(`201-${u.id}`, 201, { status: "caught" });
         });
+        renderAll();
       });
 
-      document.getElementById("markAllUnownBtn").addEventListener("click", () => {
-        UNOWN_FORMS.forEach(f => { state.unownCaught[f.id] = true; });
-        syncUnownTo201();
-        saveState();
-        render();
-      });
-
-      bindUnownCardEvents(container);
-    }
-
-    function bindUnownCardEvents(root) {
-      root.querySelectorAll("[data-unown-caught]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const fid = btn.dataset.unownCaught;
-          state.unownCaught[fid] = !state.unownCaught[fid];
-          syncUnownTo201();
-          saveState();
-          render();
-        });
-      });
-
-      root.querySelectorAll("[data-unown-shiny]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const fid = btn.dataset.unownShiny;
-          state.unownShiny[fid] = !state.unownShiny[fid];
-          syncUnownTo201();
-          saveState();
-          render();
-        });
+      document.getElementById("closeSpellerBtn").addEventListener("click", () => {
+        showIcognitoSpeller = false;
+        renderIcognitoSpeller();
       });
     }
 
-    function render() {
-      updateSummary();
-
-      if (activeTab === "icognito") {
-        renderIcognitoWorkspace();
-        return;
-      }
-
+    function renderVariantCardHtml(parentRec, variant, isRows) {
       const isDe = state.settings.lang === "de";
-      const matchedIds = [];
+      const vState = state.variants[variant.key] || { status: "needed", ot: "" };
+      const stObj = STATUSES.find(s => s.id === vState.status) || STATUSES[0];
+      const isCaught = vState.status !== "needed";
+      const vName = isDe ? variant.de : (variant.en || variant.de);
+      const otDisplay = vState.ot || (isCaught ? (state.ots[parentRec.originGen] || "—") : "—");
 
-      for (let id = 1; id <= 1025; id++) {
-        const gInfo = getGenInfo(id);
-        if (genFilter > 0 && gInfo.gen !== genFilter) continue;
-        if (activeTab === "bank" && !gInfo.bank) continue;
-        if (activeTab === "missing" && state.caught[id]) continue;
-        if (activeTab === "caught" && !state.caught[id]) continue;
-        if (activeTab === "shiny" && !state.shiny[id]) continue;
+      const visualHtml = variant.unownChar
+        ? renderUnownSvg(variant.unownChar, isRows ? 28 : 40)
+        : `<img src="${escapeHtml(variant.sprite || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${parentRec.id}.png`)}" alt="${escapeHtml(vName)}" loading="lazy" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${parentRec.id}.png';" />`;
 
-        if (searchQuery) {
-          const q = searchQuery.toLowerCase();
-          const entry = speciesNames[id] || {};
-          const numStr = formatDexId(id);
-          const rawNum = String(id);
-          const hay = `${numStr} ${rawNum} ${entry.de || ""} ${entry.en || ""}`.toLowerCase();
-          const matchesUnownSymbol = id === 201 && (q === "!" || q === "?" || q.includes("icognito") || q.includes("unown"));
-          if (!hay.includes(q) && !matchesUnownSymbol) continue;
-        }
-
-        matchedIds.push(id);
-      }
-
-      const container = document.getElementById("trackerContent");
-      const pagerBar = document.getElementById("pagerBar");
-
-      if (matchedIds.length === 0) {
-        pagerBar.classList.remove("visible");
-        container.innerHTML = `
-          <div class="dex-grid">
-            <div class="empty-state">
-              <div>${isDe ? "Keine Pokémon für diesen Filter gefunden." : "No Pokémon match this filter."}</div>
-              <button class="btn" id="resetFiltersBtn">${isDe ? "Filter zurücksetzen" : "Reset Filters"}</button>
-            </div>
-          </div>
-        `;
-        document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-          activeTab = "all";
-          genFilter = 0;
-          searchQuery = "";
-          document.getElementById("genSelect").value = "0";
-          document.getElementById("searchInput").value = "";
-          document.querySelectorAll("#mainTabs .filter-chip").forEach(c => c.classList.toggle("active", c.dataset.tab === "all"));
-          render();
-        });
-        return;
-      }
-
-      const pageSize = Number(state.settings.pageSize || 0);
-      let pageIds = matchedIds;
-
-      if (pageSize > 0) {
-        const totalPages = Math.max(1, Math.ceil(matchedIds.length / pageSize));
-        if (currentPage > totalPages) currentPage = totalPages;
-        if (currentPage < 1) currentPage = 1;
-        const start = (currentPage - 1) * pageSize;
-        pageIds = matchedIds.slice(start, start + pageSize);
-
-        if (matchedIds.length > pageSize) {
-          pagerBar.classList.add("visible");
-          document.getElementById("pagerInfo").textContent = isDe
-            ? `Seite ${currentPage} von ${totalPages} (${matchedIds.length} Pokémon)`
-            : `Page ${currentPage} of ${totalPages} (${matchedIds.length} Pokémon)`;
-          document.getElementById("prevPageBtn").disabled = currentPage <= 1;
-          document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
-        } else {
-          pagerBar.classList.remove("visible");
-        }
-      } else {
-        pagerBar.classList.remove("visible");
-      }
-
-      const unownCaughtTotal = UNOWN_FORMS.filter(f => !!state.unownCaught[f.id]).length;
-      const unownShinyTotal = UNOWN_FORMS.filter(f => !!state.unownShiny[f.id]).length;
-
-      const cardsHtml = pageIds.map(id => {
-        const gInfo = getGenInfo(id);
-        const isCaught = !!state.caught[id];
-        const isShiny = !!state.shiny[id];
-        const name = getSpeciesDisplayName(id);
-        const spriteUrl = isShiny
-          ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${id}.png`
-          : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
-
-        const spriteHtml = state.settings.sprites
-          ? `<div class="sprite-wrap">
-               <img class="poke-sprite" src="${spriteUrl}" alt="${name}" loading="lazy"
-                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-               <div class="sprite-fallback" style="display:none;">${String(id).padStart(3, "0")}</div>
-             </div>`
-          : "";
-
-        const unownControls = id === 201
-          ? `<div class="poke-sub">${unownCaughtTotal}/28 • ★ ${unownShinyTotal}/28</div>
-             <div class="unown-inline-bar">
-               <button type="button" class="unown-inline-btn" data-action="toggle-unown-inline">
-                 ${unownInlineExpanded ? (isDe ? "28 Formen ▴" : "28 Forms ▴") : (isDe ? "28 Formen ▾" : "28 Forms ▾")}
-               </button>
-               <button type="button" class="unown-inline-btn" data-action="open-unown-tab" title="${isDe ? "Wort-Checker & Alle Formen öffnen" : "Open Word Speller & Forms"}">
-                 A–Z !? →
-               </button>
-             </div>`
-          : "";
-
-        const inlineDrawerHtml = (id === 201 && unownInlineExpanded)
-          ? `<div class="inline-forms-panel">
-               <div class="inline-forms-head">
-                 <div style="font-size:0.84rem;font-weight:600;">
-                   ${isDe ? "Alle 28 Icognito-Formen (A–Z, !, ?)" : "All 28 Unown Forms (A–Z, !, ?)"}
-                   <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);margin-left:6px;">${unownCaughtTotal}/28 • ★ ${unownShinyTotal}/28</span>
-                 </div>
-                 <div style="display:flex;gap:6px;">
-                   <button type="button" class="btn" data-action="open-unown-tab">${isDe ? "Wort-Check öffnen" : "Open Word Speller"}</button>
-                   <button type="button" class="btn" data-action="toggle-unown-inline">&#10005;</button>
-                 </div>
-               </div>
-               <div class="forms-grid">
-                 ${UNOWN_FORMS.map(renderUnownFormCard).join("")}
-               </div>
-             </div>`
-          : "";
-
+      if (isRows) {
         return `
-          <article class="poke-card ${isCaught ? "is-caught" : ""} ${isShiny ? "is-shiny" : ""}">
-            <div class="poke-top">
-              <span class="dex-num">${formatDexId(id)}</span>
-              <span class="gen-badge ${gInfo.bank ? "bank-prio" : ""}">Gen ${gInfo.gen}</span>
+          <article class="poke-card is-variant ${isCaught ? "is-caught" : ""}">
+            <div class="row-left">
+              <span class="dex-num">#${String(parentRec.id).padStart(4, "0")}</span>
+              <div style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">${visualHtml}</div>
+              <strong style="font-size:0.84rem;">${escapeHtml(vName)}</strong>
+              ${isCaught ? renderPokeballSvg(13, true) : ""}
+              <span class="tag-chip tag-variant">${escapeHtml(variant.tag)}</span>
             </div>
-            ${spriteHtml}
-            <div class="poke-name" title="${name}">${name}</div>
-            ${unownControls}
-            <div class="poke-actions">
-              <button type="button" class="toggle-pill ${isCaught ? "caught-on" : ""}" data-caught-id="${id}">
-                ${isCaught ? (isDe ? "✓ Gefangen" : "✓ Caught") : (isDe ? "+ Fangen" : "+ Catch")}
+            <div class="row-right">
+              <button type="button" class="caught-btn ${isCaught ? "is-on" : ""}" data-act="toggle-var-caught" data-vkey="${escapeHtml(variant.key)}" data-pid="${parentRec.id}">
+                ${renderPokeballSvg(12, isCaught)} ${isDe ? "Gefangen" : "Caught"}
               </button>
-              <button type="button" class="toggle-pill ${isShiny ? "shiny-on" : ""}" data-shiny-id="${id}">
-                ★ Shiny
+              <button type="button" class="status-pill" data-act="cycle-var-status" data-vkey="${escapeHtml(variant.key)}" data-pid="${parentRec.id}" style="background:${stObj.bg};color:${stObj.fg};">
+                ${isDe ? stObj.de : stObj.en}
               </button>
             </div>
           </article>
-          ${inlineDrawerHtml}
         `;
-      }).join("");
+      }
 
-      container.innerHTML = `<div class="dex-grid ${state.settings.density === "compact" ? "is-compact" : ""}">${cardsHtml}</div>`;
+      return `
+        <article class="poke-card is-variant ${isCaught ? "is-caught" : ""} ${vState.status === "home" ? "is-home" : ""}">
+          <div class="poke-top">
+            <div class="top-left-badges">
+              <span class="dex-num">#${String(parentRec.id).padStart(4, "0")}</span>
+              <span class="tag-chip tag-variant">${escapeHtml(variant.tag)}</span>
+            </div>
+            <div class="top-actions">
+              <button type="button" class="caught-btn ${isCaught ? "is-on" : ""}" data-act="toggle-var-caught" data-vkey="${escapeHtml(variant.key)}" data-pid="${parentRec.id}" title="${isDe ? "Als gefangen markieren" : "Mark as caught"}">
+                ${renderPokeballSvg(12, isCaught)} ${isDe ? "Gefangen" : "Caught"}
+              </button>
+              <button type="button" class="status-pill" data-act="cycle-var-status" data-vkey="${escapeHtml(variant.key)}" data-pid="${parentRec.id}" style="background:${stObj.bg};color:${stObj.fg};">
+                ${isDe ? stObj.de : stObj.en}
+              </button>
+            </div>
+          </div>
 
-      container.querySelectorAll("[data-caught-id]").forEach(btn => {
+          <div class="poke-identity">
+            <div class="sprite-box">
+              ${visualHtml}
+              ${isCaught ? `<div class="sprite-pokeball-corner" title="Gefangen">${renderPokeballSvg(12, true)}</div>` : ""}
+            </div>
+            <div class="poke-names">
+              <div class="poke-name-row">
+                <span class="poke-name-main">${escapeHtml(vName)}</span>
+                ${isCaught ? renderPokeballSvg(14, true) : ""}
+              </div>
+              <div class="poke-name-sub">${isDe ? "Variante von" : "Variant of"} ${escapeHtml(isDe ? parentRec.nameDe : parentRec.nameEn)}</div>
+            </div>
+          </div>
+
+          <div class="route-box">
+            <span><span class="fundort-ed-tag">Fundort:</span> ${escapeHtml(variant.game || parentRec.editionPrefix)}</span>
+          </div>
+
+          <div class="poke-footer">
+            <span class="ot-pill">OT: <strong>${escapeHtml(otDisplay)}</strong></span>
+            <span style="font-size:0.65rem;color:var(--text-faint);">${getHomeBoxSlot(parentRec.id)}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      const isDe = state.settings.lang === "de";
+      document.getElementById("langToggleBtn").textContent = isDe ? "Sprache: DE" : "Lang: EN";
+
+      updateSummaryBars();
+      renderGenTabs();
+      renderOtDrawer();
+      renderChecklist();
+      renderIcognitoSpeller();
+
+      const genObj = getGenObj(state.settings.activeGen);
+      const genOt = state.ots[genObj.gen];
+      document.getElementById("genBanner").innerHTML = `
+        <div class="gen-banner-info">
+          <strong style="color:var(--text-main);">${isDe ? genObj.gamesDe : genObj.gamesEn}</strong>
+          <span>• ${genObj.route}</span>
+          ${genOt ? `<span>• Gen ${genObj.gen} OT: <strong style="color:var(--accent);">${escapeHtml(genOt)}</strong></span>` : ""}
+        </div>
+        <div style="color:var(--text-faint);font-size:0.7rem;">#${String(genObj.start).padStart(4,"0")}–#${String(genObj.end).padStart(4,"0")}</div>
+      `;
+
+      // Build list for active generation
+      const list = [];
+      for (let id = genObj.start; id <= genObj.end; id++) {
+        list.push(getPokemonRecord(id));
+      }
+
+      const filtered = list.filter(p => {
+        const isCaught = p.status !== "needed";
+        if (activeFilter === "needed" && isCaught) return false;
+        if (activeFilter === "caught" && !isCaught) return false;
+        if (activeFilter === "dupe" && p.status !== "dupe" && p.dupes <= 0) return false;
+        if (activeFilter === "item" && !p.item) return false;
+        if (activeFilter === "xgen" && !p.xgen && p.originGen === p.dexGen) return false;
+        if (activeFilter === "excl" && (!p.excl || p.excl === "Alle Editionen")) return false;
+        if (activeFilter === "home" && p.status !== "home") return false;
+
+        if (searchQuery) {
+          const variants = getVariantsForId(p.id);
+          const variantText = variants.map(v => `${v.de} ${v.en || ""} ${v.tag} ${v.game || ""}`).join(" ");
+          const hay = [
+            `#${p.id}`, String(p.id).padStart(4, "0"),
+            p.nameDe, p.nameEn, p.excl, p.evo, p.item, p.itemLoc, p.xgen, p.route, p.ot, variantText,
+            ...p.types.map(t => (TYPE_MAP[t]?.de || "") + " " + (TYPE_MAP[t]?.en || ""))
+          ].join(" ").toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      const pageSize = Number(state.settings.pageSize || 12);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIdx = (currentPage - 1) * pageSize;
+      const visible = filtered.slice(startIdx, startIdx + pageSize);
+
+      document.getElementById("pagerInfo").textContent = isDe
+        ? `Seite ${currentPage} von ${totalPages} (${filtered.length} Pokémon)`
+        : `Page ${currentPage} of ${totalPages} (${filtered.length} Pokémon)`;
+      document.getElementById("prevPageBtn").disabled = currentPage <= 1;
+      document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
+
+      const container = document.getElementById("trackerContent");
+
+      if (visible.length === 0) {
+        container.innerHTML = `<div style="text-align:center;padding:30px;background:var(--bg-surface);border:1px dashed var(--border-strong);border-radius:var(--radius-lg);color:var(--text-muted);font-size:0.82rem;">Keine Pokémon für diesen Filter gefunden.</div>`;
+        return;
+      }
+
+      const isRows = state.settings.view === "rows";
+
+      container.innerHTML = `
+        <div class="poke-grid ${isRows ? "is-rows" : ""}">
+          ${visible.map(p => {
+            const stObj = STATUSES.find(s => s.id === p.status) || STATUSES[0];
+            const isCaught = p.status !== "needed";
+            const mainName = isDe ? p.nameDe : p.nameEn;
+            const subName = isDe ? p.nameEn : p.nameDe;
+            const spriteUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`;
+
+            const typesHtml = p.types.map(tKey => {
+              const tm = TYPE_MAP[tKey] || { de: tKey, en: tKey, bg: "var(--bg-elevated)", fg: "var(--text-muted)" };
+              return `<span class="type-badge" style="background:${tm.bg};color:${tm.fg};">${isDe ? tm.de : tm.en}</span>`;
+            }).join("");
+
+            const isExcl = p.excl && p.excl !== "Alle Editionen";
+            const isXgen = Boolean(p.xgen) || p.originGen !== p.dexGen;
+            const isDupeForEvo = p.status === "dupe" || p.dupes > 0;
+
+            // Resolve evolution method pills + evolution item pills with official item sprite icons & locations
+            const itemObjs = resolveItemObjects(p.item);
+            const itemPillsHtml = itemObjs.map(it => {
+              const iconUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${it.slug}.png`;
+              return `<span class="evo-item-pill">
+                <img class="item-sprite-icon" src="${iconUrl}" alt="${escapeHtml(it.label)}" onerror="this.style.display='none';" />
+                <span>${escapeHtml(isDe ? it.label : (it.en || it.label))}</span>
+              </span>`;
+            }).join("");
+
+            const itemLocStrings = [];
+            if (p.itemLoc) {
+              itemLocStrings.push(p.itemLoc);
+            } else {
+              itemObjs.forEach(it => {
+                const loc = isDe ? it.locDe : it.locEn;
+                if (loc) itemLocStrings.push(loc);
+              });
+            }
+            const combinedItemLoc = Array.from(new Set(itemLocStrings)).join(" • ");
+
+            // Build Fundort string with Game Edition always visible
+            let fundortHtml = "";
+            if (p.route) {
+              if (p.route.includes(":")) {
+                const colonIdx = p.route.indexOf(":");
+                const edPart = p.route.slice(0, colonIdx);
+                const locPart = p.route.slice(colonIdx + 1);
+                fundortHtml = `<span class="fundort-ed-tag">${escapeHtml(edPart)}:</span>${escapeHtml(locPart)}`;
+              } else {
+                fundortHtml = `<span class="fundort-ed-tag">${escapeHtml(p.editionPrefix)}:</span> ${escapeHtml(p.route)}`;
+              }
+            } else {
+              fundortHtml = `<span class="fundort-ed-tag">${escapeHtml(p.editionPrefix)}</span> — ${isDe ? "Kein Fundort gespeichert" : "No route cached"}`;
+            }
+
+            // Render inline variants right after base Pokémon when showForms is ON
+            const variants = state.settings.showForms ? getVariantsForId(p.id) : [];
+            const filteredVariants = variants.filter(v => {
+              if (!searchQuery) return true;
+              const vHay = `${v.de} ${v.en || ""} ${v.tag} ${v.game || ""} ${p.nameDe} ${p.nameEn} #${p.id}`.toLowerCase();
+              return vHay.includes(searchQuery);
+            });
+            const variantsHtml = filteredVariants.map(v => renderVariantCardHtml(p, v, isRows)).join("");
+
+            if (isRows) {
+              return `
+                <article class="poke-card ${isCaught ? "is-caught" : ""} ${p.status === "home" ? "is-home" : ""}">
+                  <div class="row-left">
+                    <span class="dex-num">#${String(p.id).padStart(4, "0")}</span>
+                    <img src="${spriteUrl}" alt="${escapeHtml(mainName)}" loading="lazy" />
+                    <strong style="font-size:0.85rem;">${escapeHtml(mainName)}</strong>
+                    ${isCaught ? renderPokeballSvg(14, true) : ""}
+                    <div class="type-row" style="margin-top:0;">${typesHtml}</div>
+                    ${isDupeForEvo ? `<span class="tag-chip tag-dupe-marker">🧬 Dupe (${p.dupes})</span>` : ""}
+                  </div>
+                  <div class="row-right">
+                    ${p.evo ? `<span class="evo-pill">${escapeHtml(p.evo)}</span>` : ""}
+                    ${itemPillsHtml}
+                    <button type="button" class="caught-btn ${isCaught ? "is-on" : ""}" data-act="toggle-caught" data-id="${p.id}">
+                      ${renderPokeballSvg(12, isCaught)} ${isDe ? "Gefangen" : "Caught"}
+                    </button>
+                    <button type="button" class="status-pill" data-act="cycle-status" data-id="${p.id}" style="background:${stObj.bg};color:${stObj.fg};">${isDe ? stObj.de : stObj.en}</button>
+                    <button type="button" class="mini-btn" data-act="edit" data-id="${p.id}">Edit</button>
+                  </div>
+                </article>
+                ${variantsHtml}
+              `;
+            }
+
+            return `
+              <article class="poke-card ${isCaught ? "is-caught" : ""} ${p.status === "home" ? "is-home" : ""}">
+                <div class="poke-top">
+                  <div class="top-left-badges">
+                    <span class="dex-num">#${String(p.id).padStart(4, "0")}</span>
+                    <span class="home-slot-badge" title="Pokémon HOME Ziel-Box">${getHomeBoxSlot(p.id)}</span>
+                    ${p.originGen !== p.dexGen ? `<span class="tag-chip tag-xgen">Ursprung Gen ${p.originGen}</span>` : ""}
+                  </div>
+                  <div class="top-actions">
+                    <button type="button" class="caught-btn ${isCaught ? "is-on" : ""}" data-act="toggle-caught" data-id="${p.id}" title="${isDe ? "Als gefangen markieren" : "Mark as caught"}">
+                      ${renderPokeballSvg(12, isCaught)} ${isDe ? "Gefangen" : "Caught"}
+                    </button>
+                    <button type="button" class="status-pill" data-act="cycle-status" data-id="${p.id}" style="background:${stObj.bg};color:${stObj.fg};" title="Nächster Status">
+                      ${isDe ? stObj.de : stObj.en}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="poke-identity">
+                  <div class="sprite-box">
+                    <img src="${spriteUrl}" alt="${escapeHtml(mainName)}" loading="lazy" />
+                    ${isCaught ? `<div class="sprite-pokeball-corner" title="Gefangen">${renderPokeballSvg(12, true)}</div>` : ""}
+                  </div>
+                  <div class="poke-names">
+                    <div class="poke-name-row">
+                      <span class="poke-name-main">${escapeHtml(mainName)}</span>
+                      ${isCaught ? renderPokeballSvg(14, true) : ""}
+                    </div>
+                    <div class="poke-name-sub">${escapeHtml(subName)} • Gen ${p.dexGen}</div>
+                    <div class="type-row">${typesHtml}</div>
+                  </div>
+                </div>
+
+                <div class="origin-strip">
+                  <span class="tag-chip ${isExcl ? "tag-excl" : ""}">${escapeHtml(p.excl)}</span>
+                  ${isXgen ? `<span class="tag-chip tag-xgen">⚡ Cross-Gen</span>` : ""}
+                  ${isDupeForEvo ? `<span class="tag-chip tag-dupe-marker">🧬 Dupe für Entwicklung${p.dupes > 0 ? ` (×${p.dupes})` : ""}</span>` : ""}
+                </div>
+
+                ${(p.evo || p.item || p.xgen) ? `
+                  <div class="evo-box">
+                    <div class="evo-pills-row">
+                      <div class="evo-pills-left">
+                        ${p.evo ? `<span class="evo-pill">⬆️ ${escapeHtml(p.evo)}</span>` : ""}
+                        ${itemPillsHtml}
+                      </div>
+                      ${p.item ? `
+                        <button type="button" class="item-check-btn ${p.itemReady ? "ready" : ""}" data-act="toggle-item" data-id="${p.id}" title="Evolution-Item vorhanden?">
+                          ${p.itemReady ? "✓ Item bereit" : "○ Item fehlt"}
+                        </button>
+                      ` : ""}
+                    </div>
+                    ${combinedItemLoc ? `<div class="item-loc-line">🎒 ${escapeHtml(combinedItemLoc)}</div>` : ""}
+                    ${p.xgen ? `<div class="xgen-note">${escapeHtml(p.xgen)}</div>` : ""}
+                  </div>
+                ` : ""}
+
+                <div class="route-box">
+                  <span>${fundortHtml}</span>
+                  ${!p.route ? `<button type="button" class="route-fetch-btn" data-act="fetch-route" data-id="${p.id}">${isDe ? "Fundort laden" : "Load route"}</button>` : ""}
+                </div>
+
+                <div class="poke-footer">
+                  <span class="ot-pill">OT: <strong>${escapeHtml(p.ot || state.ots[p.originGen] || "—")}</strong></span>
+                  <div class="footer-controls">
+                    ${p.id === 201 ? `<button type="button" class="mini-btn" style="color:var(--accent);border-color:var(--accent);" data-act="open-speller">🔤 Wort-Check (28)</button>` : ""}
+                    <div class="dupe-group ${p.dupes > 0 ? "has-dupes" : ""}" title="Dupes für Entwicklung zählen">
+                      <button type="button" class="dupe-step-btn" data-act="dec-dupe" data-id="${p.id}">-</button>
+                      <span class="dupe-count-label">Dupe: ${p.dupes}</span>
+                      <button type="button" class="dupe-step-btn" data-act="inc-dupe" data-id="${p.id}">+</button>
+                    </div>
+                    <button type="button" class="mini-btn" data-act="add-variant" data-id="${p.id}" title="Eigene Form/Variante hinzufügen">+ Form</button>
+                    <button type="button" class="mini-btn" data-act="edit" data-id="${p.id}">Edit</button>
+                  </div>
+                </div>
+              </article>
+              ${variantsHtml}
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      bindCardEvents(container);
+    }
+
+    function bindCardEvents(root) {
+      root.querySelectorAll("[data-act='toggle-caught']").forEach(btn => {
         btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.caughtId);
-          state.caught[id] = !state.caught[id];
-          saveState();
-          render();
+          const id = Number(btn.dataset.id);
+          const rec = getPokemonRecord(id);
+          const nextStatus = rec.status === "needed" ? "caught" : "needed";
+          updatePokemonField(id, { status: nextStatus });
+          renderAll();
         });
       });
 
-      container.querySelectorAll("[data-shiny-id]").forEach(btn => {
+      root.querySelectorAll("[data-act='cycle-status']").forEach(btn => {
         btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.shinyId);
-          state.shiny[id] = !state.shiny[id];
-          saveState();
-          render();
+          const id = Number(btn.dataset.id);
+          const rec = getPokemonRecord(id);
+          const idx = STATUSES.findIndex(s => s.id === rec.status);
+          const next = STATUSES[(idx + 1) % STATUSES.length].id;
+          updatePokemonField(id, { status: next });
+          renderAll();
         });
       });
 
-      container.querySelectorAll("[data-action='toggle-unown-inline']").forEach(btn => {
+      root.querySelectorAll("[data-act='toggle-var-caught']").forEach(btn => {
         btn.addEventListener("click", () => {
-          unownInlineExpanded = !unownInlineExpanded;
-          render();
+          const vkey = btn.dataset.vkey;
+          const pid = Number(btn.dataset.pid);
+          const cur = state.variants[vkey]?.status || "needed";
+          updateVariantField(vkey, pid, { status: cur === "needed" ? "caught" : "needed" });
+          renderAll();
         });
       });
 
-      container.querySelectorAll("[data-action='open-unown-tab']").forEach(btn => {
+      root.querySelectorAll("[data-act='cycle-var-status']").forEach(btn => {
         btn.addEventListener("click", () => {
-          activeTab = "icognito";
-          document.querySelectorAll("#mainTabs .filter-chip").forEach(c => {
-            c.classList.toggle("active", c.dataset.tab === "icognito");
-          });
-          render();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          const vkey = btn.dataset.vkey;
+          const pid = Number(btn.dataset.pid);
+          const cur = state.variants[vkey]?.status || "needed";
+          const idx = STATUSES.findIndex(s => s.id === cur);
+          const next = STATUSES[(idx + 1) % STATUSES.length].id;
+          updateVariantField(vkey, pid, { status: next });
+          renderAll();
         });
       });
 
-      bindUnownCardEvents(container);
+      root.querySelectorAll("[data-act='toggle-item']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const rec = getPokemonRecord(id);
+          updatePokemonField(id, { itemReady: !rec.itemReady });
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll("[data-act='inc-dupe']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const rec = getPokemonRecord(id);
+          const nextDupes = Math.min(20, rec.dupes + 1);
+          const patch = { dupes: nextDupes };
+          if (nextDupes > 0 && rec.status === "needed") patch.status = "dupe";
+          updatePokemonField(id, patch);
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll("[data-act='dec-dupe']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const rec = getPokemonRecord(id);
+          const nextDupes = Math.max(0, rec.dupes - 1);
+          updatePokemonField(id, { dupes: nextDupes });
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll("[data-act='fetch-route']").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.id);
+          btn.textContent = "...";
+          await fetchSingleRoute(id);
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll("[data-act='open-speller']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          showIcognitoSpeller = !showIcognitoSpeller;
+          renderIcognitoSpeller();
+        });
+      });
+
+      root.querySelectorAll("[data-act='add-variant']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openVariantModal(Number(btn.dataset.id));
+        });
+      });
+
+      root.querySelectorAll("[data-act='edit']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openModal(Number(btn.dataset.id));
+        });
+      });
+    }
+
+    // PokéAPI Hydration for German/English names, types, evolutions & routes
+    async function fetchPokemonDetails(id) {
+      if (apiCache[id] && apiCache[id].de && apiCache[id].t && apiCache[id].t.length) return;
+      try {
+        const [pRes, sRes] = await Promise.all([
+          fetch(`https://pokeapi.co/api/v2/pokemon/${id}`),
+          fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`)
+        ]);
+        if (!pRes.ok || !sRes.ok) return;
+        const pData = await pRes.json();
+        const sData = await sRes.json();
+
+        const deObj = (sData.names || []).find(n => n.language.name === "de");
+        const enObj = (sData.names || []).find(n => n.language.name === "en");
+        const types = (pData.types || []).map(x => x.type.name);
+
+        apiCache[id] = {
+          ...(apiCache[id] || {}),
+          de: deObj ? deObj.name : `Pokémon #${id}`,
+          en: enObj ? enObj.name : `Pokémon #${id}`,
+          t: types
+        };
+
+        if (sData.evolution_chain && sData.evolution_chain.url) {
+          const evoRes = await fetch(sData.evolution_chain.url);
+          if (evoRes.ok) {
+            const evoData = await evoRes.json();
+            parseEvoChainNode(evoData.chain);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function parseEvoChainNode(node) {
+      if (!node || !node.species) return;
+      const urlParts = node.species.url.split("/").filter(Boolean);
+      const id = Number(urlParts[urlParts.length - 1]);
+
+      if (node.evolves_to && node.evolves_to.length > 0) {
+        const detailsList = [];
+        const itemsList = [];
+
+        for (const nextNode of node.evolves_to) {
+          const d = (nextNode.evolution_details || [])[0] || {};
+          const trig = d.trigger ? d.trigger.name : "";
+          let desc = "";
+          if (trig === "level-up") {
+            if (d.min_level) desc = `Lv. ${d.min_level}`;
+            else if (d.min_happiness) desc = "Freundschaft";
+            else if (d.known_move) desc = `Attacke (${d.known_move.name})`;
+            else desc = "Level-Up";
+          } else if (trig === "trade") {
+            if (d.held_item) {
+              const itObj = ITEM_DB[d.held_item.name];
+              const itName = itObj ? itObj.de : d.held_item.name;
+              desc = `Tausch + ${itName}`;
+              itemsList.push(itName);
+            } else {
+              desc = "Tausch";
+            }
+          } else if (trig === "use-item" && d.item) {
+            const itObj = ITEM_DB[d.item.name];
+            const itName = itObj ? itObj.de : d.item.name;
+            desc = itName;
+            itemsList.push(itName);
+          }
+          if (desc) detailsList.push(desc);
+          parseEvoChainNode(nextNode);
+        }
+
+        if (id && detailsList.length > 0) {
+          apiCache[id] = {
+            ...(apiCache[id] || {}),
+            evo: Array.from(new Set(detailsList)).join(" / "),
+            ...(itemsList.length ? { item: Array.from(new Set(itemsList)).join(" / ") } : {})
+          };
+        }
+      }
+    }
+
+    async function fetchSingleRoute(id) {
+      try {
+        const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}/encounters`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) {
+          apiCache[id] = { ...(apiCache[id] || {}), route: "Nur Entwicklung / Zucht / Event" };
+        } else {
+          const areas = Array.from(new Set(
+            data.slice(0, 4).map(e =>
+              e.location_area.name
+                .replace(/-area$/i, "")
+                .replace(/-/g, " ")
+                .replace(/\b\w/g, c => c.toUpperCase())
+            )
+          ));
+          apiCache[id] = { ...(apiCache[id] || {}), route: areas.join(", ") };
+        }
+        saveCache();
+      } catch (e) {}
+    }
+
+    async function hydrateGenerationRange(genNum) {
+      if (isSyncing) return;
+      const genObj = getGenObj(genNum);
+      const missing = [];
+      for (let id = genObj.start; id <= genObj.end; id++) {
+        if (!apiCache[id] || !apiCache[id].de || !apiCache[id].t) missing.push(id);
+      }
+      if (missing.length === 0) return;
+
+      isSyncing = true;
+      const btn = document.getElementById("syncAllBtn");
+      btn.textContent = "Syncing...";
+      btn.disabled = true;
+
+      const batchSize = 15;
+      for (let i = 0; i < missing.length; i += batchSize) {
+        const batch = missing.slice(i, i + batchSize);
+        await Promise.all(batch.map(id => fetchPokemonDetails(id)));
+        saveCache();
+        renderAll();
+      }
+
+      isSyncing = false;
+      btn.textContent = "↻ Sync Gen";
+      btn.disabled = false;
+    }
+
+    async function hydrateAll1025() {
+      if (isSyncing) return;
+      isSyncing = true;
+      const link = document.getElementById("syncFullBtn");
+      for (let g = 1; g <= 9; g++) {
+        link.textContent = `Lade Gen ${g} / 9...`;
+        const genObj = getGenObj(g);
+        const ids = [];
+        for (let id = genObj.start; id <= genObj.end; id++) {
+          if (!apiCache[id] || !apiCache[id].de) ids.push(id);
+        }
+        for (let i = 0; i < ids.length; i += 20) {
+          await Promise.all(ids.slice(i, i + 20).map(id => fetchPokemonDetails(id)));
+          saveCache();
+        }
+      }
+      isSyncing = false;
+      link.textContent = "Alle 1025 Pokémon offline gespeichert ✓";
+      renderAll();
+    }
+
+    function renderModalStatuses() {
+      const isDe = state.settings.lang === "de";
+      const box = document.getElementById("modalStatusChips");
+      box.innerHTML = STATUSES.map(st => `
+        <button type="button" class="select-chip ${st.id === modalStatus ? "selected" : ""}" data-st="${st.id}">
+          ${isDe ? st.de : st.en}
+        </button>
+      `).join("");
+      box.querySelectorAll(".select-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          modalStatus = btn.dataset.st;
+          renderModalStatuses();
+        });
+      });
+    }
+
+    function openModal(id) {
+      editingId = id;
+      const rec = getPokemonRecord(id);
+      const isDe = state.settings.lang === "de";
+      document.getElementById("modalTitle").textContent = `#${String(id).padStart(4, "0")} ${isDe ? rec.nameDe : rec.nameEn}`;
+      modalStatus = rec.status;
+      document.getElementById("modalOtInput").value = rec.ot || state.ots[rec.originGen] || "";
+      document.getElementById("modalDupesInput").value = rec.dupes || 0;
+      document.getElementById("modalExclInput").value = rec.excl || "";
+      document.getElementById("modalOriginGenSelect").value = String(rec.originGen);
+      document.getElementById("modalEvoInput").value = rec.evo || "";
+      document.getElementById("modalItemInput").value = rec.item || "";
+      document.getElementById("modalItemLocInput").value = rec.itemLoc || "";
+      document.getElementById("modalXgenInput").value = rec.xgen || "";
+      document.getElementById("modalRouteInput").value = rec.route || "";
+
+      renderModalStatuses();
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function saveModal() {
+      if (!editingId) return;
+      updatePokemonField(editingId, {
+        status: modalStatus,
+        ot: document.getElementById("modalOtInput").value.trim(),
+        dupes: Math.max(0, parseInt(document.getElementById("modalDupesInput").value, 10) || 0),
+        excl: document.getElementById("modalExclInput").value.trim(),
+        originGen: Number(document.getElementById("modalOriginGenSelect").value) || getDexGenForId(editingId),
+        evo: document.getElementById("modalEvoInput").value.trim(),
+        item: document.getElementById("modalItemInput").value.trim(),
+        itemLoc: document.getElementById("modalItemLocInput").value.trim(),
+        xgen: document.getElementById("modalXgenInput").value.trim(),
+        route: document.getElementById("modalRouteInput").value.trim()
+      });
+      document.getElementById("modalBackdrop").classList.remove("open");
+      renderAll();
+    }
+
+    function openVariantModal(parentId) {
+      addingVariantParentId = parentId;
+      const rec = getPokemonRecord(parentId);
+      const isDe = state.settings.lang === "de";
+      document.getElementById("variantModalTitle").textContent = `+ Form für #${String(parentId).padStart(4, "0")} ${isDe ? rec.nameDe : rec.nameEn}`;
+      document.getElementById("varNameInput").value = "";
+      document.getElementById("varGameInput").value = "";
+      document.getElementById("variantModalBackdrop").classList.add("open");
+    }
+
+    function saveVariantModal() {
+      if (!addingVariantParentId) return;
+      const name = document.getElementById("varNameInput").value.trim();
+      if (!name) return;
+      const tag = document.getElementById("varTagSelect").value;
+      const game = document.getElementById("varGameInput").value.trim();
+      const key = `${addingVariantParentId}-custom-${Date.now()}`;
+      if (!state.customVariants[addingVariantParentId]) state.customVariants[addingVariantParentId] = [];
+      state.customVariants[addingVariantParentId].push({
+        key,
+        de: name,
+        en: name,
+        tag,
+        game
+      });
+      state.settings.showForms = true;
+      saveStorage();
+      applyTheme();
+      document.getElementById("variantModalBackdrop").classList.remove("open");
+      renderAll();
     }
 
     function init() {
-      const swatchBox = document.getElementById("accentSwatches");
-      swatchBox.innerHTML = PALETTE.map(p =>
+      const swatches = document.getElementById("accentSwatches");
+      swatches.innerHTML = PALETTE.map(p =>
         `<div class="swatch" data-id="${p.id}" title="${p.name}" style="background:${p.hex};"></div>`
       ).join("");
-      swatchBox.querySelectorAll(".swatch").forEach(el => {
+      swatches.querySelectorAll(".swatch").forEach(el => {
         el.addEventListener("click", () => {
           state.settings.accent = el.dataset.id;
-          saveState();
+          saveStorage();
           applyTheme();
         });
       });
 
       document.getElementById("langToggleBtn").addEventListener("click", () => {
         state.settings.lang = state.settings.lang === "de" ? "en" : "de";
-        saveState();
+        saveStorage();
         applyTheme();
-        render();
+        renderAll();
+      });
+
+      document.getElementById("toggleFormsBtn").addEventListener("click", () => {
+        state.settings.showForms = !state.settings.showForms;
+        saveStorage();
+        applyTheme();
+        renderAll();
+      });
+
+      document.getElementById("jumpIcognitoCard").addEventListener("click", () => {
+        state.settings.activeGen = 2;
+        state.settings.showForms = true;
+        activeFilter = "all";
+        searchQuery = "icognito";
+        showIcognitoSpeller = true;
+        document.getElementById("searchInput").value = "Icognito";
+        document.querySelectorAll("#statusFilters .filter-chip[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        saveStorage();
+        applyTheme();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("syncAllBtn").addEventListener("click", () => {
+        hydrateGenerationRange(state.settings.activeGen);
+      });
+
+      document.getElementById("syncFullBtn").addEventListener("click", () => {
+        hydrateAll1025();
+      });
+
+      document.getElementById("toggleOtBtn").addEventListener("click", () => {
+        document.getElementById("otPanel").classList.toggle("open");
+        document.getElementById("toggleOtBtn").classList.toggle("active");
+      });
+
+      document.getElementById("applyOtsBtn").addEventListener("click", () => {
+        for (let id = 1; id <= 1025; id++) {
+          const rec = getPokemonRecord(id);
+          if (rec.status !== "needed" && state.ots[rec.originGen]) {
+            state.pokemon[id] = { ...(state.pokemon[id] || {}), ot: state.ots[rec.originGen] };
+          }
+        }
+        saveStorage();
+        renderAll();
+      });
+
+      document.getElementById("toggleChecklistBtn").addEventListener("click", () => {
+        document.getElementById("checklistPanel").classList.toggle("open");
+        document.getElementById("toggleChecklistBtn").classList.toggle("active");
       });
 
       document.getElementById("toggleStyleBtn").addEventListener("click", () => {
@@ -1643,26 +2962,17 @@
       document.querySelectorAll("#fontSeg button").forEach(btn => {
         btn.addEventListener("click", () => {
           state.settings.font = btn.dataset.font;
-          saveState();
+          saveStorage();
           applyTheme();
         });
       });
 
-      document.querySelectorAll("#densitySeg button").forEach(btn => {
+      document.querySelectorAll("#viewSeg button").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.settings.density = btn.dataset.density;
-          saveState();
+          state.settings.view = btn.dataset.view;
+          saveStorage();
           applyTheme();
-          render();
-        });
-      });
-
-      document.querySelectorAll("#spriteSeg button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.sprites = btn.dataset.sprites === "true";
-          saveState();
-          applyTheme();
-          render();
+          renderAll();
         });
       });
 
@@ -1670,67 +2980,74 @@
         btn.addEventListener("click", () => {
           state.settings.pageSize = Number(btn.dataset.pagesize);
           currentPage = 1;
-          saveState();
+          saveStorage();
           applyTheme();
-          render();
+          renderAll();
         });
       });
 
-      document.querySelectorAll("#mainTabs .filter-chip").forEach(btn => {
+      document.querySelectorAll("#statusFilters .filter-chip[data-filter]").forEach(btn => {
         btn.addEventListener("click", () => {
-          activeTab = btn.dataset.tab;
+          activeFilter = btn.dataset.filter;
           currentPage = 1;
-          document.querySelectorAll("#mainTabs .filter-chip").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll("#statusFilters .filter-chip[data-filter]").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
-          render();
+          renderAll();
         });
-      });
-
-      document.getElementById("jumpIcognitoCard").addEventListener("click", () => {
-        activeTab = "icognito";
-        document.querySelectorAll("#mainTabs .filter-chip").forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === "icognito");
-        });
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-
-      document.getElementById("genSelect").addEventListener("change", e => {
-        genFilter = Number(e.target.value);
-        if (activeTab === "icognito") {
-          activeTab = "all";
-          document.querySelectorAll("#mainTabs .filter-chip").forEach(b => b.classList.toggle("active", b.dataset.tab === "all"));
-        }
-        currentPage = 1;
-        render();
       });
 
       document.getElementById("searchInput").addEventListener("input", e => {
-        searchQuery = e.target.value.trim();
+        searchQuery = e.target.value.trim().toLowerCase();
         currentPage = 1;
-        render();
+        renderAll();
       });
 
       document.getElementById("prevPageBtn").addEventListener("click", () => {
         if (currentPage > 1) {
           currentPage--;
-          render();
+          renderAll();
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
       });
 
       document.getElementById("nextPageBtn").addEventListener("click", () => {
         currentPage++;
-        render();
+        renderAll();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
+
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      });
+      document.getElementById("cancelModalBtn").addEventListener("click", () => {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      });
+      document.getElementById("modalBackdrop").addEventListener("click", e => {
+        if (e.target.id === "modalBackdrop") {
+          document.getElementById("modalBackdrop").classList.remove("open");
+        }
+      });
+      document.getElementById("savePokeBtn").addEventListener("click", saveModal);
+
+      document.getElementById("closeVariantModalBtn").addEventListener("click", () => {
+        document.getElementById("variantModalBackdrop").classList.remove("open");
+      });
+      document.getElementById("cancelVariantModalBtn").addEventListener("click", () => {
+        document.getElementById("variantModalBackdrop").classList.remove("open");
+      });
+      document.getElementById("variantModalBackdrop").addEventListener("click", e => {
+        if (e.target.id === "variantModalBackdrop") {
+          document.getElementById("variantModalBackdrop").classList.remove("open");
+        }
+      });
+      document.getElementById("saveVariantBtn").addEventListener("click", saveVariantModal);
 
       document.getElementById("exportBtn").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "living-dex-icognito-28-backup.json";
+        a.download = "pokemon-living-dex-de-backup.json";
         a.click();
         URL.revokeObjectURL(url);
       });
@@ -1738,7 +3055,6 @@
       document.getElementById("importBtn").addEventListener("click", () => {
         document.getElementById("importFile").click();
       });
-
       document.getElementById("importFile").addEventListener("change", e => {
         const file = e.target.files[0];
         if (!file) return;
@@ -1746,18 +3062,16 @@
         reader.onload = ev => {
           try {
             const imported = JSON.parse(ev.target.result);
-            if (imported && typeof imported === "object") {
+            if (imported && imported.pokemon) {
               state = {
-                settings: { ...state.settings, ...(imported.settings || {}) },
-                caught: imported.caught || {},
-                shiny: imported.shiny || {},
-                unownCaught: imported.unownCaught || {},
-                unownShiny: imported.unownShiny || {}
+                ...state,
+                ...imported,
+                variants: imported.variants || {},
+                customVariants: imported.customVariants || {}
               };
-              syncUnownTo201();
-              saveState();
+              saveStorage();
               applyTheme();
-              render();
+              renderAll();
             }
           } catch (err) {}
         };
@@ -1765,11 +3079,11 @@
       });
     }
 
-    loadState();
+    loadStorage();
     init();
     applyTheme();
-    render();
-    ensureAllSpeciesNames();
+    renderAll();
+    hydrateGenerationRange(state.settings.activeGen);
   </script>
 </body>
 </html>
