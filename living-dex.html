@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pokémon Living Dex Tracker</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=KvldjO_nyGhRySoOINf1Svb6FrYUO0BmP2F7zx6U0gIk0lMN131LTVmEV_tuStWXiHM37c1QWLV1SePZ11wtXRK2Bup5lPEdILD3hi8xtTXhvI_VD9kj3yBXj5b41TFF5EYPozxn1Dkl8qezDieEFpnhYcC1TVZNYT3APOsaC6Jdc8rtWR9ftYvJSG1UhsCijikWHBec7-xRkYLfhUp-ChQ5M41ZU24RblVqaeWS3PfCSyGwlz7R0gJvHskN0fbNaPkFoILJD6jUj0NYgwDfbBXvGDL23WzQe06ONSg43YOgSS5z20qqN2am3AlFAh9i7uf4jTQ7n6WN3i8vsXMC9w" charset="UTF-8"></script><style>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=wPFZ7sMryJJ4I4017gxVfNTglBDuP5pZIlc5Y-wt0c37ngXcx6v8eFtezeb586CgKuUA1sxdnejYESUlTDmzeo7jQPvrMABV5Bkig6yPGYEDfC_zrf_zgSteozhkl96QNraFHB3NuFrWtbJutLw_t95DcRjItXBFkjQmQ26rMAN-AN8mMPQ5gvz83KbQpEXq7t6rWZKw0ZaF2Hx8LpVBsJr_mZNWtlaADhUtM4PCAYjEsTO4VYFrqJTZFEXduRtRfnKIXusDPKk6g8ER1oxhs0dZwmG0Hz1gQSYQwdoanGVHC2KPWdNLFWqOdZK5i3oq" charset="UTF-8"></script><style>
     :root {
       color-scheme: dark;
       --bg-canvas: #191919;
@@ -1679,6 +1679,19 @@
       1023: { de: "Nur Purpur",       en: "Violet only" }
     };
 
+    const CROSS_GEN_IDS = new Set([
+      25, 26, 35, 39, 41, 42, 44, 57, 61, 79, 82, 95, 106, 107, 108, 112, 113, 114,
+      117, 122, 123, 124, 125, 126, 133, 137, 143,
+      169, 172, 173, 174, 176, 182, 183, 185, 186, 190, 193, 196, 197, 198, 199,
+      200, 202, 203, 206, 207, 208, 212, 215, 217, 221, 226, 230, 233, 234, 236,
+      237, 238, 239, 240, 242,
+      281, 298, 299, 315, 356, 358, 360, 361,
+      406, 407, 424, 429, 430, 433, 438, 439, 440, 446, 458, 461, 462, 463, 464,
+      465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478,
+      550, 625, 700, 840, 862, 863, 864, 865, 866, 867, 884, 899, 900, 901, 902,
+      903, 904, 979, 980, 981, 982, 983, 1011, 1018, 1019
+    ]);
+
     const CURATED_DEX = {
       1:   { de: "Bisasam",     en: "Bulbasaur",  types: ["grass","poison"], fundDe: "Alabastia (Starter)", fundEn: "Pallet Town (Starter)", evoDe: "Lv. 16 → Bisaknosp", evoEn: "Lv. 16 → Ivysaur" },
       2:   { de: "Bisaknosp",   en: "Ivysaur",    types: ["grass","poison"], fundDe: "Entwicklung aus Bisasam (Lv. 16)", fundEn: "Evolve Bulbasaur (Lv. 16)", evoDe: "Lv. 32 → Bisaflor", evoEn: "Lv. 32 → Venusaur" },
@@ -1721,8 +1734,10 @@
         return {
           id: `var_201_${lower}`,
           dexId: 201,
+          gen: 2,
           isVariant: true,
           isUnown: true,
+          crossGen: false,
           tagDe: `Icognito ${letter}`,
           tagEn: `Unown ${letter}`,
           nameDe: `Icognito (${letter})`,
@@ -1740,33 +1755,48 @@
           evoEn: "Does not evolve"
         };
       }),
-      { id: "var_3_f", dexId: 3, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Bisaflor ♀", nameEn: "Venusaur ♀", types: ["grass","poison"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/3.png", gameDe: "Rot / Blau / Gelb", gameEn: "Red / Blue / Yellow", fundDe: "Samen auf der Blüte • Entw. Bisaknosp Lv. 32", fundEn: "Seed on flower • Evolve Ivysaur Lv. 32", evoDe: "Endstufe", evoEn: "Final stage" },
-      { id: "var_25_f", dexId: 25, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Pikachu ♀", nameEn: "Pikachu ♀", types: ["electric"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/25.png", gameDe: "Rot / Blau / Gelb", gameEn: "Red / Blue / Yellow", fundDe: "Herzförmige Schweifspitze • Vertania-Wald", fundEn: "Heart-shaped tail • Viridian Forest", evoDe: "Donnerstein → Raichu ♀", evoEn: "Thunder Stone → Raichu ♀", item: "thunder-stone" },
-      { id: "var_202_f", dexId: 202, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Woingenau ♀", nameEn: "Wobbuffet ♀", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/202.png", gameDe: "Gold / Silber / Kristall", gameEn: "Gold / Silver / Crystal", fundDe: "Lippenstift-Markierung • Dunkelhöhle", fundEn: "Lipstick mark • Dark Cave", evoDe: "Endstufe", evoEn: "Final stage" },
-      { id: "var_214_f", dexId: 214, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Skaraborn ♀", nameEn: "Heracross ♀", types: ["bug","fighting"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/214.png", gameDe: "Gold / Silber / Kristall", gameEn: "Gold / Silver / Crystal", fundDe: "Herzförmiges Horn • Kopfnuss-Bäume", fundEn: "Heart-shaped horn • Headbutt trees", evoDe: "Endstufe", evoEn: "Final stage" },
-      { id: "var_449_f", dexId: 449, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Hippopotas ♀", nameEn: "Hippopotas ♀", types: ["ground"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/449.png", gameDe: "Diamant / Perl / Platin", gameEn: "Diamond / Pearl / Platinum", fundDe: "Invertiertes Farbmuster • Maniac-Höhle", fundEn: "Inverted colors • Ruin Maniac Cave", evoDe: "Lv. 34 → Hippoterus ♀", evoEn: "Lv. 34 → Hippowdon ♀" },
-      { id: "var_592_f", dexId: 592, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Quabbel ♀", nameEn: "Frillish ♀", types: ["water","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/592.png", gameDe: "Schwarz / Weiß", gameEn: "Black / White", fundDe: "Rosa Farbform • Route 4 / Marea City", fundEn: "Pink form • Route 4 / Driftveil City", evoDe: "Lv. 40 → Apoquallyp ♀", evoEn: "Lv. 40 → Jellicent ♀" },
-      { id: "var_668_f", dexId: 668, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Pyroleo ♀", nameEn: "Pyroar ♀", types: ["fire","normal"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/668.png", gameDe: "X / Y", gameEn: "X / Y", fundDe: "Lange Mähne • Entw. Leufeo Lv. 35", fundEn: "Long mane • Evolve Litleo Lv. 35", evoDe: "Endstufe", evoEn: "Final stage" },
-      { id: "var_678_f", dexId: 678, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Psiaugon ♀", nameEn: "Meowstic ♀", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/678.png", gameDe: "X / Y", gameEn: "X / Y", fundDe: "Weiße Form • Entw. Psiau Lv. 25", fundEn: "White form • Evolve Espurr Lv. 25", evoDe: "Endstufe", evoEn: "Final stage" },
-      { id: "var_876_f", dexId: 876, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Servol ♀", nameEn: "Indeedee ♀", types: ["psychic","normal"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/876.png", gameDe: "Schwert / Schild", gameEn: "Sword / Shield", exclDe: "Nur Schild", exclEn: "Shield only", fundDe: "Wirrschein-Wald (Schild)", fundEn: "Glimwood Tangle (Shield)", evoDe: "Endstufe", evoEn: "Final stage" },
-      { id: "var_902_f", dexId: 902, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Salmagnis ♀", nameEn: "Basculegion ♀", types: ["water","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/902.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "294 Rückstoßschaden (Weißliniges Barschuft ♀)", fundEn: "294 recoil damage (White-Striped Basculin ♀)", evoDe: "Endstufe", evoEn: "Final stage" },
-      { id: "var_916_f", dexId: 916, isVariant: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Fragrunz ♀", nameEn: "Oinkologne ♀", types: ["normal"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/916.png", gameDe: "Karmesin / Purpur", gameEn: "Scarlet / Violet", fundDe: "Cremefarbene Form • Entw. Ferkuli Lv. 18", fundEn: "Cream form • Evolve Lechonk Lv. 18", evoDe: "Endstufe", evoEn: "Final stage" },
-      { id: "var_26_alola", dexId: 26, isVariant: true, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Raichu", nameEn: "Alolan Raichu", types: ["electric","psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10100.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", fundDe: "Pikachu in Alola mit Donnerstein entwickeln", fundEn: "Evolve Pikachu in Alola with Thunder Stone", item: "thunder-stone" },
-      { id: "var_37_alola", dexId: 37, isVariant: true, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Vulpix", nameEn: "Alolan Vulpix", types: ["ice"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10103.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", exclDe: "Nur Sonne / US", exclEn: "Sun / US only", fundDe: "Mount Lanakila", fundEn: "Mount Lanakila", evoDe: "Eisstein → Alola-Vulnona", evoEn: "Ice Stone → Alolan Ninetales", item: "ice-stone" },
-      { id: "var_38_alola", dexId: 38, isVariant: true, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Vulnona", nameEn: "Alolan Ninetales", types: ["ice","fairy"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10104.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", fundDe: "Alola-Vulpix mit Eisstein entwickeln", fundEn: "Evolve Alolan Vulpix with Ice Stone", item: "ice-stone" },
-      { id: "var_77_galar", dexId: 77, isVariant: true, tagDe: "Galar-Form", tagEn: "Galarian Form", nameDe: "Galar-Ponita", nameEn: "Galarian Ponyta", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10162.png", gameDe: "Schwert / Schild", gameEn: "Sword / Shield", exclDe: "Nur Schild", exclEn: "Shield only", fundDe: "Wirrschein-Wald (Schild)", fundEn: "Glimwood Tangle (Shield)", evoDe: "Lv. 40 → Galar-Gallopa", evoEn: "Lv. 40 → Galarian Rapidash" },
-      { id: "var_78_galar", dexId: 78, isVariant: true, tagDe: "Galar-Form", tagEn: "Galarian Form", nameDe: "Galar-Gallopa", nameEn: "Galarian Rapidash", types: ["psychic","fairy"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10163.png", gameDe: "Schwert / Schild", gameEn: "Sword / Shield", fundDe: "Galar-Ponita (Lv. 40)", fundEn: "Evolve Galarian Ponyta (Lv. 40)", evoDe: "Endstufe", evoEn: "Final stage" },
-      { id: "var_58_hisui", dexId: 58, isVariant: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Fukano", nameEn: "Hisuian Growlithe", types: ["fire","rock"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10229.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Kobalt-Küstenland (Windschneisen-Kap)", fundEn: "Cobalt Coastlands (Windbreak Stand)", evoDe: "Feuerstein → Hisui-Arkani", evoEn: "Fire Stone → Hisuian Arcanine", item: "fire-stone" },
-      { id: "var_570_hisui", dexId: 570, isVariant: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Zorua", nameEn: "Hisuian Zorua", types: ["normal","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10238.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Weißes Frostland (Eishöhlen)", fundEn: "Alabaster Icelands (Ice caverns)", evoDe: "Lv. 30 → Hisui-Zoroark", evoEn: "Lv. 30 → Hisui-Zoroark" },
-      { id: "var_194_paldea", dexId: 194, isVariant: true, tagDe: "Paldea-Form", tagEn: "Paldean Form", nameDe: "Paldea-Felino", nameEn: "Paldean Wooper", types: ["poison","ground"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10253.png", gameDe: "Karmesin / Purpur", gameEn: "Scarlet / Violet", fundDe: "Südliche Zone 1 / 4 / 5 (Sümpfe)", fundEn: "South Province Area 1 / 4 / 5", evoDe: "Lv. 20 → Suelord", evoEn: "Lv. 20 → Clodsire" },
-      { id: "var_386_atk", dexId: 386, isVariant: true, tagDe: "Angriffsform", tagEn: "Attack Forme", nameDe: "Deoxys (Angriff)", nameEn: "Deoxys (Attack)", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10001.png", gameDe: "Rubin / Saphir / Smaragd", gameEn: "Ruby / Sapphire / Emerald", fundDe: "Meteoriten-Wechsel (Laubwechselfeld / ORAS)", fundEn: "Meteorite change (Fallarbor Town / ORAS)" },
-      { id: "var_386_def", dexId: 386, isVariant: true, tagDe: "Verteidigung", tagEn: "Defense Forme", nameDe: "Deoxys (Verteidigung)", nameEn: "Deoxys (Defense)", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10002.png", gameDe: "Rubin / Saphir / Smaragd", gameEn: "Ruby / Sapphire / Emerald", fundDe: "Meteoriten-Wechsel (Laubwechselfeld / ORAS)", fundEn: "Meteorite change (Fallarbor Town / ORAS)" },
-      { id: "var_386_spd", dexId: 386, isVariant: true, tagDe: "Initiative", tagEn: "Speed Forme", nameDe: "Deoxys (Initiative)", nameEn: "Deoxys (Speed)", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10003.png", gameDe: "Rubin / Saphir / Smaragd", gameEn: "Ruby / Sapphire / Emerald", fundDe: "Meteoriten-Wechsel (Laubwechselfeld / ORAS)", fundEn: "Meteorite change (Fallarbor Town / ORAS)" },
-      { id: "var_422_east", dexId: 422, isVariant: true, tagDe: "Östliches Meer", tagEn: "East Sea", nameDe: "Schalellos (Ost)", nameEn: "Shellos (East Sea)", types: ["water"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/422-east.png", gameDe: "Diamant / Perl / Platin", gameEn: "Diamond / Pearl / Platinum", fundDe: "Route 213 / Route 224 (Östlich Kraterberg)", fundEn: "Route 213 / Route 224 (East of Mt. Coronet)", evoDe: "Lv. 30 → Gastrodon (Ost)", evoEn: "Lv. 30 → Gastrodon (East)" },
-      { id: "var_479_wash", dexId: 479, isVariant: true, tagDe: "Wasch-Rotom", tagEn: "Wash Rotom", nameDe: "Wasch-Rotom", nameEn: "Wash Rotom", types: ["electric","water"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10009.png", gameDe: "Diamant / Perl / Platin", gameEn: "Diamond / Pearl / Platinum", fundDe: "Alte Villa + Rotom-Katalog", fundEn: "Old Chateau + Rotom Catalog" },
-      { id: "var_745_night", dexId: 745, isVariant: true, tagDe: "Nachtform", tagEn: "Midnight Form", nameDe: "Wolwerock (Nacht)", nameEn: "Lycanroc (Midnight)", types: ["rock"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10126.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", fundDe: "Wuffels nachts (Mond) oder Canyon von Poni", fundEn: "Evolve Rockruff at night (Moon) or Poni Canyon" },
-      { id: "var_745_dusk", dexId: 745, isVariant: true, tagDe: "Zwielicht", tagEn: "Dusk Form", nameDe: "Wolwerock (Zwielicht)", nameEn: "Lycanroc (Dusk)", types: ["rock"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10152.png", gameDe: "Ultra Sonne / Ultra Mond", gameEn: "Ultra Sun / Ultra Moon", fundDe: "Wuffels (Tempomacher) 17:00–17:59 Uhr Lv. 25", fundEn: "Own Tempo Rockruff 5–6 PM Lv. 25" },
-      { id: "var_901_blood", dexId: 901, isVariant: true, tagDe: "Blutmond", tagEn: "Bloodmoon", nameDe: "Ursaluna (Blutmond)", nameEn: "Ursaluna (Bloodmoon)", types: ["ground","normal"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10272.png", gameDe: "Karmesin / Purpur (DLC)", gameEn: "Scarlet / Violet (DLC)", fundDe: "Ewigkeitswald (Kitakami • 150 Dex-Einträge)", fundEn: "Timeless Woods (Kitakami • 150 Dex entries)" }
+      // Gender Differences
+      { id: "var_3_f", dexId: 3, gen: 1, isVariant: true, crossGen: false, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Bisaflor ♀", nameEn: "Venusaur ♀", types: ["grass","poison"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/3.png", gameDe: "Rot / Blau / Gelb", gameEn: "Red / Blue / Yellow", fundDe: "Samen auf der Blüte • Entw. Bisaknosp Lv. 32", fundEn: "Seed on flower • Evolve Ivysaur Lv. 32", evoDe: "Endstufe", evoEn: "Final stage" },
+      { id: "var_25_f", dexId: 25, gen: 1, isVariant: true, crossGen: false, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Pikachu ♀", nameEn: "Pikachu ♀", types: ["electric"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/25.png", gameDe: "Rot / Blau / Gelb", gameEn: "Red / Blue / Yellow", fundDe: "Herzförmige Schweifspitze • Vertania-Wald", fundEn: "Heart-shaped tail • Viridian Forest", evoDe: "Donnerstein → Raichu ♀", evoEn: "Thunder Stone → Raichu ♀", item: "thunder-stone" },
+      { id: "var_202_f", dexId: 202, gen: 2, isVariant: true, crossGen: false, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Woingenau ♀", nameEn: "Wobbuffet ♀", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/202.png", gameDe: "Gold / Silber / Kristall", gameEn: "Gold / Silver / Crystal", fundDe: "Lippenstift-Markierung • Dunkelhöhle", fundEn: "Lipstick mark • Dark Cave", evoDe: "Endstufe", evoEn: "Final stage" },
+      { id: "var_214_f", dexId: 214, gen: 2, isVariant: true, crossGen: false, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Skaraborn ♀", nameEn: "Heracross ♀", types: ["bug","fighting"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/214.png", gameDe: "Gold / Silber / Kristall", gameEn: "Gold / Silver / Crystal", fundDe: "Herzförmiges Horn • Kopfnuss-Bäume", fundEn: "Heart-shaped horn • Headbutt trees", evoDe: "Endstufe", evoEn: "Final stage" },
+      { id: "var_449_f", dexId: 449, gen: 4, isVariant: true, crossGen: false, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Hippopotas ♀", nameEn: "Hippopotas ♀", types: ["ground"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/449.png", gameDe: "Diamant / Perl / Platin", gameEn: "Diamond / Pearl / Platinum", fundDe: "Invertiertes Farbmuster • Maniac-Höhle", fundEn: "Inverted colors • Ruin Maniac Cave", evoDe: "Lv. 34 → Hippoterus ♀", evoEn: "Lv. 34 → Hippowdon ♀" },
+      { id: "var_592_f", dexId: 592, gen: 5, isVariant: true, crossGen: false, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Quabbel ♀", nameEn: "Frillish ♀", types: ["water","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/592.png", gameDe: "Schwarz / Weiß", gameEn: "Black / White", fundDe: "Rosa Farbform • Route 4 / Marea City", fundEn: "Pink form • Route 4 / Driftveil City", evoDe: "Lv. 40 → Apoquallyp ♀", evoEn: "Lv. 40 → Jellicent ♀" },
+      { id: "var_668_f", dexId: 668, gen: 6, isVariant: true, crossGen: false, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Pyroleo ♀", nameEn: "Pyroar ♀", types: ["fire","normal"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/668.png", gameDe: "X / Y", gameEn: "X / Y", fundDe: "Lange Mähne • Entw. Leufeo Lv. 35", fundEn: "Long mane • Evolve Litleo Lv. 35", evoDe: "Endstufe", evoEn: "Final stage" },
+      { id: "var_678_f", dexId: 678, gen: 6, isVariant: true, crossGen: false, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Psiaugon ♀", nameEn: "Meowstic ♀", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/678.png", gameDe: "X / Y", gameEn: "X / Y", fundDe: "Weiße Form • Entw. Psiau Lv. 25", fundEn: "White form • Evolve Espurr Lv. 25", evoDe: "Endstufe", evoEn: "Final stage" },
+      { id: "var_876_f", dexId: 876, gen: 8, isVariant: true, crossGen: false, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Servol ♀", nameEn: "Indeedee ♀", types: ["psychic","normal"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/876.png", gameDe: "Schwert / Schild", gameEn: "Sword / Shield", exclDe: "Nur Schild", exclEn: "Shield only", fundDe: "Wirrschein-Wald (Schild)", fundEn: "Glimwood Tangle (Shield)", evoDe: "Endstufe", evoEn: "Final stage" },
+      { id: "var_902_f", dexId: 902, gen: 8, isVariant: true, crossGen: true, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Salmagnis ♀", nameEn: "Basculegion ♀", types: ["water","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/902.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "294 Rückstoßschaden (Weißliniges Barschuft ♀)", fundEn: "294 recoil damage (White-Striped Basculin ♀)", evoDe: "Endstufe", evoEn: "Final stage" },
+      { id: "var_916_f", dexId: 916, gen: 9, isVariant: true, crossGen: false, tagDe: "♀ Weiblich", tagEn: "♀ Female", nameDe: "Fragrunz ♀", nameEn: "Oinkologne ♀", types: ["normal"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/916.png", gameDe: "Karmesin / Purpur", gameEn: "Scarlet / Violet", fundDe: "Cremefarbene Form • Entw. Ferkuli Lv. 18", fundEn: "Cream form • Evolve Lechonk Lv. 18", evoDe: "Endstufe", evoEn: "Final stage" },
+
+      // Regional Forms & Cross-Gen Regional Evolutions
+      { id: "var_26_alola", dexId: 26, gen: 7, isVariant: true, crossGen: true, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Raichu", nameEn: "Alolan Raichu", types: ["electric","psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10100.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", fundDe: "Pikachu (Gen 1) in Alola mit Donnerstein entwickeln", fundEn: "Evolve Pikachu (Gen 1) in Alola with Thunder Stone", item: "thunder-stone" },
+      { id: "var_37_alola", dexId: 37, gen: 7, isVariant: true, crossGen: false, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Vulpix", nameEn: "Alolan Vulpix", types: ["ice"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10103.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", exclDe: "Nur Sonne / US", exclEn: "Sun / US only", fundDe: "Mount Lanakila", fundEn: "Mount Lanakila", evoDe: "Eisstein → Alola-Vulnona", evoEn: "Ice Stone → Alolan Ninetales", item: "ice-stone" },
+      { id: "var_38_alola", dexId: 38, gen: 7, isVariant: true, crossGen: false, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Vulnona", nameEn: "Alolan Ninetales", types: ["ice","fairy"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10104.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", exclDe: "Nur Sonne / US", exclEn: "Sun / US only", fundDe: "Alola-Vulpix mit Eisstein entwickeln", fundEn: "Evolve Alolan Vulpix with Ice Stone", item: "ice-stone" },
+      { id: "var_103_alola", dexId: 103, gen: 7, isVariant: true, crossGen: true, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Kokowei", nameEn: "Alolan Exeggutor", types: ["grass","dragon"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10114.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", fundDe: "Owei (Gen 1) in Alola mit Blattstein entwickeln", fundEn: "Evolve Exeggcute (Gen 1) in Alola with Leaf Stone", item: "leaf-stone" },
+      { id: "var_105_alola", dexId: 105, gen: 7, isVariant: true, crossGen: true, tagDe: "Alola-Form", tagEn: "Alolan Form", nameDe: "Alola-Knogga", nameEn: "Alolan Marowak", types: ["fire","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10115.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", fundDe: "Tragosso (Gen 1) in Alola ab Lv. 28 nachts entwickeln", fundEn: "Evolve Cubone (Gen 1) in Alola at Lv. 28 at Night" },
+      { id: "var_77_galar", dexId: 77, gen: 8, isVariant: true, crossGen: false, tagDe: "Galar-Form", tagEn: "Galarian Form", nameDe: "Galar-Ponita", nameEn: "Galarian Ponyta", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10162.png", gameDe: "Schwert / Schild", gameEn: "Sword / Shield", exclDe: "Nur Schild", exclEn: "Shield only", fundDe: "Wirrschein-Wald (Schild)", fundEn: "Glimwood Tangle (Shield)", evoDe: "Lv. 40 → Galar-Gallopa", evoEn: "Lv. 40 → Galarian Rapidash" },
+      { id: "var_78_galar", dexId: 78, gen: 8, isVariant: true, crossGen: false, tagDe: "Galar-Form", tagEn: "Galarian Form", nameDe: "Galar-Gallopa", nameEn: "Galarian Rapidash", types: ["psychic","fairy"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10163.png", gameDe: "Schwert / Schild", gameEn: "Sword / Shield", exclDe: "Nur Schild", exclEn: "Shield only", fundDe: "Galar-Ponita (Lv. 40)", fundEn: "Evolve Galarian Ponyta (Lv. 40)", evoDe: "Endstufe", evoEn: "Final stage" },
+      { id: "var_110_galar", dexId: 110, gen: 8, isVariant: true, crossGen: true, tagDe: "Galar-Form", tagEn: "Galarian Form", nameDe: "Galar-Smogmog", nameEn: "Galarian Weezing", types: ["poison","fairy"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10167.png", gameDe: "Schwert / Schild", gameEn: "Sword / Shield", fundDe: "Smogon (Gen 1) in Galar auf Lv. 35 entwickeln", fundEn: "Evolve Koffing (Gen 1) in Galar at Lv. 35" },
+      { id: "var_58_hisui", dexId: 58, gen: 8, isVariant: true, crossGen: false, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Fukano", nameEn: "Hisuian Growlithe", types: ["fire","rock"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10229.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Kobalt-Küstenland (Windschneisen-Kap)", fundEn: "Cobalt Coastlands (Windbreak Stand)", evoDe: "Feuerstein → Hisui-Arkani", evoEn: "Fire Stone → Hisuian Arcanine", item: "fire-stone" },
+      { id: "var_157_hisui", dexId: 157, gen: 8, isVariant: true, crossGen: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Tornupto", nameEn: "Hisuian Typhlosion", types: ["fire","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10233.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Igelavar (Gen 2) in Hisui auf Lv. 36 entwickeln", fundEn: "Evolve Quilava (Gen 2) in Hisui at Lv. 36" },
+      { id: "var_503_hisui", dexId: 503, gen: 8, isVariant: true, crossGen: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Admurai", nameEn: "Hisuian Samurott", types: ["water","dark"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10236.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Zwottronin (Gen 5) in Hisui auf Lv. 36 entwickeln", fundEn: "Evolve Dewott (Gen 5) in Hisui at Lv. 36" },
+      { id: "var_549_hisui", dexId: 549, gen: 8, isVariant: true, crossGen: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Dressella", nameEn: "Hisuian Lilligant", types: ["grass","fighting"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10237.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Lilminip (Gen 5) in Hisui mit Sonnenstein entwickeln", fundEn: "Evolve Petilil (Gen 5) in Hisui with Sun Stone", item: "sun-stone" },
+      { id: "var_570_hisui", dexId: 570, gen: 8, isVariant: true, crossGen: false, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Zorua", nameEn: "Hisuian Zorua", types: ["normal","ghost"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10238.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Weißes Frostland (Eishöhlen)", fundEn: "Alabaster Icelands (Ice caverns)", evoDe: "Lv. 30 → Hisui-Zoroark", evoEn: "Lv. 30 → Hisui-Zoroark" },
+      { id: "var_628_hisui", dexId: 628, gen: 8, isVariant: true, crossGen: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Washakwil", nameEn: "Hisuian Braviary", types: ["psychic","flying"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10240.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Geronimatz (Gen 5) in Hisui auf Lv. 54 entwickeln", fundEn: "Evolve Rufflet (Gen 5) in Hisui at Lv. 54" },
+      { id: "var_706_hisui", dexId: 706, gen: 8, isVariant: true, crossGen: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Viscogon", nameEn: "Hisuian Goodra", types: ["steel","dragon"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10242.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Viscargot (Gen 6) in Hisui bei Regen auf Lv. 50 entwickeln", fundEn: "Evolve Sliggoo (Gen 6) in Hisui in rain at Lv. 50" },
+      { id: "var_713_hisui", dexId: 713, gen: 8, isVariant: true, crossGen: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Arktilas", nameEn: "Hisuian Avalugg", types: ["ice","rock"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10243.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Arktip (Gen 6) in Hisui auf Lv. 37 entwickeln", fundEn: "Evolve Bergmite (Gen 6) in Hisui at Lv. 37" },
+      { id: "var_724_hisui", dexId: 724, gen: 8, isVariant: true, crossGen: true, tagDe: "Hisui-Form", tagEn: "Hisuian Form", nameDe: "Hisui-Silvarro", nameEn: "Hisuian Decidueye", types: ["grass","fighting"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10244.png", gameDe: "Legenden: Arceus", gameEn: "Legends: Arceus", fundDe: "Arboretoss (Gen 7) in Hisui auf Lv. 36 entwickeln", fundEn: "Evolve Dartrix (Gen 7) in Hisui at Lv. 36" },
+      { id: "var_194_paldea", dexId: 194, gen: 9, isVariant: true, crossGen: false, tagDe: "Paldea-Form", tagEn: "Paldean Form", nameDe: "Paldea-Felino", nameEn: "Paldean Wooper", types: ["poison","ground"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10253.png", gameDe: "Karmesin / Purpur", gameEn: "Scarlet / Violet", fundDe: "Südliche Zone 1 / 4 / 5 (Sümpfe)", fundEn: "South Province Area 1 / 4 / 5", evoDe: "Lv. 20 → Suelord", evoEn: "Lv. 20 → Clodsire" },
+
+      // Special Forms
+      { id: "var_386_atk", dexId: 386, gen: 3, isVariant: true, crossGen: false, tagDe: "Angriffsform", tagEn: "Attack Forme", nameDe: "Deoxys (Angriff)", nameEn: "Deoxys (Attack)", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10001.png", gameDe: "Rubin / Saphir / Smaragd", gameEn: "Ruby / Sapphire / Emerald", fundDe: "Meteoriten-Wechsel (Laubwechselfeld / ORAS)", fundEn: "Meteorite change (Fallarbor Town / ORAS)" },
+      { id: "var_386_def", dexId: 386, gen: 3, isVariant: true, crossGen: false, tagDe: "Verteidigung", tagEn: "Defense Forme", nameDe: "Deoxys (Verteidigung)", nameEn: "Deoxys (Defense)", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10002.png", gameDe: "Rubin / Saphir / Smaragd", gameEn: "Ruby / Sapphire / Emerald", fundDe: "Meteoriten-Wechsel (Laubwechselfeld / ORAS)", fundEn: "Meteorite change (Fallarbor Town / ORAS)" },
+      { id: "var_386_spd", dexId: 386, gen: 3, isVariant: true, crossGen: false, tagDe: "Initiative", tagEn: "Speed Forme", nameDe: "Deoxys (Initiative)", nameEn: "Deoxys (Speed)", types: ["psychic"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10003.png", gameDe: "Rubin / Saphir / Smaragd", gameEn: "Ruby / Sapphire / Emerald", fundDe: "Meteoriten-Wechsel (Laubwechselfeld / ORAS)", fundEn: "Meteorite change (Fallarbor Town / ORAS)" },
+      { id: "var_422_east", dexId: 422, gen: 4, isVariant: true, crossGen: false, tagDe: "Östliches Meer", tagEn: "East Sea", nameDe: "Schalellos (Ost)", nameEn: "Shellos (East Sea)", types: ["water"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/422-east.png", gameDe: "Diamant / Perl / Platin", gameEn: "Diamond / Pearl / Platinum", fundDe: "Route 213 / Route 224 (Östlich Kraterberg)", fundEn: "Route 213 / Route 224 (East of Mt. Coronet)", evoDe: "Lv. 30 → Gastrodon (Ost)", evoEn: "Lv. 30 → Gastrodon (East)" },
+      { id: "var_479_wash", dexId: 479, gen: 4, isVariant: true, crossGen: false, tagDe: "Wasch-Rotom", tagEn: "Wash Rotom", nameDe: "Wasch-Rotom", nameEn: "Wash Rotom", types: ["electric","water"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10009.png", gameDe: "Diamant / Perl / Platin", gameEn: "Diamond / Pearl / Platinum", fundDe: "Alte Villa + Rotom-Katalog", fundEn: "Old Chateau + Rotom Catalog" },
+      { id: "var_745_night", dexId: 745, gen: 7, isVariant: true, crossGen: false, tagDe: "Nachtform", tagEn: "Midnight Form", nameDe: "Wolwerock (Nacht)", nameEn: "Lycanroc (Midnight)", types: ["rock"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10126.png", gameDe: "Sonne / Mond", gameEn: "Sun / Moon", fundDe: "Wuffels nachts (Mond) oder Canyon von Poni", fundEn: "Evolve Rockruff at night (Moon) or Poni Canyon" },
+      { id: "var_745_dusk", dexId: 745, gen: 7, isVariant: true, crossGen: false, tagDe: "Zwielicht", tagEn: "Dusk Form", nameDe: "Wolwerock (Zwielicht)", nameEn: "Lycanroc (Dusk)", types: ["rock"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10152.png", gameDe: "Ultra Sonne / Ultra Mond", gameEn: "Ultra Sun / Ultra Moon", fundDe: "Wuffels (Tempomacher) 17:00–17:59 Uhr Lv. 25", fundEn: "Own Tempo Rockruff 5–6 PM Lv. 25" },
+      { id: "var_901_blood", dexId: 901, gen: 9, isVariant: true, crossGen: false, tagDe: "Blutmond", tagEn: "Bloodmoon", nameDe: "Ursaluna (Blutmond)", nameEn: "Ursaluna (Bloodmoon)", types: ["ground","normal"], sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10272.png", gameDe: "Karmesin / Purpur (DLC)", gameEn: "Scarlet / Violet (DLC)", fundDe: "Ewigkeitswald (Kitakami • 150 Dex-Einträge)", fundEn: "Timeless Woods (Kitakami • 150 Dex entries)" }
     ];
 
     let state = {
@@ -1806,12 +1836,19 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          const rawCustom = Array.isArray(parsed.customVariants) ? parsed.customVariants : [];
+          const normalizedCustom = rawCustom.map((cv, idx) => ({
+            ...cv,
+            id: cv && cv.id && !String(cv.id).startsWith("base_")
+              ? String(cv.id)
+              : `var_${Number(cv && cv.dexId) || 1}_custom_${idx}`
+          }));
           state = {
             ...state,
             ...parsed,
             ots: { ...state.ots, ...(parsed.ots || {}) },
-            progress: parsed.progress || {},
-            customVariants: Array.isArray(parsed.customVariants) ? parsed.customVariants : []
+            progress: (parsed.progress && typeof parsed.progress === "object") ? parsed.progress : {},
+            customVariants: normalizedCustom
           };
         }
         const cacheRaw = localStorage.getItem(CACHE_KEY);
@@ -1920,7 +1957,7 @@
           requiresBank: gMeta.bank,
           isVariant: false,
           isUnown: id === 201,
-          crossGen: Boolean(curated.crossGen || cached.crossGen),
+          crossGen: Boolean(CROSS_GEN_IDS.has(id) || curated.crossGen || cached.crossGen),
           sprite: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`,
           fallbackSprite: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`,
           nameDe: custom.name || defaultNameDe,
@@ -1948,8 +1985,11 @@
         });
 
         if (state.showForms && variantsByDex[id]) {
-          variantsByDex[id].forEach(v => {
-            const vProg = state.progress[v.id] || {};
+          variantsByDex[id].forEach((v, vIdx) => {
+            const vKey = v.id && !String(v.id).startsWith("base_") ? String(v.id) : `var_${id}_${vIdx}`;
+            const vGen = Number(v.gen) || gen;
+            const vGenMeta = GEN_META[vGen] || gMeta;
+            const vProg = Object.prototype.hasOwnProperty.call(state.progress, vKey) ? state.progress[vKey] : {};
             const vCustom = vProg.custom || {};
             const vItemSlug = vCustom.item !== undefined ? vCustom.item : (v.item || "");
             const vItemMeta = ITEM_CATALOG[vItemSlug] || null;
@@ -1957,27 +1997,27 @@
             const vCaught = Boolean(vProg.caught || vInHome);
 
             entries.push({
-              key: v.id,
+              key: vKey,
               dexId: id,
-              gen,
-              requiresBank: gMeta.bank,
+              gen: vGen,
+              requiresBank: vGenMeta.bank,
               isVariant: true,
               isUnown: Boolean(v.isUnown),
               unownLetter: v.unownLetter || "",
               tagDe: v.tagDe || "Variante",
               tagEn: v.tagEn || "Variant",
-              crossGen: false,
+              crossGen: Boolean(v.crossGen),
               sprite: v.sprite || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`,
               fallbackSprite: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`,
               nameDe: vCustom.name || v.nameDe,
               nameEn: vCustom.name || v.nameEn,
               types: v.types || curated.types || cached.types || ["normal"],
-              gameDe: vCustom.game || v.gameDe || gMeta.gameDe,
-              gameEn: vCustom.game || v.gameEn || gMeta.gameEn,
+              gameDe: vCustom.game || v.gameDe || vGenMeta.gameDe,
+              gameEn: vCustom.game || v.gameEn || vGenMeta.gameEn,
               exclDe: vCustom.excl !== undefined ? vCustom.excl : (v.exclDe || ""),
               exclEn: vCustom.excl !== undefined ? vCustom.excl : (v.exclEn || ""),
-              fundDe: vCustom.fundort || v.fundDe || gMeta.gameDe,
-              fundEn: vCustom.fundort || v.fundEn || gMeta.gameEn,
+              fundDe: vCustom.fundort || v.fundDe || vGenMeta.gameDe,
+              fundEn: vCustom.fundort || v.fundEn || vGenMeta.gameEn,
               evoDe: vCustom.evo || v.evoDe || "",
               evoEn: vCustom.evo || v.evoEn || "",
               itemSlug: vItemSlug,
@@ -2177,7 +2217,7 @@
         const itemLoc = isDe ? e.itemLocDe : e.itemLocEn;
         const varTag = e.isVariant ? (isDe ? e.tagDe : e.tagEn) : "";
         const dexFormatted = `#${String(e.dexId).padStart(4, "0")}`;
-        const boxSlot = getHomeBoxSlot(e.dexId);
+        const boxSlot = e.isVariant ? (isDe ? "Formen-Box" : "Forms Box") : getHomeBoxSlot(e.dexId);
 
         const typesHtml = (e.types || []).map(t => {
           const ti = TYPE_INFO[t] || TYPE_INFO.normal;
@@ -2228,7 +2268,7 @@
         `;
 
         const homeBtnHtml = `
-          <button type="button" class="home-btn ${e.inHome ? "in-home" : ""}" data-action="toggle-home" data-key="${e.key}" title="${isDe ? "In Pokémon HOME markieren" : "Mark as stored in Pokémon HOME"}">
+          <button type="button" class="home-btn ${e.inHome ? "in-home" : ""}" data-action="toggle-home" data-key="${e.key}" data-gen="${e.gen}" title="${isDe ? "In Pokémon HOME markieren" : "Mark as stored in Pokémon HOME"}">
             ${homeHouseSvg()}
             <span>${e.inHome ? "In HOME ✓" : "HOME"}</span>
           </button>
@@ -2267,7 +2307,7 @@
               <div class="card-actions">
                 ${e.caught && e.ot ? `<span class="ot-badge">OT: ${esc(e.ot)}</span>` : ""}
                 ${evolvePillHtml}
-                <button type="button" class="catch-btn ${e.caught ? "caught" : ""}" data-action="toggle-catch" data-key="${e.key}">
+                <button type="button" class="catch-btn ${e.caught ? "caught" : ""}" data-action="toggle-catch" data-key="${e.key}" data-gen="${e.gen}">
                   ${e.caught ? (isDe ? "Gefangen ✓" : "Caught ✓") : (isDe ? "Gefangen" : "Catch")}
                 </button>
                 ${homeBtnHtml}
@@ -2309,7 +2349,7 @@
             <div class="card-actions">
               ${e.caught && e.ot ? `<span class="ot-badge">OT: ${esc(e.ot)}</span>` : ""}
               ${e.caught ? (e.needsEvolve ? evolvePillHtml : "") : evolvePillHtml}
-              <button type="button" class="catch-btn ${e.caught ? "caught" : ""}" data-action="toggle-catch" data-key="${e.key}">
+              <button type="button" class="catch-btn ${e.caught ? "caught" : ""}" data-action="toggle-catch" data-key="${e.key}" data-gen="${e.gen}">
                 ${e.caught ? (isDe ? "Gefangen ✓" : "Caught ✓") : (isDe ? "Gefangen" : "Catch")}
               </button>
               ${homeBtnHtml}
@@ -2325,10 +2365,11 @@
       root.querySelectorAll("[data-action='toggle-catch']").forEach(btn => {
         btn.addEventListener("click", () => {
           const key = btn.dataset.key;
+          if (!key) return;
           const cur = state.progress[key] || {};
           const nextCaught = !cur.caught;
           const dexId = parseInt(key.split("_")[1], 10) || 1;
-          const gen = getGenForDex(dexId);
+          const gen = Number(btn.dataset.gen) || getGenForDex(dexId);
           const defaultOt = state.ots[gen] || "";
 
           state.progress[key] = {
@@ -2345,10 +2386,11 @@
       root.querySelectorAll("[data-action='toggle-home']").forEach(btn => {
         btn.addEventListener("click", () => {
           const key = btn.dataset.key;
+          if (!key) return;
           const cur = state.progress[key] || {};
           const nextInHome = !cur.inHome;
           const dexId = parseInt(key.split("_")[1], 10) || 1;
-          const gen = getGenForDex(dexId);
+          const gen = Number(btn.dataset.gen) || getGenForDex(dexId);
           const defaultOt = state.ots[gen] || "";
 
           state.progress[key] = {
@@ -2718,6 +2760,7 @@
         state.customVariants.push({
           id: `var_${dexId}_custom_${Date.now().toString(36)}`,
           dexId,
+          gen: getGenForDex(dexId),
           isVariant: true,
           tagDe: tag,
           tagEn: tag,
