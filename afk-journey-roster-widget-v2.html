@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFK Journey Roster & Ascension Widget</title>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=TmGJ6c3KuZggca5TeckQ8XZyRURMXa1ftBzsK0x1mfz6SLYymkIe3WGLi8dpDjZIsLAv7fGidCzflF1BN6iqKWrQoXhJ2HJHJvcN4mXuaCE4msdRgqRs_bHKLVkc-kmRb8iQTYj-a1TfiaV8FAqP4CClEqXP7HY9bi1uNqeJZuRmL2wk5BSEfGn7-EY4y4Ont3dY56-STvTvpUQEg7-mAzhwW1ZYvvJPeSNU_fczhQzCeoN_QNNhcWGK5FggmaWaAahddvC6i5HdAiOw0JIFxXt4msKZU1lAoehmH5MbHV5TKwVfdtlMWUfsSo7PWaYmNrVu0Ltgu94z5Zvbq2TNkb3cnyLDKVeunMHabF5h8ME" charset="UTF-8"></script><style>
+    :root {
+      --bg: #14121d;
+      --surface: #1b1826;
+      --surface-2: #242033;
+      --surface-hover: #2d2840;
+      --border: rgba(168, 85, 247, 0.18);
+      --border-strong: rgba(192, 132, 252, 0.42);
+      --text: #f3efff;
+      --muted: #a69ec2;
+      --accent: #a855f7;
+      --accent-bright: #c084fc;
+      --accent-soft: rgba(168, 85, 247, 0.18);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(27, 24, 38, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat {
+      background: rgba(20, 18, 29, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stat strong { color: var(--accent-bright); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
+    input, select, button, textarea {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-bright);
+    }
+
+    .search { flex: 1 1 190px; min-width: 150px; }
+
+    button {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    button:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    button.primary {
+      background: rgba(168, 85, 247, 0.25);
+      border-color: var(--accent-bright);
+      color: #f5ecff;
+    }
+    button.active-tab {
+      background: var(--accent);
+      border-color: var(--accent-bright);
+      color: #fff;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* Grid View */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .card.finished {
+      border-color: rgba(52, 211, 153, 0.5);
+    }
+    .card.unowned {
+      opacity: 0.46;
+      filter: grayscale(0.85);
+    }
+
+    /* Portrait + Ascension Frames */
+    .portrait-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      padding: 6px;
+      background: #100e17;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .frame-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #6b7280;
+    }
+    .frame-E, .frame-Eplus { border-color: #9ca3af; box-shadow: inset 0 0 10px rgba(156,163,175,0.25); }
+    .frame-L, .frame-Lplus { border-color: #60a5fa; box-shadow: inset 0 0 12px rgba(96,165,250,0.32); }
+    .frame-M, .frame-Mplus { border-color: #c084fc; box-shadow: inset 0 0 14px rgba(192,132,252,0.42); }
+    .frame-S, .frame-Splus { border-color: #fbbf24; box-shadow: inset 0 0 14px rgba(251,191,36,0.45); }
+    .frame-Pplus { border-color: #f87171; box-shadow: inset 0 0 16px rgba(248,113,113,0.48); }
+    .frame-Paragon {
+      border-color: #34d399;
+      box-shadow: 0 0 0 1px rgba(168,85,247,0.5), inset 0 0 18px rgba(52,211,153,0.5);
+    }
+
+    .frame-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .overlay-btn {
+      pointer-events: auto;
+      background: rgba(16, 14, 23, 0.85);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--text);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .overlay-btn.owned-on {
+      border-color: var(--accent-bright);
+      color: #e9d5ff;
+    }
+
+    .tier-corner {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(16, 14, 23, 0.9);
+      border: 1px solid var(--accent-bright);
+      color: #f3e8ff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 10px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .name-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .hero-name {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .release-date {
+      font-size: 10.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .pill.asc {
+      cursor: pointer;
+      background: var(--accent-soft);
+      border-color: rgba(192, 132, 252, 0.45);
+      color: #f3e8ff;
+    }
+    .pill.rarity-S { border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+    .pill.rarity-A { border-color: rgba(96, 165, 250, 0.45); color: #bfdbfe; }
+    .pill.rarity-CH { border-color: rgba(192, 132, 252, 0.65); color: #e9d5ff; }
+    .pill.mode { font-size: 10px; color: var(--muted); background: rgba(255,255,255,0.03); }
+
+    .copies-box {
+      background: rgba(16, 14, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .copies-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .copies-row span { color: var(--muted); }
+    .copies-row strong { color: var(--text); }
+    .copies-row strong.ready { color: var(--ok); }
+    .copies-row strong.need { color: var(--warn); }
+
+    .skill-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .skill-dots {
+      display: flex;
+      gap: 3px;
+    }
+    .s-dot {
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+    }
+    .s-dot.unlocked {
+      background: rgba(168, 85, 247, 0.28);
+      color: #f3e8ff;
+    }
+    .skill-marker {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .skill-marker.maxed {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+    }
+    .card-actions button {
+      flex: 1;
+      justify-content: center;
+      padding: 5px 6px;
+      font-size: 11.5px;
+    }
+    .card-actions button.finished-btn.is-finished {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: rgba(52, 211, 153, 0.6);
+      color: #6ee7b7;
+    }
+
+    /* Tier List Drag & Drop View */
+    .tier-board {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tier-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 92px;
+    }
+    .tier-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      background: var(--surface-2);
+      border-right: 1px solid var(--border);
+    }
+    .tier-Splus .tier-label { color: #f472b6; }
+    .tier-S .tier-label { color: #c084fc; }
+    .tier-A .tier-label { color: #60a5fa; }
+    .tier-B .tier-label { color: #9ca3af; }
+
+    .tier-dropzone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      align-content: flex-start;
+    }
+    .tier-dropzone.drag-over {
+      background: rgba(168, 85, 247, 0.14);
+      outline: 2px dashed var(--accent-bright);
+      outline-offset: -4px;
+    }
+    .tier-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px 4px 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: grab;
+    }
+    .tier-chip.unowned { opacity: 0.45; filter: grayscale(0.8); }
+    .tier-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 10, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .modal h2 { margin: 0; font-size: 16px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11.5px; color: var(--muted); }
+    .field.full { grid-column: 1 / -1; }
+    .rank-copies-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .rank-copies-grid label { font-size: 10.5px; }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .status-note {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="title">
+        <h1>AFK Journey Roster & Ascension</h1>
+        <p>Auto-copy calculator · Ascension frames · Skill markers · Drag-and-drop tier list · Notion dark mode</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="view-tabs">
+        <button id="tabGrid" class="active-tab">Roster Grid</button>
+        <button id="tabTier">Tier List (Drag & Drop)</button>
+      </div>
+
+      <input class="search" id="q" type="search" placeholder="Search hero or mode..." />
+      <select id="fRarity">
+        <option value="ALL">All Rarities</option>
+        <option value="S-Level">S-Level</option>
+        <option value="A-Level">A-Level</option>
+        <option value="Celestial/Hypogean">Celestial / Hypogean</option>
+      </select>
+      <select id="fFaction">
+        <option value="ALL">All Factions</option>
+        <option>Lightbearer</option>
+        <option>Wilder</option>
+        <option>Graveborn</option>
+        <option>Mauler</option>
+        <option>Celestial</option>
+        <option>Hypogean</option>
+        <option>Dimensional</option>
+      </select>
+      <select id="fClass">
+        <option value="ALL">All Classes</option>
+        <option>Tank</option>
+        <option>Support</option>
+        <option>Marksman</option>
+        <option>Mage</option>
+        <option>Rogue</option>
+        <option>Warrior</option>
+      </select>
+      <select id="fOwned">
+        <option value="ALL">All Heroes</option>
+        <option value="OWNED">Owned</option>
+        <option value="UNOWNED">Unowned</option>
+        <option value="FINISHED">Finished</option>
+      </select>
+
+      <button class="primary" id="btnAdd">+ Hero</button>
+      <button id="btnSync">Sync Wiki</button>
+      <button id="btnExport">Export</button>
+      <button id="btnImport">Import</button>
+      <input id="fileImport" type="file" accept="application/json" style="display:none" />
+    </div>
+
+    <div id="syncStatus" class="status-note" style="margin-bottom:10px;"></div>
+
+    <div class="grid" id="gridView"></div>
+    <div class="tier-board" id="tierView" style="display:none;"></div>
+  </div>
+
+  <div class="backdrop" id="modal">
+    <div class="modal">
+      <h2 id="mTitle">Edit Hero</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Name</label>
+          <input id="mName" type="text" />
+        </div>
+        <div class="field">
+          <label>Release Date</label>
+          <input id="mRelease" type="text" placeholder="e.g., March 27, 2024" />
+        </div>
+        <div class="field">
+          <label>Rarity</label>
+          <select id="mRarity">
+            <option>S-Level</option>
+            <option>A-Level</option>
+            <option>Celestial/Hypogean</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Faction</label>
+          <select id="mFaction">
+            <option>Lightbearer</option>
+            <option>Wilder</option>
+            <option>Graveborn</option>
+            <option>Mauler</option>
+            <option>Celestial</option>
+            <option>Hypogean</option>
+            <option>Dimensional</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Class</label>
+          <select id="mClass">
+            <option>Tank</option>
+            <option>Support</option>
+            <option>Marksman</option>
+            <option>Mage</option>
+            <option>Rogue</option>
+            <option>Warrior</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tier Ranking</label>
+          <select id="mRank">
+            <option>S+</option>
+            <option>S</option>
+            <option>A</option>
+            <option>B</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Current Ascension</label>
+          <select id="mAsc"></select>
+        </div>
+        <div class="field">
+          <label>Recommended Ascension</label>
+          <select id="mRecAsc"></select>
+        </div>
+        <div class="field">
+          <label>Copies Owned (Current Step)</label>
+          <input id="mCopies" type="number" min="0" value="0" />
+        </div>
+        <div class="field">
+          <label>Official Roles / Modes (comma-separated)</label>
+          <input id="mModes" type="text" placeholder="AFK, PVE, PVP, Dream Realm" />
+        </div>
+        <div class="field full">
+          <label>Portrait URL (optional)</label>
+          <input id="mImg" type="url" placeholder="https://..." />
+        </div>
+        <div class="field full">
+          <label>Copies Held Per Ascension Rank (for planning)</label>
+          <div class="rank-copies-grid" id="mRankCopies"></div>
+        </div>
+        <div class="field">
+          <label><input id="mOwned" type="checkbox" style="width:auto;margin-right:6px;" /> Owned</label>
+        </div>
+        <div class="field">
+          <label><input id="mSkillsMax" type="checkbox" style="width:auto;margin-right:6px;" /> All Skills Leveled Up</label>
+        </div>
+        <div class="field">
+          <label><input id="mFinished" type="checkbox" style="width:auto;margin-right:6px;" /> Marked as Finished</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="mDelete" style="margin-right:auto;color:#fca5a5;">Delete</button>
+        <button id="mCancel">Cancel</button>
+        <button class="primary" id="mSave">Save Hero</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TIERS = ["E", "E+", "L", "L+", "M", "M+", "S", "S+", "P+", "Paragon 1", "Paragon 2", "Paragon 3", "Paragon 4"];
+    const RANK_LIST = ["S+", "S", "A", "B"];
+
+    // Copy requirements to advance from tier[i] -> tier[i+1] by rarity
+    // Sourced from AFK Journey Wiki Ascension table (with Soul Sigils/copies for post-S+ tiers)
+    const COPY_COSTS = {
+      "A-Level": {
+        "E": 1, "E+": 3, "L": 4, "L+": 5, "M": 8, "M+": 10, "S": 12, "S+": 20,
+        "P+": 45, "Paragon 1": 45, "Paragon 2": 68, "Paragon 3": 68, "Paragon 4": 0
+      },
+      "S-Level": {
+        "E": 1, "E+": 1, "L": 2, "L+": 2, "M": 2, "M+": 2, "S": 2, "S+": 6,
+        "P+": 6, "Paragon 1": 6, "Paragon 2": 9, "Paragon 3": 9, "Paragon 4": 0
+      },
+      "Celestial/Hypogean": {
+        "E": 1, "E+": 1, "L": 1, "L+": 2, "M": 2, "M+": 2, "S": 4, "S+": 4,
+        "P+": 4, "Paragon 1": 4, "Paragon 2": 6, "Paragon 3": 6, "Paragon 4": 0
+      }
+    };
+
+    const SKILL_UNLOCK_TIERS = new Set(["L+", "M", "M+", "S", "S+", "P+", "Paragon 1", "Paragon 2", "Paragon 3", "Paragon 4"]);
+
+    const SEED_HEROES = [
+      { id: "odie", name: "Odie", release: "March 27, 2024", rarity: "A-Level", faction: "Mauler", cls: "Marksman", rank: "S+", asc: "Paragon 1", recAsc: "S+", copies: 4, owned: true, finished: true, skillsMaxed: true, modes: ["Dream Realm", "AFK", "PVE"], img: "", copiesByRank: {} },
+      { id: "koko", name: "Koko", release: "March 27, 2024", rarity: "A-Level", faction: "Mauler", cls: "Support", rank: "S", asc: "S+", recAsc: "M+", copies: 2, owned: true, finished: true, skillsMaxed: true, modes: ["AFK", "Dream Realm"], img: "", copiesByRank: {} },
+      { id: "thoran", name: "Thoran", release: "March 27, 2024", rarity: "S-Level", faction: "Graveborn", cls: "Tank", rank: "S+", asc: "S+", recAsc: "S+", copies: 3, owned: true, finished: false, skillsMaxed: true, modes: ["AFK", "PVP", "PVE"], img: "", copiesByRank: {} },
+      { id: "smokey", name: "Smokey & Meerky", release: "March 27, 2024", rarity: "S-Level", faction: "Mauler", cls: "Support", rank: "S", asc: "M+", recAsc: "S+", copies: 1, owned: true, finished: false, skillsMaxed: false, modes: ["AFK", "Dream Realm"], img: "", copiesByRank: {} },
+      { id: "reinier", name: "Reinier", release: "March 27, 2024", rarity: "Celestial/Hypogean", faction: "Hypogean", cls: "Support", rank: "S+", asc: "M+", recAsc: "M+", copies: 2, owned: true, finished: true, skillsMaxed: true, modes: ["Dream Realm", "PVP"], img: "", copiesByRank: {} },
+      { id: "phraesto", name: "Phraesto", release: "June 6, 2024", rarity: "Celestial/Hypogean", faction: "Hypogean", cls: "Tank", rank: "S+", asc: "S", recAsc: "S+", copies: 2, owned: false, finished: false, skillsMaxed: false, modes: ["Dream Realm", "PVP", "AFK"], img: "", copiesByRank: {} },
+      { id: "aurora", name: "Aurora", release: "January 30, 2026", rarity: "S-Level", faction: "Wilder", cls: "Support", rank: "S+", asc: "S", recAsc: "S+", copies: 1, owned: true, finished: false, skillsMaxed: false, modes: ["AFK", "PVE", "Dream Realm"], img: "", copiesByRank: {} },
+      { id: "frieren", name: "Frieren", release: "May 1, 2026", rarity: "S-Level", faction: "Dimensional", cls: "Mage", rank: "A", asc: "L+", recAsc: "S+", copies: 0, owned: false, finished: false, skillsMaxed: false, modes: ["PVP", "PVE"], img: "", copiesByRank: {} },
+      { id: "grezhul", name: "Grezhul", release: "December 24, 2026", rarity: "S-Level", faction: "Graveborn", cls: "Tank", rank: "B", asc: "E", recAsc: "M+", copies: 0, owned: false, finished: false, skillsMaxed: false, modes: ["AFK", "Dream Realm"], img: "", copiesByRank: {} }
+    ];
+
+    const STORAGE_KEY = "afk_journey_roster_v2";
+    let heroes = loadHeroes();
+    let editingId = null;
+    let currentView = "grid";
+
+    function loadHeroes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
+      return structuredClone(SEED_HEROES);
+    }
+
+    function saveHeroes() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(heroes));
+    }
+
+    function frameClass(asc) {
+      if (asc.startsWith("Paragon")) return "frame-Paragon";
+      if (asc === "P+") return "frame-Pplus";
+      return "frame-" + asc.replace("+", "plus");
+    }
+
+    function nextTier(asc) {
+      const idx = TIERS.indexOf(asc);
+      return idx >= 0 && idx < TIERS.length - 1 ? TIERS[idx + 1] : null;
+    }
+
+    function neededCopiesForNext(hero) {
+      const table = COPY_COSTS[hero.rarity] || COPY_COSTS["S-Level"];
+      return table[hero.asc] ?? 0;
+    }
+
+    function portraitFallback(hero) {
+      const initials = hero.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3b1d6e"/><stop offset="100%" stop-color="#14121d"/>
+        </linearGradient></defs>
+        <rect width="320" height="200" fill="url(#bg)"/>
+        <circle cx="160" cy="98" r="46" fill="#1d182b" stroke="#c084fc" stroke-width="2"/>
+        <text x="160" y="109" text-anchor="middle" fill="#f3e8ff" font-family="system-ui,sans-serif" font-size="26" font-weight="700">${initials}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function skillUnlocks(asc) {
+      const idx = TIERS.indexOf(asc);
+      const hasLPlus = idx >= TIERS.indexOf("L+");
+      const hasMPlus = idx >= TIERS.indexOf("M+");
+      const hasSPlus = idx >= TIERS.indexOf("S+");
+      return [
+        { label: "Base", on: true },
+        { label: "L+", on: hasLPlus },
+        { label: "M+", on: hasMPlus },
+        { label: "S+", on: hasSPlus }
+      ];
+    }
+
+    function populateSelects() {
+      const mAsc = document.getElementById("mAsc");
+      const mRecAsc = document.getElementById("mRecAsc");
+      mAsc.innerHTML = "";
+      mRecAsc.innerHTML = "";
+      TIERS.forEach(t => {
+        mAsc.add(new Option(t, t));
+        mRecAsc.add(new Option(t, t));
+      });
+
+      const grid = document.getElementById("mRankCopies");
+      grid.innerHTML = TIERS.slice(0, 12).map(t => `
+        <div class="field">
+          <label>${t}</label>
+          <input type="number" min="0" data-rank-copy="${t}" value="0" />
+        </div>
+      `).join("");
+    }
+
+    function filteredHeroes() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const rarity = document.getElementById("fRarity").value;
+      const faction = document.getElementById("fFaction").value;
+      const cls = document.getElementById("fClass").value;
+      const ownedF = document.getElementById("fOwned").value;
+
+      return heroes.filter(h => {
+        if (q && !h.name.toLowerCase().includes(q) && !(h.modes || []).join(" ").toLowerCase().includes(q)) return false;
+        if (rarity !== "ALL" && h.rarity !== rarity) return false;
+        if (faction !== "ALL" && h.faction !== faction) return false;
+        if (cls !== "ALL" && h.cls !== cls) return false;
+        if (ownedF === "OWNED" && !h.owned) return false;
+        if (ownedF === "UNOWNED" && h.owned) return false;
+        if (ownedF === "FINISHED" && !h.finished) return false;
+        return true;
+      });
+    }
+
+    function renderStats() {
+      const owned = heroes.filter(h => h.owned).length;
+      const finished = heroes.filter(h => h.finished).length;
+      const skillsMax = heroes.filter(h => h.owned && h.skillsMaxed).length;
+      document.getElementById("stats").innerHTML = `
+        <div class="stat">Roster: <strong>${heroes.length}</strong></div>
+        <div class="stat">Owned: <strong>${owned}</strong></div>
+        <div class="stat">Finished: <strong>${finished}</strong></div>
+        <div class="stat">Skills Maxed: <strong>${skillsMax}</strong></div>
+      `;
+    }
+
+    function renderGrid() {
+      const list = filteredHeroes();
+      const el = document.getElementById("gridView");
+      el.innerHTML = list.map(h => {
+        const req = neededCopiesForNext(h);
+        const nxt = nextTier(h.asc);
+        const delta = Math.max(0, req - (h.copies || 0));
+        const rarityCls = h.rarity === "S-Level" ? "rarity-S" : h.rarity === "A-Level" ? "rarity-A" : "rarity-CH";
+        const dots = skillUnlocks(h.asc).map(s => `<span class="s-dot ${s.on ? "unlocked" : ""}">${s.label}</span>`).join("");
+        const modes = (h.modes || []).slice(0, 3).map(m => `<span class="pill mode">${m}</span>`).join("");
+        const imgSrc = h.img || portraitFallback(h);
+
+        return `
+          <div class="card ${h.owned ? "" : "unowned"} ${h.finished ? "finished" : ""}">
+            <div class="portrait-stage">
+              <div class="frame-box ${frameClass(h.asc)}">
+                <img src="${imgSrc}" alt="${h.name}" onerror="this.src='${portraitFallback(h)}'" />
+              </div>
+              <div class="overlay-top">
+                <button class="overlay-btn ${h.owned ? "owned-on" : ""}" data-owned="${h.id}">${h.owned ? "Owned" : "Unowned"}</button>
+                <span class="overlay-btn" style="cursor:default;">Rec: ${h.recAsc || "S+"}</span>
+              </div>
+              <div class="tier-corner">Tier ${h.rank || "A"}</div>
+            </div>
+            <div class="card-body">
+              <div class="name-line">
+                <div class="hero-name" title="${h.name}">${h.name}</div>
+                <div class="release-date">${h.release || ""}</div>
+              </div>
+              <div class="pills">
+                <span class="pill asc" data-cycle-asc="${h.id}" title="Click to cycle ascension">${h.asc}</span>
+                <span class="pill ${rarityCls}">${h.rarity}</span>
+                <span class="pill">${h.faction}</span>
+                <span class="pill">${h.cls}</span>
+                ${modes}
+              </div>
+              <div class="copies-box">
+                <div class="copies-row">
+                  <span>Next (${nxt || "MAX"})</span>
+                  <strong>${nxt ? `${h.copies || 0} / ${req} copies` : "Maxed"}</strong>
+                </div>
+                <div class="copies-row">
+                  <span>Status</span>
+                  <strong class="${delta === 0 && nxt ? "ready" : "need"}">${nxt ? (delta === 0 ? "Ready to Ascend" : `${delta} more needed`) : "Cap Reached"}</strong>
+                </div>
+              </div>
+              <div class="skill-strip">
+                <div class="skill-dots" title="Base + L+ / M+ / S+ skill unlocks">${dots}</div>
+                <span class="skill-marker ${h.skillsMaxed ? "maxed" : ""}" data-skills="${h.id}">${h.skillsMaxed ? "Skills ✓" : "Skills ○"}</span>
+              </div>
+              <div class="card-actions">
+                <button class="finished-btn ${h.finished ? "is-finished" : ""}" data-finish="${h.id}">${h.finished ? "Finished ✓" : "Finish"}</button>
+                <button data-edit="${h.id}">Edit</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTierList() {
+      const list = filteredHeroes();
+      const board = document.getElementById("tierView");
+      board.innerHTML = RANK_LIST.map(rank => {
+        const cls = rank === "S+" ? "tier-Splus" : `tier-${rank}`;
+        const items = list.filter(h => (h.rank || "A") === rank).map(h => `
+          <div class="tier-chip ${h.owned ? "" : "unowned"}" draggable="true" data-drag-id="${h.id}">
+            <img src="${h.img || portraitFallback(h)}" alt="${h.name}" onerror="this.src='${portraitFallback(h)}'" />
+            <span>${h.name}</span>
+            <span class="pill asc" style="padding:1px 6px;">${h.asc}</span>
+          </div>
+        `).join("");
+        return `
+          <div class="tier-row ${cls}">
+            <div class="tier-label">${rank}</div>
+            <div class="tier-dropzone" data-drop-rank="${rank}">${items}</div>
+          </div>
+        `;
+      }).join("");
+
+      board.querySelectorAll(".tier-chip").forEach(chip => {
+        chip.addEventListener("dragstart", e => {
+          e.dataTransfer.setData("text/plain", chip.dataset.dragId);
+        });
+      });
+
+      board.querySelectorAll(".tier-dropzone").forEach(zone => {
+        zone.addEventListener("dragover", e => {
+          e.preventDefault();
+          zone.classList.add("drag-over");
+        });
+        zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+        zone.addEventListener("drop", e => {
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          const id = e.dataTransfer.getData("text/plain");
+          const targetRank = zone.dataset.dropRank;
+          const hero = heroes.find(h => h.id === id);
+          if (hero) {
+            hero.rank = targetRank;
+            saveHeroes();
+            renderTierList();
+            renderStats();
+          }
+        });
+      });
+    }
+
+    function render() {
+      renderStats();
+      if (currentView === "grid") {
+        document.getElementById("gridView").style.display = "grid";
+        document.getElementById("tierView").style.display = "none";
+        renderGrid();
+      } else {
+        document.getElementById("gridView").style.display = "none";
+        document.getElementById("tierView").style.display = "flex";
+        renderTierList();
+      }
+    }
+
+    function openModal(hero = null) {
+      editingId = hero ? hero.id : null;
+      document.getElementById("mTitle").textContent = hero ? `Edit ${hero.name}` : "Add Hero";
+      document.getElementById("mName").value = hero ? hero.name : "";
+      document.getElementById("mRelease").value = hero ? (hero.release || "") : "";
+      document.getElementById("mRarity").value = hero ? hero.rarity : "S-Level";
+      document.getElementById("mFaction").value = hero ? hero.faction : "Lightbearer";
+      document.getElementById("mClass").value = hero ? hero.cls : "Support";
+      document.getElementById("mRank").value = hero ? (hero.rank || "A") : "A";
+      document.getElementById("mAsc").value = hero ? hero.asc : "E";
+      document.getElementById("mRecAsc").value = hero ? (hero.recAsc || "S+") : "S+";
+      document.getElementById("mCopies").value = hero ? (hero.copies || 0) : 0;
+      document.getElementById("mModes").value = hero ? (hero.modes || []).join(", ") : "AFK, PVE";
+      document.getElementById("mImg").value = hero ? (hero.img || "") : "";
+      document.getElementById("mOwned").checked = hero ? !!hero.owned : true;
+      document.getElementById("mSkillsMax").checked = hero ? !!hero.skillsMaxed : false;
+      document.getElementById("mFinished").checked = hero ? !!hero.finished : false;
+      document.getElementById("mDelete").style.display = hero ? "inline-flex" : "none";
+
+      const map = (hero && hero.copiesByRank) || {};
+      document.querySelectorAll("[data-rank-copy]").forEach(inp => {
+        inp.value = map[inp.dataset.rankCopy] || 0;
+      });
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+      editingId = null;
+    }
+
+    document.getElementById("gridView").addEventListener("click", e => {
+      const idOwned = e.target.dataset.owned;
+      if (idOwned) {
+        const h = heroes.find(x => x.id === idOwned);
+        if (h) { h.owned = !h.owned; saveHeroes(); render(); }
+        return;
+      }
+      const idAsc = e.target.dataset.cycleAsc;
+      if (idAsc) {
+        const h = heroes.find(x => x.id === idAsc);
+        if (h) {
+          const i = TIERS.indexOf(h.asc);
+          h.asc = TIERS[(i + 1) % TIERS.length];
+          saveHeroes(); render();
+        }
+        return;
+      }
+      const idSkills = e.target.dataset.skills;
+      if (idSkills) {
+        const h = heroes.find(x => x.id === idSkills);
+        if (h) { h.skillsMaxed = !h.skillsMaxed; saveHeroes(); render(); }
+        return;
+      }
+      const idFinish = e.target.dataset.finish;
+      if (idFinish) {
+        const h = heroes.find(x => x.id === idFinish);
+        if (h) { h.finished = !h.finished; saveHeroes(); render(); }
+        return;
+      }
+      const idEdit = e.target.dataset.edit;
+      if (idEdit) {
+        const h = heroes.find(x => x.id === idEdit);
+        if (h) openModal(h);
+      }
+    });
+
+    ["q", "fRarity", "fFaction", "fClass", "fOwned"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.getElementById("tabGrid").addEventListener("click", () => {
+      currentView = "grid";
+      document.getElementById("tabGrid").classList.add("active-tab");
+      document.getElementById("tabTier").classList.remove("active-tab");
+      render();
+    });
+    document.getElementById("tabTier").addEventListener("click", () => {
+      currentView = "tier";
+      document.getElementById("tabTier").classList.add("active-tab");
+      document.getElementById("tabGrid").classList.remove("active-tab");
+      render();
+    });
+
+    document.getElementById("btnAdd").addEventListener("click", () => openModal(null));
+    document.getElementById("mCancel").addEventListener("click", closeModal);
+    document.getElementById("modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+
+    document.getElementById("mSave").addEventListener("click", () => {
+      const name = document.getElementById("mName").value.trim();
+      if (!name) return;
+      const copiesByRank = {};
+      document.querySelectorAll("[data-rank-copy]").forEach(inp => {
+        const v = parseInt(inp.value, 10) || 0;
+        if (v > 0) copiesByRank[inp.dataset.rankCopy] = v;
+      });
+      const payload = {
+        id: editingId || (name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString(36)),
+        name,
+        release: document.getElementById("mRelease").value.trim(),
+        rarity: document.getElementById("mRarity").value,
+        faction: document.getElementById("mFaction").value,
+        cls: document.getElementById("mClass").value,
+        rank: document.getElementById("mRank").value,
+        asc: document.getElementById("mAsc").value,
+        recAsc: document.getElementById("mRecAsc").value,
+        copies: parseInt(document.getElementById("mCopies").value, 10) || 0,
+        modes: document.getElementById("mModes").value.split(",").map(s => s.trim()).filter(Boolean),
+        img: document.getElementById("mImg").value.trim(),
+        owned: document.getElementById("mOwned").checked,
+        skillsMaxed: document.getElementById("mSkillsMax").checked,
+        finished: document.getElementById("mFinished").checked,
+        copiesByRank
+      };
+      if (editingId) {
+        heroes = heroes.map(h => h.id === editingId ? payload : h);
+      } else {
+        heroes.push(payload);
+      }
+      saveHeroes();
+      render();
+      closeModal();
+    });
+
+    document.getElementById("mDelete").addEventListener("click", () => {
+      if (!editingId) return;
+      heroes = heroes.filter(h => h.id !== editingId);
+      saveHeroes();
+      render();
+      closeModal();
+    });
+
+    // Sync new heroes from AFK Journey Fandom Wiki via MediaWiki API
+    document.getElementById("btnSync").addEventListener("click", async () => {
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "Syncing hero list from AFK Journey Wiki...";
+      try {
+        const url = "https://afk-journey.fandom.com/api.php?action=parse&page=Hero/List&prop=text&format=json&origin=*";
+        const res = await fetch(url);
+        const data = await res.json();
+        const html = data?.parse?.text?.["*"] || "";
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const rows = [...doc.querySelectorAll("table.wikitable tbody tr")];
+        const existingNames = new Set(heroes.map(h => h.name.toLowerCase()));
+        let added = 0;
+
+        for (const tr of rows) {
+          const cells = [...tr.querySelectorAll("td")];
+          if (cells.length < 3) continue;
+          const name = (cells[0].textContent || "").trim();
+          if (!name || existingNames.has(name.toLowerCase())) continue;
+          const release = (cells[2]?.textContent || "").trim();
+          heroes.push({
+            id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+            name,
+            release,
+            rarity: "S-Level",
+            faction: "Lightbearer",
+            cls: "Warrior",
+            rank: "A",
+            asc: "E",
+            recAsc: "S+",
+            copies: 0,
+            owned: false,
+            finished: false,
+            skillsMaxed: false,
+            modes: ["PVE"],
+            img: "",
+            copiesByRank: {}
+          });
+          existingNames.add(name.toLowerCase());
+          added++;
+        }
+        saveHeroes();
+        render();
+        statusEl.textContent = `Wiki sync complete: added ${added} new hero(es). Total: ${heroes.length}.`;
+      } catch (err) {
+        statusEl.textContent = "Could not reach Fandom API directly (CORS/network). You can still add heroes manually or Import JSON.";
+      }
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(heroes, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "afk-journey-roster.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnImport").addEventListener("click", () => document.getElementById("fileImport").click());
+    document.getElementById("fileImport").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed)) {
+            heroes = parsed;
+            saveHeroes();
+            render();
+          }
+        } catch (_) {}
+      };
+      reader.readAsText(file);
+    });
+
+    populateSelects();
+    render();
+  </script>
+</body>
+</html>
