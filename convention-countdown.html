@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convention Countdown</title>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=RvtMELm6fCFFpVFF8fmvgxMtYP2fYhq9E74ysLARlkrQxNlO3-KXQZLki4GEr1aa-KUHwbEOIC9RBhxlginxJxe4SKmFD_n9dUUPIHMIbdn1Cq2MwlMtTtWcvJGLqyrDSXz1nLmsejiaFqXY2Sgz2XvtXf1ArVxNQiXG6LtvpUhEfIwsULGyOcSPTjF9UERrIiZBEfge0-yHkXqm58-XT-ZWjZg0UCIsMR4c93yYKFuCGpCtKx_LDppIKts4zf5h01dqsT7RIBo_fIcbgC_vyRvSfbuCO0jpW9zrk5mPxjql0Mtfdi_4-y3VPwOybl6xHwHBbNDJPhTqQo1lOPdE4A" charset="UTF-8"></script><style>
+    :root {
+      --bg: #191919;
+      --surface: #222222;
+      --surface-2: #2a2a2a;
+      --border: #333333;
+      --text: #ececec;
+      --muted: #9a9a9a;
+      --accent: #c9b8ff;
+      --accent-soft: rgba(201, 184, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      min-height: 100%;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .widget {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .event-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent-soft);
+      border-color: rgba(201, 184, 255, 0.45);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .unit {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 10px;
+      text-align: center;
+    }
+
+    .value {
+      font-size: clamp(28px, 6vw, 44px);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .unit-label {
+      margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .status {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .editor {
+      display: none;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      grid-template-columns: 1.4fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .editor.open {
+      display: grid;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .field input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 560px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .editor.open {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="widget">
+    <div class="top-bar">
+      <div class="title-group">
+        <span class="label">Convention Countdown</span>
+        <h1 class="event-title" id="eventTitle">Next Convention</h1>
+      </div>
+      <div class="actions">
+        <button id="toggleEdit" type="button">Edit</button>
+      </div>
+    </div>
+
+    <section class="countdown-grid" aria-live="polite">
+      <div class="unit">
+        <div class="value" id="days">00</div>
+        <div class="unit-label">Days</div>
+      </div>
+      <div class="unit">
+        <div class="value" id="hours">00</div>
+        <div class="unit-label">Hours</div>
+      </div>
+      <div class="unit">
+        <div class="value" id="minutes">00</div>
+        <div class="unit-label">Minutes</div>
+      </div>
+      <div class="unit">
+        <div class="value" id="seconds">00</div>
+        <div class="unit-label">Seconds</div>
+      </div>
+    </section>
+
+    <div class="status">
+      <span id="targetDisplay">Target: —</span>
+      <span id="syncNote">Saved locally in browser</span>
+    </div>
+
+    <form class="editor" id="editorForm">
+      <div class="field">
+        <label for="nameInput">Convention Name</label>
+        <input id="nameInput" type="text" maxlength="60" placeholder="e.g. Dokomi" required />
+      </div>
+      <div class="field">
+        <label for="dateInput">Date &amp; Time</label>
+        <input id="dateInput" type="datetime-local" required />
+      </div>
+      <button class="primary" type="submit">Save</button>
+    </form>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "notion_con_countdown_v1";
+    const params = new URLSearchParams(window.location.search);
+
+    const defaultTarget = (() => {
+      const d = new Date();
+      d.setDate(d.getDate() + 30);
+      d.setHours(9, 0, 0, 0);
+      return d.toISOString().slice(0, 16);
+    })();
+
+    function loadConfig() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (_) {}
+
+      const name = params.get("name") || saved.name || "Next Convention";
+      const target = params.get("date") || saved.target || defaultTarget;
+      return { name, target };
+    }
+
+    let config = loadConfig();
+
+    const eventTitleEl = document.getElementById("eventTitle");
+    const targetDisplayEl = document.getElementById("targetDisplay");
+    const toggleEditBtn = document.getElementById("toggleEdit");
+    const editorForm = document.getElementById("editorForm");
+    const nameInput = document.getElementById("nameInput");
+    const dateInput = document.getElementById("dateInput");
+
+    function applyConfig() {
+      eventTitleEl.textContent = config.name;
+      document.title = `${config.name} — Countdown`;
+      const parsed = new Date(config.target);
+      targetDisplayEl.textContent = isNaN(parsed.getTime())
+        ? "Set a valid target date"
+        : `Target: ${parsed.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}`;
+      nameInput.value = config.name;
+      dateInput.value = config.target;
+    }
+
+    function pad(n) {
+      return String(Math.max(0, n)).padStart(2, "0");
+    }
+
+    function tick() {
+      const targetTime = new Date(config.target).getTime();
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (isNaN(targetTime)) {
+        days.textContent = hours.textContent = minutes.textContent = seconds.textContent = "--";
+        return;
+      }
+
+      if (diff <= 0) {
+        days.textContent = hours.textContent = minutes.textContent = seconds.textContent = "00";
+        targetDisplayEl.textContent = `${config.name} has started`;
+        return;
+      }
+
+      const totalSec = Math.floor(diff / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+
+      document.getElementById("days").textContent = pad(d);
+      document.getElementById("hours").textContent = pad(h);
+      document.getElementById("minutes").textContent = pad(m);
+      document.getElementById("seconds").textContent = pad(s);
+    }
+
+    toggleEditBtn.addEventListener("click", () => {
+      editorForm.classList.toggle("open");
+      if (editorForm.classList.contains("open")) {
+        nameInput.focus();
+      }
+    });
+
+    editorForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      config = {
+        name: nameInput.value.trim() || "Next Convention",
+        target: dateInput.value
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      } catch (_) {}
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("name", config.name);
+      url.searchParams.set("date", config.target);
+      history.replaceState(null, "", url.toString());
+
+      applyConfig();
+      tick();
+      editorForm.classList.remove("open");
+    });
+
+    applyConfig();
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
